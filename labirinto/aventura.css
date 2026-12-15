@@ -34,7 +34,12 @@ body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
 .av-fase.atual { border-color: var(--destaque); }
 .av-fase.feita { background: #fff3cf; color: #3b2a00; }
 body[data-theme="noite"] .av-fase.feita { background: #4a3b12; color: #fff3cf; }
-.av-fase:focus-visible { outline: 4px solid var(--destaque); outline-offset: 2px; }
+.av-amigo { font: inherit; color: inherit; border: 0; border-radius: 16px; background: #fff3cf; color: #3b2a00; padding: 8px 4px; min-height: 84px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.av-amigo span { font-size: 2rem; line-height: 1.1; }
+.av-amigo small { font-size: .8rem; font-weight: 700; }
+.av-amigo.falta { background: var(--fundo); color: inherit; opacity: .7; }
+body[data-theme="noite"] .av-amigo:not(.falta) { background: #4a3b12; color: #fff3cf; }
+.av-amigo:focus-visible, .av-fase:focus-visible { outline: 4px solid var(--destaque); outline-offset: 2px; }
 /* Celular deitado: cena no meio, setas à esquerda e "Pular" à direita (sem cobrir o urso) */
 @media (orientation: landscape) and (max-height: 540px) {
     .av-jogo { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "esq cena pular" "dir cena pular"; gap: 8px 10px; max-width: 1000px; margin: 0 auto; align-items: center; }

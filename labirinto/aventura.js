@@ -22,7 +22,8 @@
     st.fase = Math.max(1, Math.min(999, Math.floor(+st.fase) || 1));
     st.max = Math.max(0, Math.min(999, Math.floor(+st.max) || 0));
     st.sozinho = !!st.sozinho; st.alto = !!st.alto; st.viu = !!st.viu;
-    st.contar = st.contar !== false; st.musica = !!st.musica;
+    st.contar = st.contar !== false; st.musica = !!st.musica; st.pulaSozinho = !!st.pulaSozinho;
+    if (!st.amigos || typeof st.amigos !== 'object' || Array.isArray(st.amigos)) st.amigos = {};
     if (typeof st.urso !== 'string') st.urso = '';
     if (!st.melhor || typeof st.melhor !== 'object' || Array.isArray(st.melhor)) st.melhor = {};
     function salvarSt() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
@@ -38,11 +39,13 @@
         { nome: 'Floresta', e: '🌳', ceu: ['#a9dcff', '#eaf7ff'], topo: '#63b545', terra: '#8a5a3b', morro: '#9fd58a', deco: ['🌳', '🌲', '🌷', '🍄'], amigos: ['🐰', '🐿️', '🦋', '🦔'] },
         { nome: 'Praia', e: '🏖️', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
         { nome: 'Neve', e: '❄️', ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
-        { nome: 'Campo', e: '🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] }
+        { nome: 'Campo', e: '🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] },
+        { nome: 'Noite estrelada', e: '🌙', escuro: true, ceu: ['#1d2a5c', '#46518f'], topo: '#5b8f62', terra: '#5a4334', morro: '#33406e', deco: ['🌲', '🍄', '🌳', '🌲'], amigos: ['🦉', '🐸', '🦔', '🐌'] }
     ];
-    var NOMES = { '🐰': 'Coelho', '🐇': 'Coelho', '🐿️': 'Esquilo', '🦋': 'Borboleta', '🦔': 'Ouriço', '🦀': 'Caranguejo', '🐢': 'Tartaruga', '🐦': 'Passarinho',
-        '🐧': 'Pinguim', '🦊': 'Raposa', '🦉': 'Coruja', '🐄': 'Vaca', '🐑': 'Ovelha', '🐝': 'Abelha', '🐓': 'Galo' };
-    var FEM = { 'Borboleta': 1, 'Tartaruga': 1, 'Raposa': 1, 'Coruja': 1, 'Vaca': 1, 'Ovelha': 1, 'Abelha': 1 };
+    var NOMES = { '🐰': 'Coelho', '🐇': 'Lebre', '🐿️': 'Esquilo', '🦋': 'Borboleta', '🦔': 'Ouriço', '🦀': 'Caranguejo', '🐢': 'Tartaruga', '🐦': 'Passarinho',
+        '🐧': 'Pinguim', '🦊': 'Raposa', '🦉': 'Coruja', '🐄': 'Vaca', '🐑': 'Ovelha', '🐝': 'Abelha', '🐓': 'Galo', '🐸': 'Sapo', '🐌': 'Caracol' };
+    var TODOS_AMIGOS = ['🐰', '🐿️', '🦋', '🦔', '🦀', '🐢', '🐦', '🐧', '🦊', '🐇', '🦉', '🐄', '🐑', '🐝', '🐓', '🐸', '🐌'];
+    var FEM = { 'Lebre': 1, 'Sapo': 0, 'Borboleta': 1, 'Tartaruga': 1, 'Raposa': 1, 'Coruja': 1, 'Vaca': 1, 'Ovelha': 1, 'Abelha': 1 };
     function oBicho(e) { var n = NOMES[e] || 'Amigo'; return (FEM[n] ? 'a ' : 'o ') + n.toLowerCase(); }
     // alguém da família espera na casinha (troca a cada fase)
     var familia = (Array.isArray(jogo.familia) ? jogo.familia : [{ id: 'mamae', e: '👩', nome: 'Mamãe' }, { id: 'papai', e: '👨', nome: 'Papai' }, { id: 'vovo', e: '👵', nome: 'Vovó' }]).filter(function (f) { return f && typeof f === 'object' && String(f.nome || '').trim(); });
@@ -69,11 +72,14 @@
             chao.push(h); run--;
         }
         // trechos planos: plataformas de madeira, camas elásticas e potes de mel
-        var ultimoMel = 3, longe = function (i) { return !plats.some(function (p) { return i - p.x1 < 4; }) && !camas.some(function (c) { return i - c.x < 4; }); };
+        var ultimoMel = 3, rios = [], longe = function (i) { return !plats.some(function (p) { return i - p.x1 < 4; }) && !camas.some(function (c) { return i - c.x < 4; }) && !rios.some(function (c) { return i - c < 4; }); };
         for (i = 7; i < W - 10; i++) {
             var plano = chao[i - 1] === chao[i] && chao[i] === chao[i + 1] && chao[i + 1] === chao[i + 2];
             if (n > 2 && plano && chao[i] <= 2 && (r() < 0.14 || (!camas.length && i > 9)) && longe(i)) {
                 camas.push({ x: i + 0.5, mola: 0 }); mel.push({ x: i + 1.7, y: chao[i] + 3.2 }); ultimoMel = i + 1; i += 3; continue;
+            }
+            if (n > 1 && plano && r() < 0.12 && longe(i)) {   // rio com ponte (a ponte é firme, ninguém cai)
+                rios.push(i, i + 1, i + 2); mel.push({ x: i + 1.5, y: chao[i] + 1.5 }); ultimoMel = i + 1; i += 3; continue;
             }
             if (n > 1 && plano && r() < 0.18 && longe(i)) {
                 var p = { x0: i - 0.5, x1: i + 2.5, y: chao[i] + 1.6 };
@@ -86,11 +92,15 @@
         var b = bioma(n);
         for (i = 2; i < W - 8; i += 2 + Math.floor(r() * 3)) {
             if (camas.some(function (c) { return Math.abs(c.x - i - 0.5) < 1; })) continue;
+            if (rios.indexOf(i) >= 0 || rios.indexOf(i - 1) >= 0 || rios.indexOf(i + 1) >= 0) continue;
             var amigo = r() < 0.3;
             deco.push({ x: i + 0.5, e: amigo ? b.amigos[Math.floor(r() * b.amigos.length)] : b.deco[Math.floor(r() * b.deco.length)], amigo: amigo, fase: r() * 6, salto: 0, balao: '', tBalao: 0, oi: false });
         }
         var nuvens = []; for (i = 0; i < 8; i++) nuvens.push({ x: r() * 40, y: 5.6 + r() * 1.6, s: 0.7 + r() * 0.6 });
-        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, casa: W - 6, bioma: b };
+        var estrelas = []; for (i = 0; i < 40; i++) estrelas.push({ x: r(), y: 0.45 + r() * 0.5, s: 0.5 + r(), f: r() * 6 });
+        var vagalumes = []; for (i = 0; i < W / 3; i++) vagalumes.push({ x: r() * W, y: 2 + r() * 3, f: r() * 6 });
+        var rio = {}; rios.forEach(function (c) { rio[c] = true; });
+        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, estrelas: estrelas, vagalumes: vagalumes, rio: rio, casa: W - 6, bioma: b };
     }
 
     /* ---------- Estado ---------- */
@@ -168,6 +178,7 @@
         F.camas.forEach(function (c) { c.mola = Math.max(0, c.mola - dt); });
         // ficou parado num degrau? mostra o botão de pular
         if (dir && !andou && u.chao) parado += dt; else parado = 0;
+        if (st.pulaSozinho && parado > 0.25 && tPulo <= 0) tPulo = 0.15;
         if (parado > 1.2) {
             $('btnPular').classList.add('chama');
             if (!avisouPulo) { avisouPulo = true; $('msg').textContent = 'Toque em ⬆ Pular para subir!'; falar('Toque em pular para subir!'); }
@@ -188,6 +199,7 @@
                 d.oi = true;
                 if (!junto) {
                     junto = { e: d.e, x: d.x, y: F.chao[Math.floor(d.x)] }; d.foi = true; piu();
+                    junto.novo = !st.amigos[d.e]; st.amigos[d.e] = (+st.amigos[d.e] || 0) + 1; salvarSt();
                     rastro = [{ x: d.x, y: junto.y }, { x: u.x, y: u.y }];
                     var txt = oBicho(d.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' vai junto!';
                     $('msg').textContent = txt + ' ' + d.e; falar(txt);
@@ -240,7 +252,7 @@
         $('fimIcone').textContent = todos ? '🍯' : '🏠';
         $('tFim').textContent = todos ? 'Pegou todos os potes!' : 'Chegou na casinha!';
         var t = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (todos ? 'Chegou na casinha com todos os ' + pegos + ' potes de mel! 🌟' : 'Chegou na casinha e pegou ' + pegos + ' de ' + F.mel.length + ' potes de mel.');
-        if (junto) t += ' ' + oBicho(junto.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' veio junto!';
+        if (junto) t += ' ' + oBicho(junto.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' veio junto!' + (junto.novo ? ' Amigo novo nos 🐾 Amigos!' : '');
         if (espera) t += ' ' + espera.nome + ' estava esperando!';
         var potes = $('fimPotes'); potes.innerHTML = '';
         F.mel.forEach(function (m, i) { var sp = document.createElement('span'); sp.textContent = '🍯'; if (i >= pegos) sp.className = 'vazio'; potes.appendChild(sp); });
@@ -303,8 +315,13 @@
         var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, b.ceu[0]); gr.addColorStop(1, b.ceu[1]);
         g.fillStyle = gr; g.fillRect(0, 0, W, H);
         // nuvens e morros ao fundo (sem deslizar quando "menos movimento")
+        if (b.escuro) {   // lua, estrelas piscando devagar
+            F.estrelas.forEach(function (e) { g.globalAlpha = menosMov ? 0.8 : 0.5 + 0.4 * Math.sin(tempoJogo * 1.5 + e.f); g.fillStyle = '#fff8d0'; g.beginPath(); g.arc(e.x * W, (1 - e.y) * H, T * 0.03 * e.s, 0, 7); g.fill(); });
+            g.globalAlpha = 1; g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(W * 0.8, H * 0.2, T * 0.5, 0, 7); g.fill();
+            g.fillStyle = b.ceu[0]; g.beginPath(); g.arc(W * 0.8 + T * 0.22, H * 0.2 - T * 0.1, T * 0.42, 0, 7); g.fill();
+        }
         var par = menosMov ? 0 : 0.3;
-        g.fillStyle = 'rgba(255,255,255,.9)';
+        g.fillStyle = b.escuro ? 'rgba(200,210,255,.18)' : 'rgba(255,255,255,.9)';
         F.nuvens.forEach(function (n) {
             var x = ((n.x * T - camX * T * par) % (W + 3 * T) + W + 3 * T) % (W + 3 * T) - 1.5 * T, y = sy(n.y), s = n.s * T;
             g.beginPath(); g.ellipse(x, y, s * 0.9, s * 0.42, 0, 0, 7); g.ellipse(x + s * 0.55, y + s * 0.08, s * 0.6, s * 0.32, 0, 0, 7); g.ellipse(x - s * 0.55, y + s * 0.1, s * 0.5, s * 0.28, 0, 0, 7); g.fill();
@@ -339,10 +356,30 @@
         // chão
         for (var c = c0; c <= c1; c++) {
             var x = sx(c), y = sy(F.chao[c]);
+            if (F.rio[c]) {   // água com ondinhas e uma ponte de madeira firme por cima
+                var wx0 = Math.floor(x), ww = Math.ceil(T) + 1;
+                g.fillStyle = b.escuro ? '#2b5c8f' : '#4fb3e8'; g.fillRect(wx0, y + T * 0.45, ww, H - y);
+                g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = Math.max(1, T * 0.04);
+                for (var o = 0; o < 3; o++) { var oy = y + T * (0.8 + o * 0.6), of = menosMov ? 0 : Math.sin(tempoJogo * 2 + c + o) * T * 0.1; g.beginPath(); g.moveTo(wx0 + T * 0.15 + of, oy); g.quadraticCurveTo(wx0 + T * 0.35 + of, oy - T * 0.1, wx0 + T * 0.55 + of, oy); g.stroke(); }
+                g.fillStyle = '#a5693a'; g.fillRect(wx0, y, ww, T * 0.2);
+                g.fillStyle = '#7a4a25'; for (var tb = 0; tb < 3; tb++) g.fillRect(wx0 + tb * T / 3, y, Math.max(1, T * 0.03), T * 0.2);
+                g.fillRect(wx0 + T * 0.45, y - T * 0.45, T * 0.08, T * 0.45); g.fillRect(wx0, y - T * 0.42, ww, T * 0.06);
+                continue;
+            }
             g.fillStyle = b.terra; g.fillRect(Math.floor(x), y, Math.ceil(T) + 1, H - y);
             g.fillStyle = b.topo; g.fillRect(Math.floor(x), y, Math.ceil(T) + 1, T * 0.24);
             g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(Math.floor(x), y + T * 0.24, Math.ceil(T) + 1, T * 0.06);
         }
+        // peixinho que pula no rio (só de enfeite)
+        for (var cr = c0; cr <= c1; cr++) if (F.rio[cr] && F.rio[cr + 1] && !F.rio[cr - 1] && !menosMov) {
+            var fp = (tempoJogo * 0.6 + cr * 0.37) % 3; if (fp < 0.8) emoji('🐟', sx(cr + 1.5), sy(F.chao[cr] - 0.4 - Math.sin(fp / 0.8 * Math.PI) * 0.7), T * 0.5);
+        }
+        if (b.escuro) F.vagalumes.forEach(function (v) {   // vaga-lumes
+            var vx = v.x + (menosMov ? 0 : Math.sin(tempoJogo * 0.7 + v.f) * 0.4), vy = v.y + (menosMov ? 0 : Math.cos(tempoJogo * 0.9 + v.f) * 0.3);
+            if (vx < c0 - 1 || vx > c1 + 1) return;
+            g.globalAlpha = menosMov ? 0.8 : 0.45 + 0.45 * Math.sin(tempoJogo * 2 + v.f); g.fillStyle = '#fff59d';
+            g.beginPath(); g.arc(sx(vx), sy(vy), T * 0.06, 0, 7); g.fill(); g.globalAlpha = 0.25; g.beginPath(); g.arc(sx(vx), sy(vy), T * 0.16, 0, 7); g.fill(); g.globalAlpha = 1;
+        });
         // camas elásticas (listradas, afundam um pouco quando o urso pula)
         F.camas.forEach(function (cm) {
             if (cm.x < c0 - 1 || cm.x > c1 + 1) return;
@@ -386,7 +423,7 @@
         });
         // confete da chegada
         confete.forEach(function (cf) { g.fillStyle = cf.cor; g.save(); g.translate(sx(cf.x), sy(cf.y)); g.rotate(cf.t * 4 + cf.f); g.fillRect(-T * 0.08, -T * 0.04, T * 0.16, T * 0.08); g.restore(); });
-        if (noite) { g.fillStyle = 'rgba(12,22,52,.32)'; g.fillRect(0, 0, W, H); }
+        if (noite && !b.escuro) { g.fillStyle = 'rgba(12,22,52,.32)'; g.fillRect(0, 0, W, H); }
     }
 
     /* ---------- Laço do jogo (para quando há uma janela aberta) ---------- */
@@ -429,7 +466,7 @@
     });
     function emCampo(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SUMMARY' || tg.tagName === 'A' || (tg.tagName === 'BUTTON' && !tg.classList.contains('av-botao'))); }
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { if (!$('mapa').hidden) fecharMapa(); else if (!$('ajuda').hidden) fecharAjuda(); return; }
+        if (e.key === 'Escape') { if (!$('amigos').hidden) fecharAmigos(); else if (!$('mapa').hidden) fecharMapa(); else if (!$('ajuda').hidden) fecharAjuda(); return; }
         if (emCampo(e) || janelaAberta()) return;
         if (e.key === 'ArrowRight') { segura.dir = true; e.preventDefault(); }
         else if (e.key === 'ArrowLeft') { segura.esq = true; e.preventDefault(); }
@@ -475,13 +512,31 @@
     }
     function fecharMapa() { $('mapa').hidden = true; ultimo = 0; $('btnMapa').focus(); }
     $('btnMapa').addEventListener('click', abrirMapa);
+
+    /* ---------- Amigos que já vieram junto ---------- */
+    function abrirAmigos() {
+        var lista = $('listaAmigos'), achados = TODOS_AMIGOS.filter(function (e) { return st.amigos[e]; }).length; lista.innerHTML = '';
+        $('contaAmigos').textContent = achados + ' de ' + TODOS_AMIGOS.length;
+        TODOS_AMIGOS.forEach(function (e) {
+            var tem = !!st.amigos[e], b = document.createElement('button'); b.type = 'button'; b.className = 'av-amigo' + (tem ? '' : ' falta');
+            b.innerHTML = '<span aria-hidden="true">' + (tem ? e : '❔') + '</span><small>' + (tem ? NOMES[e] : '?') + '</small>';
+            b.setAttribute('aria-label', tem ? NOMES[e] + ', veio junto ' + st.amigos[e] + (st.amigos[e] > 1 ? ' vezes' : ' vez') : 'Amigo ainda não encontrado');
+            b.addEventListener('click', function () { if (tem) { falar(NOMES[e]); piu(); } else falar('Esse amigo ainda está escondido.'); });
+            lista.appendChild(b);
+        });
+        $('amigos').hidden = false; $('btnFecharAmigos').focus();
+    }
+    function fecharAmigos() { $('amigos').hidden = true; ultimo = 0; $('btnAmigos').focus(); }
+    $('btnAmigos').addEventListener('click', abrirAmigos);
+    $('btnFecharAmigos').addEventListener('click', fecharAmigos);
     $('btnFecharMapa').addEventListener('click', fecharMapa);
 
     /* ---------- Opções ---------- */
     function aplicarSozinho() { document.body.classList.toggle('sozinho', st.sozinho); }
-    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; $('optContar').checked = st.contar; $('optMusica').checked = st.musica; aplicarSozinho();
+    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; $('optContar').checked = st.contar; $('optMusica').checked = st.musica; $('optPulaSozinho').checked = st.pulaSozinho; aplicarSozinho();
     $('optSozinho').addEventListener('change', function () { st.sozinho = this.checked; salvarSt(); aplicarSozinho(); });
     $('optAlto').addEventListener('change', function () { st.alto = this.checked; salvarSt(); });
+    $('optPulaSozinho').addEventListener('change', function () { st.pulaSozinho = this.checked; salvarSt(); });
     $('optContar').addEventListener('change', function () { st.contar = this.checked; salvarSt(); });
     $('optMusica').addEventListener('change', function () { st.musica = this.checked; salvarSt(); if (st.musica) ac(); });
     function ursos() {
