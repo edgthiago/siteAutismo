@@ -30,6 +30,10 @@
     <main id="jogo">
         <p id="mensagem" class="mensagem" role="status" aria-live="polite">Toque ou arraste o dedo no labirinto.</p>
         <div id="rotina" class="rotina" role="img" hidden></div>
+        <div id="tempoBarra" class="tempo" role="img" hidden>
+            <div class="tempo-trilho"><div class="tempo-cheio" id="tempoCheio"></div><span class="tempo-trem" id="tempoTrem" aria-hidden="true">🚂</span></div>
+            <span class="tempo-fim" aria-hidden="true">🏁</span>
+        </div>
 
         <div class="tabuleiro" id="tabuleiro">
             <canvas id="canvas" aria-label="Labirinto. Leve o personagem até o objetivo." tabindex="0"></canvas>
@@ -48,6 +52,7 @@
             <button id="btnNovo" class="btn principal">✨ Novo labirinto</button>
             <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
             <button id="btnEmocao" class="btn">💬 Como eu estou?</button>
+            <button id="btnAlbum" class="btn">📒 Meu álbum</button>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
@@ -85,11 +90,14 @@
             <p class="dica">Grave frases curtas (até 6 segundos). O jogo toca a sua voz nesses momentos. A gravação fica só neste aparelho.</p>
             <div id="listaVozes"></div>
             <label class="opcao"><input type="checkbox" id="optMinhaVoz" checked> Usar minha voz gravada</label>
+            <h3>Tempo de jogar</h3>
+            <p class="dica">Um trenzinho anda numa barra até a 🏁. Quando o tempo acaba, nada é interrompido: ele termina o labirinto atual e aparece “Terminou! Agora é hora…”. O tempo só conta enquanto ele joga.</p>
+            <div class="grupo" id="grupoTempo" role="radiogroup" aria-label="Tempo de jogar"></div>
             <h3>Rotina “Primeiro… Depois…”</h3>
             <label class="opcao"><input type="checkbox" id="optRotina"> Mostrar a rotina na tela</label>
             <p class="dica">Primeiro quantos labirintos?</p>
             <div class="grupo" id="grupoTotal" role="radiogroup" aria-label="Quantidade de labirintos"></div>
-            <p class="dica">Depois vem…</p>
+            <p class="dica">Depois vem… (vale para a rotina e para o tempo de jogar)</p>
             <div class="grupo" id="grupoDepois" role="radiogroup" aria-label="O que vem depois"></div>
             <h3>Foto de prêmio</h3>
             <p class="dica">Escolha uma foto ou desenho (por exemplo, do personagem favorito). Ela aparece quando ele termina a rotina, ou a cada 3 labirintos se não houver rotina. Fica só neste aparelho.</p>
@@ -102,6 +110,7 @@
             <h3>Opções</h3>
             <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
+            <label class="opcao"><input type="checkbox" id="optVoltas"> Caminhos com voltas (menos becos sem saída — bom se ele se frustrar)</label>
             <h3>Dicas</h3>
             <ul class="notas">
                 <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
@@ -131,6 +140,7 @@
             <div class="grande" id="vitEmoji" aria-hidden="true">🎉</div>
             <h2 id="tVit">Você conseguiu!</h2>
             <p id="vitTexto">Muito bem!</p>
+            <p id="vitFig" class="vit-fig" hidden></p>
             <img id="vitFoto" class="vit-foto" alt="Foto de prêmio" hidden>
             <div class="acoes centro">
                 <button class="btn principal" id="vitFim" hidden>✅ Terminei</button>
@@ -139,6 +149,17 @@
                 <button class="btn" id="vitRepetir">🔁 Fazer de novo</button>
                 <button class="btn" id="vitPausa">🌬️ Pausa calma</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Álbum de figurinhas -->
+    <div class="sobreposicao" id="album" hidden>
+        <div class="cartao cartao-largo" role="dialog" aria-modal="true" aria-labelledby="tAlbum">
+            <h2 id="tAlbum">📒 Meu álbum</h2>
+            <p class="info" id="albumConta"></p>
+            <div class="album-grade" id="albumGrade"></div>
+            <p class="em-texto" id="albumNome" aria-live="polite"></p>
+            <div class="acoes centro"><button class="btn principal" id="albumFechar">Voltar ao labirinto</button></div>
         </div>
     </div>
 

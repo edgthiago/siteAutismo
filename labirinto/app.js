@@ -22,7 +22,15 @@
     var DEPOIS = [
         { id: 'lanche', e: '🍎', frase: 'do lanche' }, { id: 'desenho', e: '📺', frase: 'do desenho' },
         { id: 'parque', e: '🛝', frase: 'do parque' }, { id: 'banho', e: '🛁', frase: 'do banho' },
-        { id: 'jantar', e: '🍽️', frase: 'do jantar' }, { id: 'soneca', e: '😴', frase: 'da soneca' }
+        { id: 'jantar', e: '🍽️', frase: 'do jantar' }, { id: 'soneca', e: '😴', frase: 'da soneca' },
+        { id: 'descanso', e: '🛋️', frase: 'de descansar' }
+    ];
+    var FIGURINHAS = [
+        ['🦁', 'Leão'], ['🌉', 'Ponte'], ['🐘', 'Elefante'], ['🏔️', 'Montanha'], ['🦖', 'Dinossauro'], ['🌳', 'Árvore'],
+        ['🐧', 'Pinguim'], ['🏖️', 'Praia'], ['🚁', 'Helicóptero'], ['🦒', 'Girafa'], ['🏰', 'Castelo'], ['🐬', 'Golfinho'],
+        ['🌈', 'Arco-íris'], ['🚜', 'Trator'], ['🐢', 'Tartaruga'], ['🎡', 'Roda-gigante'], ['🚒', 'Caminhão de bombeiro'], ['🐄', 'Vaca'],
+        ['✈️', 'Avião'], ['🌻', 'Girassol'], ['🐙', 'Polvo'], ['🌋', 'Vulcão'], ['⛵', 'Barco'], ['🦉', 'Coruja'],
+        ['🚀', 'Foguete'], ['🍉', 'Melancia'], ['⛄', 'Boneco de neve'], ['🦋', 'Borboleta'], ['🌙', 'Lua'], ['🏆', 'Troféu']
     ];
     var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];
     var EMOCOES = [
@@ -44,7 +52,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -65,7 +73,7 @@
         };
     }
     function gerar(n, seed) {
-        var rnd = mulberry32(seed * 7919 + n);
+        var rnd = mulberry32(seed * 7919 + n + (salvo.voltas ? 104729 : 0));
         var g = new Array(n * n).fill(0), vis = new Array(n * n).fill(false);
         var pilha = [0]; vis[0] = true;
         var nomes = ['up', 'right', 'down', 'left'];
@@ -78,6 +86,20 @@
             if (!op.length) { pilha.pop(); continue; }
             var d = DIR[op[(rnd() * op.length) | 0]], nc = (cy + d.dy) * n + cx + d.dx;
             g[c] |= d.bit; g[nc] |= d.opp; vis[nc] = true; pilha.push(nc);
+        }
+        if (salvo.voltas) {          // abre metade dos becos sem saída, criando voltas
+            for (var i = 0; i < n * n; i++) {
+                var ab = 0; for (var k in DIR) if (g[i] & DIR[k].bit) ab++;
+                if (ab !== 1 || i === 0 || i === n * n - 1 || rnd() < 0.5) continue;
+                var x = i % n, y = (i / n) | 0, fech = [];
+                nomes.forEach(function (nm) {
+                    var dd = DIR[nm], xx = x + dd.dx, yy = y + dd.dy;
+                    if (xx >= 0 && yy >= 0 && xx < n && yy < n && !(g[i] & dd.bit)) fech.push(nm);
+                });
+                if (!fech.length) continue;
+                var e = DIR[fech[(rnd() * fech.length) | 0]];
+                g[i] |= e.bit; g[(y + e.dy) * n + x + e.dx] |= e.opp;
+            }
         }
         return g;
     }
@@ -110,7 +132,7 @@
         var nv = nivelAtual();
         L.nivel = nv; L.n = nv.n; L.seed = seed; salvo.seed = seed;
         L.g = gerar(L.n, seed); L.pos = 0; L.meta = L.n * L.n - 1;
-        L.visitados = { 0: true }; L.trilhos = []; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
+        L.visitados = { 0: true }; L.trilhos = []; L.rota = [0]; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
         colocarPassageiros(); renderRotina();
@@ -118,7 +140,40 @@
         salvar(); desenhar();
     }
     function depoisAtual() { return DEPOIS.filter(function (d) { return d.id === salvo.rotina.depois; })[0] || DEPOIS[0]; }
-    var rotinaFim = false, feitosSessao = 0;   // quantos labirintos da rotina de hoje já foram feitos (não é salvo)
+    var rotinaFim = false, feitosSessao = 0;
+    var sessaoAtiva = false, tempoUsado = 0, tempoAcabou = false, avisouMinuto = false;
+    function renderTempo() {
+        var box = $('tempoBarra'), min = +salvo.tempo || 0;
+        box.hidden = !min; if (!min) return;
+        var frac = Math.min(1, tempoUsado / (min * 60000));
+        $('tempoTrem').style.left = (frac * 100) + '%';
+        $('tempoCheio').style.width = (frac * 100) + '%';
+        box.classList.toggle('acabou', tempoAcabou);
+        var falta = Math.max(0, Math.ceil((min * 60000 - tempoUsado) / 60000));
+        box.setAttribute('aria-label', tempoAcabou ? 'O tempo de jogar acabou. Último labirinto.' : 'Tempo de jogar: falta' + (falta > 1 ? 'm ' : ' ') + falta + ' minuto' + (falta > 1 ? 's' : ''));
+    }
+    setInterval(function () {
+        var min = +salvo.tempo || 0;
+        if (!min || !sessaoAtiva || tempoAcabou || document.hidden || !$('pausa').hidden) return;
+        tempoUsado += 1000;
+        if (!avisouMinuto && min * 60000 - tempoUsado <= 60000 && min > 1) { avisouMinuto = true; msg('Falta pouquinho para acabar o tempo de jogar.'); }
+        if (tempoUsado >= min * 60000) {
+            tempoAcabou = true;
+            msg(L.fim ? comNome('Acabou o tempo de jogar!') : 'Último labirinto! Termine este e depois a gente para.');
+            if (L.fim) mostrarFimSessao();   // já terminou o labirinto: mostra o fim agora
+        }
+        renderTempo();
+    }, 1000);
+    function reiniciarSessao() { feitosSessao = 0; tempoUsado = 0; tempoAcabou = false; avisouMinuto = false; sessaoAtiva = false; renderRotina(); renderTempo(); }
+    function mostrarFimSessao() {
+        var dp = depoisAtual();
+        $('vitEmoji').textContent = dp.e;
+        $('vitoria').querySelector('h2').textContent = comNome('Terminou!');
+        $('vitTexto').textContent = 'Agora é hora ' + dp.frase + '! ' + dp.e;
+        $('vitSubir').hidden = true; $('vitProximo').hidden = true; $('vitFim').hidden = false; $('vitFig').hidden = true;
+        $('vitoria').hidden = false; $('vitFim').focus();
+        if (!tocarVoz('fim')) falar(comNome('Terminou!') + ' Agora é hora ' + dp.frase + '!');
+    }   // quantos labirintos da rotina de hoje já foram feitos (não é salvo)
     function renderRotina() {
         var r = $('rotina'), ro = salvo.rotina;
         r.hidden = !ro.ativa; if (!ro.ativa) return;
@@ -176,7 +231,7 @@
     }
     function desenharVagoes(c) {
         var nv = ehTrem() ? numVagoes(salvo.estrelas) : 0; if (!nv) return;
-        var n = L.n, agora = caminho(0, L.pos), antes = anim ? caminho(0, anim.c0) : agora, t = anim ? animT : 1;
+        var n = L.n, agora = L.rota || [L.pos], antes = anim ? anim.rotaAntes : agora, t = anim ? animT : 1;
         for (var i = nv - 1; i >= 0; i--) {
             var b = agora[agora.length - 2 - i]; if (b === undefined) continue;
             var a = antes[antes.length - 2 - i]; if (a === undefined) a = b;
@@ -201,11 +256,14 @@
         var d = DIR[nm], n = L.n;
         if (!(L.g[L.pos] & d.bit)) { fila = []; return false; }  // parede: apenas não anda, sem aviso
         var x = L.pos % n, y = (L.pos / n) | 0, nx = x + d.dx, ny = y + d.dy;
-        if (d.dx) olhando = d.dx; L.trilhos.push([L.pos, ny * n + nx]); L.pos = ny * n + nx; L.visitados[L.pos] = true;
+        if (d.dx) olhando = d.dx; L.trilhos.push([L.pos, ny * n + nx]);
+        var rotaAntes = L.rota.slice(), nova = ny * n + nx;
+        if (L.rota.length >= 2 && L.rota[L.rota.length - 2] === nova) L.rota.pop(); else L.rota.push(nova);
+        L.pos = nova; L.visitados[L.pos] = true; sessaoAtiva = true;
         tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
         if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); proximo(); }
         else {
-            anim = { x0: x, y0: y, x1: nx, y1: ny, c0: y * n + x, t0: performance.now(), dur: 110 };
+            anim = { x0: x, y0: y, x1: nx, y1: ny, c0: y * n + x, rotaAntes: rotaAntes, t0: performance.now(), dur: 110 };
             requestAnimationFrame(passo);
         }
         return true;
@@ -234,6 +292,7 @@
         Object.keys(salvo.dias).sort().slice(0, -14).forEach(function (k) { delete salvo.dias[k]; });
         var ro = salvo.rotina, rotinaCompleta = false;
         if (ro.ativa) { feitosSessao++; rotinaCompleta = feitosSessao >= ro.total; renderRotina(); }
+        if (tempoAcabou) rotinaCompleta = true;
         salvar(); atualizarStats();
         $('vagoesInfo').textContent = vagoesTexto();
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
@@ -242,6 +301,9 @@
         var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
         if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
         if (ganhouVagao && ehTrem()) texto += ' 🎁 O trem ganhou um vagão novo!';
+        var fig = FIGURINHAS[salvo.concluidos - 1];
+        $('vitFig').hidden = !fig;
+        if (fig) $('vitFig').innerHTML = '<span class="fig-nova" aria-hidden="true">' + fig[0] + '</span> Figurinha nova: <strong>' + fig[1] + '</strong>';
         if (rotinaCompleta) {
             var dp = depoisAtual();
             $('vitEmoji').textContent = dp.e;
@@ -361,7 +423,7 @@
     var TECLAS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
     document.addEventListener('keydown', function (e) {
         if (!$('pausa').hidden) { if (e.key === 'Escape') fecharPausa(); return; }
-        if (!$('vitoria').hidden || !$('emocao').hidden) return;
+        if (!$('vitoria').hidden || !$('emocao').hidden || !$('album').hidden) return;
         var t = e.target.tagName;
         if (t === 'INPUT' || t === 'SUMMARY' || t === 'BUTTON' && e.key === ' ') return;
         var nm = TECLAS[e.key];
@@ -437,10 +499,10 @@
         b.textContent = L.ajuda ? '💡 Esconder bolinhas' : '💡 Mostrar bolinhas';
     }
     $('btnRepetir').addEventListener('click', function () { iniciar(L.seed); });
-    $('btnNovo').addEventListener('click', function () { if (salvo.rotina.ativa && feitosSessao >= salvo.rotina.total) feitosSessao = 0; iniciar(novoSeed()); });
+    $('btnNovo').addEventListener('click', function () { if ((salvo.rotina.ativa && feitosSessao >= salvo.rotina.total) || tempoAcabou) reiniciarSessao(); iniciar(novoSeed()); });
     $('vitProximo').addEventListener('click', function () { iniciar(novoSeed()); });
     $('vitFim').addEventListener('click', function () {
-        $('vitoria').hidden = true; feitosSessao = 0; renderRotina();
+        $('vitoria').hidden = true; reiniciarSessao();
         msg(comNome('Terminou!') + ' Agora é hora ' + depoisAtual().frase + '! ' + depoisAtual().e);
     });
     $('vitRepetir').addEventListener('click', function () { iniciar(L.seed); });
@@ -468,6 +530,27 @@
     $('btnPausa').addEventListener('click', abrirPausa);
     $('vitPausa').addEventListener('click', abrirPausa);
     $('pausaFechar').addEventListener('click', fecharPausa);
+
+    /* ---------- Álbum de figurinhas ---------- */
+    function abrirAlbum() {
+        var g = $('albumGrade'), tem = Math.min(salvo.concluidos, FIGURINHAS.length); g.innerHTML = '';
+        FIGURINHAS.forEach(function (f, i) {
+            var b = document.createElement('button'); b.className = 'fig' + (i < tem ? '' : ' fig-vazia');
+            if (i < tem) {
+                b.innerHTML = '<span aria-hidden="true">' + f[0] + '</span><small>' + f[1] + '</small>'; b.setAttribute('aria-label', f[1]);
+                b.addEventListener('click', function () { $('albumNome').textContent = f[0] + ' ' + f[1]; falar(f[1]); });
+            } else {
+                b.innerHTML = '<span aria-hidden="true">❔</span><small>' + (i + 1) + '</small>'; b.setAttribute('aria-label', 'Figurinha ' + (i + 1) + ', ainda escondida'); b.disabled = true;
+            }
+            g.appendChild(b);
+        });
+        $('albumConta').textContent = tem + ' de ' + FIGURINHAS.length + (tem >= FIGURINHAS.length ? ' — álbum completo! 🏆' : '');
+        $('albumNome').textContent = tem ? 'Toque numa figurinha.' : 'Complete um labirinto para ganhar a primeira!';
+        $('album').hidden = false; $('albumFechar').focus();
+    }
+    $('btnAlbum').addEventListener('click', abrirAlbum);
+    $('albumFechar').addEventListener('click', function () { $('album').hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('album').hidden = true; });
 
     /* ---------- Como eu estou? ---------- */
     function abrirEmocao() {
@@ -685,6 +768,11 @@
     $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
     $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
+    [0, 5, 10, 15, 20].forEach(function (m) {
+        chip($('grupoTempo'), 'tempo', String(m), m ? m + ' min' : 'Sem limite', m === (+salvo.tempo || 0), function (v) { salvo.tempo = +v; salvar(); reiniciarSessao(); });
+    });
+    $('optVoltas').checked = !!salvo.voltas;
+    $('optVoltas').addEventListener('change', function () { salvo.voltas = this.checked; salvar(); iniciar(L.seed); });
     $('optRotina').checked = !!salvo.rotina.ativa; $('optPass').checked = !!salvo.passageiros;
     $('optRotina').addEventListener('change', function () { salvo.rotina.ativa = this.checked; feitosSessao = 0; salvar(); renderRotina(); });
     $('optPass').addEventListener('change', function () { salvo.passageiros = this.checked; salvar(); iniciar(L.seed); });
@@ -704,7 +792,11 @@
 
     /* ---------- Início ---------- */
     window.addEventListener('resize', ajustarTamanho);
-    aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats(); listas(); mostrarFoto();
+    (function () {   // trenzinho azul na barra de tempo
+        var tt = $('tempoTrem'), cv = document.createElement('canvas'); cv.width = cv.height = 64; cv.style.cssText = 'width:32px;height:32px;display:block';
+        desenharTrem(cv.getContext('2d'), 32, 34, 54, 1); tt.textContent = ''; tt.appendChild(cv);
+    })();
+    aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats(); listas(); mostrarFoto(); renderTempo();
     iniciar(salvo.seed || 1);
     ajustarTamanho();
 })();
