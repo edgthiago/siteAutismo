@@ -1,0 +1,22 @@
+/* Barra fixa de atividades, igual em todas as telas da criança (mesma ordem, mesmo lugar). */
+(function () {
+    'use strict';
+    var ITENS = [
+        ['index.html', '🚂', 'Labirinto'], ['trilhos.html', '🛤️', 'Trilhos'], ['memoria.html', '🃏', 'Memória'],
+        ['historias.html', '📖', 'Histórias'], ['rotina.html', '🗓️', 'Rotina'], ['espera.html', '⏳', 'Relógio']
+    ];
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
+    if (s.barra === false) return;   // os pais podem esconder a barra (modo foco)
+    var aqui = location.pathname.split('/').pop() || 'index.html';
+    var nav = document.createElement('nav'); nav.className = 'barra-jogos'; nav.setAttribute('aria-label', 'Atividades');
+    ITENS.forEach(function (it) {
+        var a = document.createElement('a'); a.href = it[0];
+        a.innerHTML = '<span aria-hidden="true"></span><small></small>';
+        a.firstChild.textContent = it[1]; a.lastChild.textContent = it[2];
+        if (it[0] === aqui) a.setAttribute('aria-current', 'page');
+        nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+    document.body.classList.add('com-barra');
+})();

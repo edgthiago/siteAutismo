@@ -55,11 +55,6 @@
             <button id="btnEmocao" class="btn">💬 Como eu estou?</button>
             <button id="btnAlbum" class="btn">📒 Meu álbum</button>
             <button id="btnHoje" class="btn">📅 Labirinto de hoje</button>
-            <a class="btn" href="historias.html">📖 Histórias</a>
-            <a class="btn" href="rotina.html">🗓️ Rotina</a>
-            <a class="btn" href="espera.html">⏳ Relógio</a>
-            <a class="btn" href="memoria.html">🃏 Memória</a>
-            <a class="btn" href="trilhos.html">🛤️ Trilhos</a>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
@@ -122,6 +117,7 @@
             <h3>Opções</h3>
             <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
+            <label class="opcao"><input type="checkbox" id="optBarra" checked> Mostrar a barra de atividades embaixo (desmarque para um modo só de labirintos)</label>
             <label class="opcao"><input type="checkbox" id="optVoltas"> Caminhos com voltas (menos becos sem saída — bom se ele se frustrar)</label>
             <h3>Dicas</h3>
             <ul class="notas">
@@ -205,6 +201,7 @@
 
     <script src="nucleo.js"></script>
     <script src="app.js"></script>
+    <script src="barra.js"></script>
     <script src="atualizar.js"></script>
 </body>
 </html>
