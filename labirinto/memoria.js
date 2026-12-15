@@ -162,7 +162,8 @@
     })();
     function tocarVoz(id) {
         if (!vozes[id] || jogo.usarMinhaVoz === false) return false;
-        try { var a = new Audio(vozes[id]); var p = a.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; }
+        if (jogo.silencio || jogo.volGravada === 0) return false;
+        try { var a = new Audio(vozes[id]); a.volume = N.vol('gravada'); var p = a.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; }
     }
 
     $('btnNovo').addEventListener('click', novo);

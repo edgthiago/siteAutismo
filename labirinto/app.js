@@ -113,7 +113,8 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null
+        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null,
+        volSom: 5, volVoz: 10, volGravada: 10, velVoz: 0.85, silencio: false
     };
     try {
         var lido = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -756,8 +757,8 @@
         if (blob) audios[id] = URL.createObjectURL(blob); else delete audios[id];
     }
     function tocarVoz(id) {
-        if (!audios[id] || salvo.usarMinhaVoz === false) return false;
-        try { if (tocando) tocando.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); tocando = new Audio(audios[id]); var pr = tocando.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { return false; }
+        if (!audios[id] || salvo.usarMinhaVoz === false || salvo.silencio || !(salvo.volGravada > 0)) return false;
+        try { if (tocando) tocando.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); tocando = new Audio(audios[id]); tocando.volume = Math.min(1, salvo.volGravada / 10); var pr = tocando.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { return false; }
         return true;
     }
     function montarVozes() {
@@ -968,15 +969,55 @@
     function aplicarMov() { document.body.classList.toggle('menos-mov', !!salvo.menosMov); }
     function atualizarStats() { marcarNovidade(); $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
 
-    $('optVoz').checked = !!salvo.voz; $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
-    $('optSom').checked = !!salvo.som; $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
-    $('optSom').addEventListener('change', function () { salvo.som = this.checked; salvar(); tom(440, 0.3, 0.06); });
+    $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
+    $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
+    /* ---------- Sons e volume ---------- */
+    var MODOS_SOM = [{ v: 'tudo', t: '🔊 Tudo', som: true, voz: true }, { v: 'narrador', t: '🗣️ Só narrador', som: false, voz: true },
+        { v: 'sons', t: '🚂 Só sons do trem', som: true, voz: false }, { v: 'silencio', t: '🔇 Silêncio', som: false, voz: false }];
+    function modoSomAtual() {
+        if (salvo.silencio) return 'silencio';
+        return salvo.som && salvo.voz ? 'tudo' : salvo.voz ? 'narrador' : salvo.som ? 'sons' : 'silencio';
+    }
+    function montarSom() {
+        $('grupoModoSom').innerHTML = ''; $('grupoVelVoz').innerHTML = '';
+        MODOS_SOM.forEach(function (m) {
+            chip($('grupoModoSom'), 'modoSom', m.v, m.t, m.v === modoSomAtual(), function () {
+                salvo.som = m.som; salvo.voz = m.voz; salvo.silencio = m.v === 'silencio'; salvar(); montarSom();
+                if (m.voz) falar('Olá! Eu sou o narrador.'); else if (window.speechSynthesis) speechSynthesis.cancel();
+                if (m.som) tchucTeste();
+            });
+        });
+        [[0.7, '🐢 Bem devagar'], [0.85, '🙂 Devagar'], [1, '🐇 Normal']].forEach(function (x) {
+            chip($('grupoVelVoz'), 'velVoz', String(x[0]), x[1], Math.abs(x[0] - salvo.velVoz) < 0.01, function () { salvo.velVoz = x[0]; salvar(); falar('Assim está bom?'); });
+        });
+        var desligado = { volSom: !salvo.som, volVoz: !salvo.voz, volGravada: salvo.silencio };
+        ['volSom', 'volVoz', 'volGravada'].forEach(function (id) {
+            $(id).value = salvo[id];
+            var n = +salvo[id], pct = id === 'volSom' ? Math.round(n * 20) : n * 10;
+            $(id + 'Txt').textContent = desligado[id] ? 'desligado' : (n === 0 ? 'mudo' : pct + '%');
+            $(id).setAttribute('aria-valuetext', $(id + 'Txt').textContent);
+        });
+    }
+    function tchucTeste() { var s = salvo.som; salvo.som = true; tchuc(); setTimeout(tchuc, 180); salvo.som = s; }
+    var testeVol = null;
+    ['volSom', 'volVoz', 'volGravada'].forEach(function (id) {
+        $(id).addEventListener('input', function () {
+            salvo[id] = +this.value; salvar(); montarSom();
+            if (id === 'volSom') LabNucleo.atualizarVolume();
+            clearTimeout(testeVol);
+            testeVol = setTimeout(function () {   // toca um exemplo quando para de mexer
+                if (id === 'volSom') tchucTeste();
+                else if (id === 'volVoz') { var v = salvo.voz; salvo.voz = true; falar('Este é o volume do narrador.'); salvo.voz = v; }
+                else { var u = salvo.usarMinhaVoz; salvo.usarMinhaVoz = true; if (!tocarVoz('vitoria') && !tocarVoz('inicio')) { var fam = (salvo.familia || []).filter(function (f) { return audios['pass-' + f.id]; })[0]; if (fam) tocarVoz('pass-' + fam.id); } salvo.usarMinhaVoz = u; }
+            }, 350);
+        });
+    });
+    montarSom();
     $('campoNome').value = nome();
     $('campoNome').addEventListener('input', function () { salvo.nome = this.value; salvar(); });
     $('campoNome').addEventListener('change', function () { msg(comNome('Olá!')); });
     $('optMinhaVoz').checked = salvo.usarMinhaVoz !== false;
     $('optMinhaVoz').addEventListener('change', function () { salvo.usarMinhaVoz = this.checked; salvar(); });
-    $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
     $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
     [0, 5, 10, 15, 20].forEach(function (m) {

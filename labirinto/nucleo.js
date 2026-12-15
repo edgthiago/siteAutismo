@@ -255,6 +255,38 @@
         { id: 'dificil', nome: 'Difícil', n: 10 },
         { id: 'muito-dificil', nome: 'Muito difícil', n: 14 }
     ];
+    /* Volumes (iguais em todas as telas). Guardados no labirinto-v1:
+       volSom 0–10 (5 = normal, 10 = o dobro), volVoz 0–10 (narrador), volGravada 0–10 (vozes da família), velVoz (velocidade do narrador). */
+    function cfgJogo() { var c = null; try { c = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {} return (c && typeof c === 'object') ? c : {}; }
+    function nivelVol(v, padrao) { v = +v; return isFinite(v) && v >= 0 ? Math.min(10, v) : padrao; }
+    function vol(tipo) {
+        var c = cfgJogo();
+        if (tipo === 'som') return nivelVol(c.volSom, 5) / 5;
+        if (tipo === 'voz') return nivelVol(c.volVoz, 10) / 10;
+        if (tipo === 'gravada') return c.silencio ? 0 : nivelVol(c.volGravada, 10) / 10;
+        return 1;
+    }
+    function velocidade() { var v = +cfgJogo().velVoz; return v >= 0.5 && v <= 1.3 ? v : 0.85; }
+    // Todo som de efeito (trem, plim, melodias) passa por um volume geral: troca o "destination" de cada AudioContext.
+    var contextos = [];
+    (function () {
+        if (typeof window === 'undefined') return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || AC.__lab) return;
+        function LabAC(op) {
+            var c = op ? new AC(op) : new AC();
+            try {
+                var mg = c.createGain(); mg.gain.value = vol('som'); mg.connect(c.destination);
+                Object.defineProperty(c, 'destination', { value: mg, configurable: true });
+                contextos.push(mg);
+            } catch (e) {}
+            return c;
+        }
+        LabAC.prototype = AC.prototype; LabAC.__lab = true;
+        window.AudioContext = LabAC; if (window.webkitAudioContext) window.webkitAudioContext = LabAC;
+    })();
+    function atualizarVolume() { var v = vol('som'); contextos.forEach(function (g) { try { g.gain.value = v; } catch (e) {} }); }
+
     /* Voz falada igual em todas as telas: sem ler emojis, devagar e, se houver, com uma voz do Brasil. */
     var vozBR = null;
     function escolherVoz() {
@@ -275,7 +307,8 @@
             var limpo = String(txt).replace(/[^\p{L}\p{N}\s.,!?…:;'"()-]/gu, ' ').replace(/\s+/g, ' ').trim();
             if (!limpo) return;
             speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(limpo); u.lang = 'pt-BR'; u.rate = 0.85;
+            var v = vol('voz'); if (v <= 0) return;
+            var u = new SpeechSynthesisUtterance(limpo); u.lang = 'pt-BR'; u.rate = velocidade(); u.volume = v;
             if (vozBR) u.voice = vozBR;
             speechSynthesis.speak(u);
         } catch (e) {}
@@ -294,5 +327,5 @@
     }
     function textoPremio(r) { return r ? ' Ganhou uma estrela ⭐ e figurinha nova no álbum! 🆕' : ''; }
     var raiz = typeof window !== 'undefined' ? window : globalThis;
-    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, URSOS: URSOS, desenharUrso: desenharUrso, dizer: dizer, ganharPremio: ganharPremio, textoPremio: textoPremio };
+    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, URSOS: URSOS, desenharUrso: desenharUrso, dizer: dizer, ganharPremio: ganharPremio, textoPremio: textoPremio, vol: vol, atualizarVolume: atualizarVolume };
 })();
