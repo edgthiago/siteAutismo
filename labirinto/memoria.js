@@ -118,6 +118,7 @@
         }
     }
     function fim() {
+        if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
         $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares.';
         $('fim').hidden = false; $('btnDeNovo').focus(); falar($('fimTexto').textContent); piui();
     }
@@ -156,4 +157,5 @@
     $('btnNovo').addEventListener('click', novo);
     $('btnDeNovo').addEventListener('click', novo);
     opcoes(); novo();
+    if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return $('fim').hidden; }, aviso: function (t) { $('msg').textContent = t; } });
 })();
