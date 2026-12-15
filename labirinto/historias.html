@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Histórias do trenzinho</title>
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="historias.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>📖 Histórias</h1>
+        <a class="btn pequeno" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <!-- Lista de histórias -->
+        <section id="lista" aria-labelledby="tLista">
+            <h2 id="tLista" class="sr">Escolha uma história</h2>
+            <p class="mensagem">Escolha uma história.</p>
+            <div class="h-grade" id="grade"></div>
+
+            <details class="painel" id="painelPais">
+                <summary>👨‍👩‍👦 Para os pais: criar uma história</summary>
+                <p class="dica">Histórias sociais ajudam a criança a saber o que vai acontecer numa situação nova (uma viagem, uma festa, um exame) e o que ela pode fazer. Use frases curtas, na primeira pessoa (“Eu vou…”), contando o que acontece e o que ela pode fazer, com tom calmo e positivo. Leiam juntos alguns dias antes. As histórias ficam salvas só neste aparelho.</p>
+                <form id="formHist" class="h-form">
+                    <label>Título <input type="text" id="hTitulo" class="campo" maxlength="40" placeholder="Ex.: Vamos à casa da vovó" required></label>
+                    <label>Emoji da capa <input type="text" id="hCapa" class="campo curto" maxlength="4" placeholder="🏡"></label>
+                    <div id="hPaginas"></div>
+                    <div class="acoes esquerda">
+                        <button type="button" class="btn" id="hMais">➕ Página</button>
+                        <button type="submit" class="btn principal">💾 Salvar história</button>
+                        <button type="button" class="btn" id="hCancelar" hidden>Cancelar edição</button>
+                    </div>
+                </form>
+            </details>
+        </section>
+
+        <!-- Leitura -->
+        <section id="leitura" hidden aria-live="polite">
+            <div class="h-livro">
+                <div class="h-cena" id="cena"></div>
+                <p class="h-texto" id="texto"></p>
+                <div class="h-pontos" id="pontos" aria-hidden="true"></div>
+            </div>
+            <div class="acoes">
+                <button class="btn" id="btnAnt" aria-label="Página anterior">◀ Voltar</button>
+                <button class="btn principal" id="btnProx" aria-label="Próxima página">Próxima ▶</button>
+            </div>
+            <div class="acoes">
+                <button class="btn" id="btnOuvir">🔊 Ouvir</button>
+                <button class="btn" id="btnLista">📚 Outras histórias</button>
+                <button class="btn" id="btnEditar" hidden>✏️ Editar</button>
+                <button class="btn" id="btnApagar" hidden>🗑️ Apagar</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="nucleo.js"></script>
+    <script src="historias.js"></script>
+</body>
+</html>
