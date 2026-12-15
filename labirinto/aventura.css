@@ -21,6 +21,14 @@ body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
 .av-ursos canvas { width: 40px; height: 40px; }
 .av-potes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; font-size: 1.5rem; margin: 4px 0; }
 .av-potes .vazio { opacity: .25; filter: grayscale(1); }
+.av-inicio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(255,255,255,.82); color: #1b2a3a; text-align: center; cursor: pointer; animation: av-aparece .35s ease; }
+.av-inicio[hidden] { display: none; }
+body.menos-mov .av-inicio { animation: none; }
+@keyframes av-aparece { from { opacity: 0; } }
+.av-inicio-e { font-size: clamp(2.6rem, 14vw, 4rem); line-height: 1.1; }
+.av-inicio strong { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+.av-inicio span:not(.av-inicio-e) { font-size: 1.3rem; font-weight: 800; }
+.av-inicio small { font-size: 1.05rem; font-weight: 700; margin-top: 6px; background: #fff3cf; color: #3b2a00; border-radius: 999px; padding: 4px 14px; }
 .av-extras { margin-top: 6px; }
 .av-passos { list-style: none; padding: 0; margin: 8px 0 14px; text-align: left; display: grid; gap: 10px; }
 .av-passos li { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 700; }

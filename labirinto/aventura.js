@@ -22,7 +22,7 @@
     st.fase = Math.max(1, Math.min(999, Math.floor(+st.fase) || 1));
     st.max = Math.max(0, Math.min(999, Math.floor(+st.max) || 0));
     st.sozinho = !!st.sozinho; st.alto = !!st.alto; st.viu = !!st.viu;
-    st.contar = st.contar !== false; st.musica = !!st.musica; st.pulaSozinho = !!st.pulaSozinho;
+    st.contar = st.contar !== false; st.musica = !!st.musica; st.pulaSozinho = !!st.pulaSozinho; st.melTotal = Math.max(0, Math.floor(+st.melTotal) || 0);
     if (!st.douradas || typeof st.douradas !== 'object' || Array.isArray(st.douradas)) st.douradas = {};
     if (!st.amigos || typeof st.amigos !== 'object' || Array.isArray(st.amigos)) st.amigos = {};
     if (typeof st.urso !== 'string') st.urso = '';
@@ -129,8 +129,17 @@
         $('hudFase').textContent = 'Fase ' + st.fase + ' ' + F.bioma.e;
         hud(); ajustar();
         $('msg').textContent = 'Leve ' + oUrso() + ' até a casinha 🏠 e pegue os potes de mel 🍯.';
-        if ($('ajuda').hidden) falar(repetir ? 'Vamos de novo!' : 'Vamos levar ' + oUrso() + ' até a casinha! Pegue os potes de mel.');
+        $('inicioE').textContent = F.bioma.e; $('inicioFase').textContent = 'Fase ' + st.fase;
+        $('inicioNome').textContent = F.bioma.nome; $('inicioQuem').textContent = espera ? '🏠 ' + espera.nome + ' espera na casinha' : '🏠 Até a casinha!';
+        $('inicio').hidden = false; tInicio = 2.4;
+        if ($('ajuda').hidden) falar(fraseInicio(repetir));
     }
+    var tInicio = 0;
+    function fraseInicio(repetir) {
+        return (repetir ? 'Vamos de novo! ' : 'Fase ' + st.fase + '. ' + F.bioma.nome + '! ') + 'Vamos levar ' + oUrso() + ' até a casinha.' + (espera ? ' ' + espera.nome + ' está esperando.' : '');
+    }
+    function tirarInicio() { if (!$('inicio').hidden) { $('inicio').hidden = true; tInicio = 0; } }
+    $('inicio').addEventListener('pointerdown', function (e) { e.preventDefault(); ac(); tirarInicio(); });
     function hud() {
         $('hudMel').textContent = '🍯 ' + pegos + ' de ' + F.mel.length + (achouDourada ? ' ⭐' : '');
         var pc = Math.max(0, Math.min(100, (u.x - 2.5) / (F.casa - 2.5) * 100)).toFixed(1) + '%';
@@ -139,7 +148,7 @@
 
     /* ---------- Física simples em "quadradinhos" ---------- */
     function alturaCol(c) { return (c < 0 || c >= F.W) ? 99 : F.chao[c]; }
-    function pedirPulo() { if (!chegou) tPulo = 0.15; ac(); }
+    function pedirPulo() { if (!$('inicio').hidden) { tirarInicio(); return; } if (!chegou) tPulo = 0.15; ac(); }
     function passo(dt) {
         tempoJogo += dt;
         var dir = 0;
@@ -270,7 +279,9 @@
     function vitoria() {
         var r = N.ganharPremio();   // mesmo progresso dos labirintos (estrelas e álbum)
         var todos = pegos === F.mel.length;
-        st.max = Math.max(st.max, st.fase); st.melhor[st.fase] = Math.max(+st.melhor[st.fase] || 0, pegos); salvarSt();
+        var antes = st.melTotal; st.melTotal += pegos;
+        st.max = Math.max(st.max, st.fase); st.melhor[st.fase] = Math.max(+st.melhor[st.fase] || 0, pegos); salvarSt(); resumo();
+        var marco = Math.floor(st.melTotal / 50) > Math.floor(antes / 50) ? Math.floor(st.melTotal / 50) * 50 : 0;
         if (window.LabTempo && LabTempo.acabou()) { LabTempo.mostrarFim(falar); novo(true); return; }
         $('fimIcone').textContent = todos ? '🍯' : '🏠';
         $('tFim').textContent = todos ? 'Pegou todos os potes!' : 'Chegou na casinha!';
@@ -278,6 +289,7 @@
         if (junto) t += ' ' + oBicho(junto.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' veio junto!' + (junto.novo ? ' Amigo novo nos 🐾 Amigos!' : '');
         if (achouDourada) t += ' Achou a estrela dourada! ⭐';
         if (espera) t += ' ' + espera.nome + ' estava esperando!';
+        if (marco) t += ' Você já juntou ' + marco + ' potes de mel! 🍯🎉';
         var potes = $('fimPotes'); potes.innerHTML = '';
         F.mel.forEach(function (m, i) { var sp = document.createElement('span'); sp.textContent = '🍯'; if (i >= pegos) sp.className = 'vazio'; potes.appendChild(sp); });
         $('fimTexto').textContent = t + N.textoPremio(r);
@@ -320,7 +332,18 @@
         ursoImg = {}; ursoMedida = { est: est, tam: tam, S: S };
         desenhar();
     }
-    function emoji(e, x, y, tam) { g.fillStyle = '#000'; g.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(e, x, y); }
+    var spriteEmoji = {}, nSprites = 0;
+    function emoji(e, x, y, tam) {
+        var k = e + '|' + Math.round(tam), c = spriteEmoji[k];
+        if (!c) {
+            if (nSprites > 300) { spriteEmoji = {}; nSprites = 0; }
+            var lado = Math.ceil(tam * 1.5); c = document.createElement('canvas'); c.width = c.height = lado;
+            var cg = c.getContext('2d'); cg.textAlign = 'center'; cg.textBaseline = 'alphabetic'; cg.fillStyle = '#000';
+            cg.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; cg.fillText(e, lado / 2, lado * 0.8);
+            spriteEmoji[k] = c; nSprites++;
+        }
+        g.drawImage(c, x - c.width / 2, y - c.height * 0.8);
+    }
     function balao(txt, x, y) {
         g.font = '800 ' + Math.round(T * 0.42) + 'px system-ui,sans-serif';
         var w = g.measureText(txt).width + T * 0.5, h = T * 0.66, bx = Math.max(4, Math.min(cv.width - w - 4, x - w / 2)), by = y - h;
@@ -470,6 +493,7 @@
         var dt = ultimo ? Math.min((t - ultimo) / 1000, 1 / 30) : 0; ultimo = t;
         if (F && dt > 0) {
             if (tEntrada >= 0) { tempoJogo += dt; entrar(dt); }
+            else if (!$('inicio').hidden) { if (!janelaAberta()) { tInicio -= dt; if (tInicio <= 0) tirarInicio(); } }
             else if (!chegou && !janelaAberta()) passo(dt);
             animar(dt);
         }
@@ -534,13 +558,18 @@
     }
     function fecharAjuda() {
         ac(); $('ajuda').hidden = true; st.viu = true; salvarSt(); ultimo = 0;
-        falar('Vamos levar ' + oUrso() + ' até a casinha! Pegue os potes de mel.');
+        falar(fraseInicio(false));
     }
     $('btnVamos').addEventListener('click', fecharAjuda);
     $('btnComoJogar').addEventListener('click', abrirAjuda);
 
     /* ---------- Mapa das fases ---------- */
+    function resumo() {
+        var amg = TODOS_AMIGOS.filter(function (e) { return st.amigos[e]; }).length, dour = Object.keys(st.douradas).length, feitas = Object.keys(st.melhor).length;
+        $('resumo').textContent = 'Fases feitas: ' + feitas + ' · Estrelas douradas: ' + dour + ' · Amigos: ' + amg + ' de ' + TODOS_AMIGOS.length + ' · Potes de mel juntados: ' + st.melTotal;
+    }
     function abrirMapa() {
+        $('mapaTotal').textContent = '🍯 ' + st.melTotal + ' potes de mel juntados ao todo';
         var lista = $('listaFases'), ate = Math.max(st.max + 1, st.fase); lista.innerHTML = '';
         for (var n = 1; n <= ate; n++) (function (n) {
             var b = document.createElement('button'), total = gerarFase(n).mel.length, m = Math.min(+st.melhor[n] || 0, total), feita = n <= st.max && st.melhor[n] !== undefined;
@@ -627,7 +656,7 @@
     function falar(txt) { if (!jogo.voz || !window.speechSynthesis) return; N.dizer(txt); }
 
     if (/[?&]teste\b/.test(location.search)) window.avTeste = { junto: function () { return junto; }, espera: function () { return espera; }, fase: function () { return F; }, urso: function () { return u; }, cam: function () { return { camX: camX, T: T, dpr: dpr }; } };
-    ursos();
+    ursos(); resumo();
     if (!st.viu) abrirAjuda();
     novo(false); requestAnimationFrame(quadro);
     if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return !janelaAberta() && !chegou; }, aviso: function (t) { $('msg').textContent = t; } });
