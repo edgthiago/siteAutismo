@@ -22,7 +22,7 @@
     st.fase = Math.max(1, Math.min(999, Math.floor(+st.fase) || 1));
     st.max = Math.max(0, Math.min(999, Math.floor(+st.max) || 0));
     st.sozinho = !!st.sozinho; st.alto = !!st.alto; st.viu = !!st.viu;
-    st.contar = st.contar !== false;
+    st.contar = st.contar !== false; st.musica = !!st.musica;
     if (typeof st.urso !== 'string') st.urso = '';
     if (!st.melhor || typeof st.melhor !== 'object' || Array.isArray(st.melhor)) st.melhor = {};
     function salvarSt() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
@@ -42,6 +42,17 @@
     ];
     var NOMES = { '🐰': 'Coelho', '🐇': 'Coelho', '🐿️': 'Esquilo', '🦋': 'Borboleta', '🦔': 'Ouriço', '🦀': 'Caranguejo', '🐢': 'Tartaruga', '🐦': 'Passarinho',
         '🐧': 'Pinguim', '🦊': 'Raposa', '🦉': 'Coruja', '🐄': 'Vaca', '🐑': 'Ovelha', '🐝': 'Abelha', '🐓': 'Galo' };
+    var FEM = { 'Borboleta': 1, 'Tartaruga': 1, 'Raposa': 1, 'Coruja': 1, 'Vaca': 1, 'Ovelha': 1, 'Abelha': 1 };
+    function oBicho(e) { var n = NOMES[e] || 'Amigo'; return (FEM[n] ? 'a ' : 'o ') + n.toLowerCase(); }
+    // alguém da família espera na casinha (troca a cada fase)
+    var familia = (Array.isArray(jogo.familia) ? jogo.familia : [{ id: 'mamae', e: '👩', nome: 'Mamãe' }, { id: 'papai', e: '👨', nome: 'Papai' }, { id: 'vovo', e: '👵', nome: 'Vovó' }]).filter(function (f) { return f && typeof f === 'object' && String(f.nome || '').trim(); });
+    var fotos = {};
+    function quemEspera(n) {
+        if (!familia.length) return null;
+        var f = familia[(n - 1) % familia.length];
+        if (f.foto && typeof f.foto === 'string' && !fotos[f.id]) { fotos[f.id] = new Image(); fotos[f.id].src = f.foto; }
+        return { nome: String(f.nome).trim(), e: typeof f.e === 'string' && f.e ? f.e : '🙂', foto: f.foto ? fotos[f.id] : null };
+    }
     function bioma(n) { return BIOMAS[(n - 1) % BIOMAS.length]; }
 
     /* ---------- Fase (sempre a mesma para o mesmo número: dá para repetir) ---------- */
@@ -59,7 +70,7 @@
         }
         // trechos planos: plataformas de madeira, camas elásticas e potes de mel
         var ultimoMel = 3, longe = function (i) { return !plats.some(function (p) { return i - p.x1 < 4; }) && !camas.some(function (c) { return i - c.x < 4; }); };
-        for (i = 7; i < W - 7; i++) {
+        for (i = 7; i < W - 10; i++) {
             var plano = chao[i - 1] === chao[i] && chao[i] === chao[i + 1] && chao[i + 1] === chao[i + 2];
             if (n > 2 && plano && chao[i] <= 2 && (r() < 0.14 || (!camas.length && i > 9)) && longe(i)) {
                 camas.push({ x: i + 0.5, mola: 0 }); mel.push({ x: i + 1.7, y: chao[i] + 3.2 }); ultimoMel = i + 1; i += 3; continue;
@@ -73,20 +84,20 @@
             }
         }
         var b = bioma(n);
-        for (i = 2; i < W - 6; i += 2 + Math.floor(r() * 3)) {
+        for (i = 2; i < W - 8; i += 2 + Math.floor(r() * 3)) {
             if (camas.some(function (c) { return Math.abs(c.x - i - 0.5) < 1; })) continue;
             var amigo = r() < 0.3;
             deco.push({ x: i + 0.5, e: amigo ? b.amigos[Math.floor(r() * b.amigos.length)] : b.deco[Math.floor(r() * b.deco.length)], amigo: amigo, fase: r() * 6, salto: 0, balao: '', tBalao: 0, oi: false });
         }
         var nuvens = []; for (i = 0; i < 8; i++) nuvens.push({ x: r() * 40, y: 5.6 + r() * 1.6, s: 0.7 + r() * 0.6 });
-        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, casa: W - 4, bioma: b };
+        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, casa: W - 6, bioma: b };
     }
 
     /* ---------- Estado ---------- */
     var G = 30, VEL = 4.2, MEIA = 0.32;
     var u = { x: 2.5, y: 2, vy: 0, chao: true, lado: 1, andando: false };
     var pegos = 0, chegou = false, tCoiote = 0, tPulo = 0, parado = 0, avisouPulo = false, tempoJogo = 0, brilhos = [], confete = [];
-    var tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0;
+    var tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0, junto = null, rastro = [], pouso = 0, poeira = [], espera = null, avisouEspera = false;
     var segura = { esq: false, dir: false }, passoTeclado = 0, passoLado = 1;
 
     function novo(proxima, repetir) {
@@ -94,6 +105,7 @@
         F = gerarFase(st.fase);
         u = { x: 2.5, y: F.chao[2], vy: 0, chao: true, lado: 1, andando: false };
         pegos = 0; chegou = false; parado = 0; brilhos = []; confete = []; tempoJogo = 0; tEntrada = -1; alfaUrso = 1; naCama = null; pulosCama = 0;
+        junto = null; rastro = [{ x: u.x, y: u.y }]; pouso = 0; poeira = []; espera = quemEspera(st.fase); avisouEspera = false;
         $('fim').hidden = true; $('btnPular').classList.remove('chama');
         $('hudFase').textContent = 'Fase ' + st.fase + ' ' + F.bioma.e;
         hud(); ajustar();
@@ -138,7 +150,12 @@
         if (u.vy <= 0) F.plats.forEach(function (p) {
             if (y0 >= p.y - 0.001 && u.y <= p.y && u.x + MEIA > p.x0 && u.x - MEIA < p.x1) base = Math.max(base, p.y);
         });
+        var estavaNoAr = !u.chao, vyQueda = u.vy;
         if (u.y <= base) { u.y = base; u.vy = 0; u.chao = true; } else u.chao = false;
+        if (estavaNoAr && u.chao && vyQueda < -6 && !menosMov) {
+            pouso = 0.16;
+            for (var k = 0; k < 6; k++) poeira.push({ x: u.x + (k - 2.5) * 0.12, y: u.y + 0.05, vx: (k - 2.5) * 0.5, t: 0 });
+        }
         // cama elástica: pula sozinho ao pisar (um pulo grande e um menor, depois para)
         var cama = null;
         if (u.chao) F.camas.forEach(function (c) { if (Math.abs(u.x - c.x) < 0.55 && Math.abs(u.y - F.chao[Math.floor(c.x)]) < 0.01) cama = c; });
@@ -165,8 +182,19 @@
         });
         // amigos dizem "oi" quando o urso passa
         F.deco.forEach(function (d) {
-            if (d.amigo && !d.oi && Math.abs(u.x - d.x) < 1.1) { d.oi = true; cumprimentar(d, 'Oi!', false); }
+            if (d.amigo && !d.oi && Math.abs(u.x - d.x) < 1.1) {
+                d.oi = true;
+                if (!junto) {
+                    junto = { e: d.e, x: d.x, y: F.chao[Math.floor(d.x)] }; d.foi = true; piu();
+                    rastro = [{ x: d.x, y: junto.y }, { x: u.x, y: u.y }];
+                    var txt = oBicho(d.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' vai junto!';
+                    $('msg').textContent = txt + ' ' + d.e; falar(txt);
+                } else cumprimentar(d, 'Oi!', false);
+            }
         });
+        var ul = rastro[rastro.length - 1];
+        if (Math.abs(u.x - ul.x) + Math.abs(u.y - ul.y) > 0.05) { rastro.push({ x: u.x, y: u.y }); if (rastro.length > 60) rastro.shift(); }
+        if (espera && !avisouEspera && F.casa - u.x < 5) { avisouEspera = true; $('msg').textContent = espera.nome + ' está esperando na casinha! 🏠'; }
         if (andou || !u.chao) hud();
         if (u.x >= F.casa) chegar();
     }
@@ -176,6 +204,14 @@
     }
     function animar(dt) {
         brilhos = brilhos.filter(function (b) { b.t += dt; return b.t < 0.7; });
+        poeira = poeira.filter(function (p) { p.t += dt; p.x += p.vx * dt; p.y += 0.4 * dt; return p.t < 0.4; });
+        pouso = Math.max(0, pouso - dt);
+        if (junto) {   // o amigo segue o urso, uns passinhos atrás
+            var alvo = rastro[Math.max(0, rastro.length - 16)];
+            junto.lado = alvo.x > junto.x + 0.01 ? 1 : alvo.x < junto.x - 0.01 ? -1 : junto.lado || 1;
+            junto.anda = Math.abs(alvo.x - junto.x) > 0.02;
+            junto.x += (alvo.x - junto.x) * Math.min(1, dt * 8); junto.y += (alvo.y - junto.y) * Math.min(1, dt * 8);
+        }
         confete = confete.filter(function (c) { c.t += dt; c.y -= c.v * dt; c.x += Math.sin(c.t * 3 + c.f) * 0.6 * dt; return c.t < 3; });
         if (F) F.deco.forEach(function (d) { d.salto = Math.max(0, d.salto - dt); d.tBalao = Math.max(0, d.tBalao - dt); });
     }
@@ -189,8 +225,9 @@
     function entrar(dt) {
         tEntrada += dt; u.lado = 1; u.andando = true;
         if (u.x < F.casa + 1) u.x = Math.min(F.casa + 1, u.x + 2 * dt);
+        rastro.push({ x: u.x, y: u.y });
         alfaUrso = Math.max(0, 1 - tEntrada / 0.9);
-        if (tEntrada >= 1) { tEntrada = -1; vitoria(); }
+        if (tEntrada >= 1.3) { tEntrada = -1; vitoria(); }
     }
     function vitoria() {
         var r = N.ganharPremio();   // mesmo progresso dos labirintos (estrelas e álbum)
@@ -200,6 +237,10 @@
         $('fimIcone').textContent = todos ? '🍯' : '🏠';
         $('tFim').textContent = todos ? 'Pegou todos os potes!' : 'Chegou na casinha!';
         var t = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (todos ? 'Chegou na casinha com todos os ' + pegos + ' potes de mel! 🌟' : 'Chegou na casinha e pegou ' + pegos + ' de ' + F.mel.length + ' potes de mel.');
+        if (junto) t += ' ' + oBicho(junto.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' veio junto!';
+        if (espera) t += ' ' + espera.nome + ' estava esperando!';
+        var potes = $('fimPotes'); potes.innerHTML = '';
+        F.mel.forEach(function (m, i) { var sp = document.createElement('span'); sp.textContent = '🍯'; if (i >= pegos) sp.className = 'vazio'; potes.appendChild(sp); });
         $('fimTexto').textContent = t + N.textoPremio(r);
         $('fim').hidden = false; $('btnProximo').focus();
         falar($('tFim').textContent + ' ' + $('fimTexto').textContent);
@@ -223,12 +264,12 @@
     function emoji(e, x, y, tam) { g.fillStyle = '#000'; g.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(e, x, y); }
     function balao(txt, x, y) {
         g.font = '800 ' + Math.round(T * 0.42) + 'px system-ui,sans-serif';
-        var w = g.measureText(txt).width + T * 0.5, h = T * 0.66, bx = x - w / 2, by = y - h;
+        var w = g.measureText(txt).width + T * 0.5, h = T * 0.66, bx = Math.max(4, Math.min(cv.width - w - 4, x - w / 2)), by = y - h;
         g.fillStyle = '#fff'; g.strokeStyle = '#2b3a4a'; g.lineWidth = Math.max(2, T * 0.04);
         g.beginPath(); if (g.roundRect) g.roundRect(bx, by, w, h, h / 2); else g.rect(bx, by, w, h);
         g.moveTo(x - T * 0.12, by + h); g.lineTo(x, by + h + T * 0.18); g.lineTo(x + T * 0.12, by + h);
         g.fill(); g.stroke();
-        g.fillStyle = '#1b2a3a'; g.textBaseline = 'middle'; g.fillText(txt, x, by + h / 2); g.textBaseline = 'alphabetic';
+        g.fillStyle = '#1b2a3a'; g.textBaseline = 'middle'; g.fillText(txt, bx + w / 2, by + h / 2); g.textBaseline = 'alphabetic';
     }
     function desenhar() {
         if (!F) return;
@@ -253,7 +294,7 @@
         // enfeites e amigos (atrás do chão)
         var c0 = Math.max(0, Math.floor(camX) - 1), c1 = Math.min(F.W - 1, Math.ceil(camX + vis) + 1);
         F.deco.forEach(function (d) {
-            if (d.x < c0 - 1 || d.x > c1 + 1) return;
+            if (d.foi || d.x < c0 - 1 || d.x > c1 + 1) return;
             var pulinho = d.amigo && !menosMov ? Math.abs(Math.sin(tempoJogo * 2 + d.fase)) * T * 0.12 : 0;
             if (d.salto > 0) pulinho += Math.sin(d.salto / 0.5 * Math.PI) * T * 0.45;
             emoji(d.e, sx(d.x), sy(F.chao[Math.floor(d.x)]) - pulinho + T * 0.08, d.amigo ? T * 0.75 : T * 1.15);
@@ -262,6 +303,16 @@
         var hc = F.chao[F.casa];
         emoji('🏠', sx(F.casa + 1), sy(hc) + T * 0.2, T * 2.3);
         emoji('🚩', sx(F.casa - 0.2), sy(hc) + T * 0.1, T * 0.9);
+        if (espera) {
+            var ex = sx(F.casa + 2.6), ey = sy(hc), r = T * 0.42, acena = menosMov ? 0 : Math.abs(Math.sin(tempoJogo * 2.5)) * T * 0.08;
+            if (espera.foto && espera.foto.complete && espera.foto.naturalWidth) {
+                g.save(); g.beginPath(); g.arc(ex, ey - r - T * 0.1 - acena, r, 0, 7); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.clip();
+                var im = espera.foto, k = Math.max(2 * r / im.naturalWidth, 2 * r / im.naturalHeight);
+                g.drawImage(im, ex - im.naturalWidth * k / 2, ey - r - T * 0.1 - acena - im.naturalHeight * k / 2, im.naturalWidth * k, im.naturalHeight * k);
+                g.restore(); g.strokeStyle = '#fff'; g.lineWidth = T * 0.06; g.beginPath(); g.arc(ex, ey - r - T * 0.1 - acena, r, 0, 7); g.stroke();
+            } else emoji(espera.e, ex, ey - acena + T * 0.05, T * 0.9);
+            if (F.casa - u.x < 6) balao(espera.nome, ex, ey - T * 1.05);
+        }
         // chão
         for (var c = c0; c <= c1; c++) {
             var x = sx(c), y = sy(F.chao[c]);
@@ -292,13 +343,20 @@
         });
         brilhos.forEach(function (bb) { g.globalAlpha = 1 - bb.t / 0.7; emoji('✨', sx(bb.x), sy(bb.y + bb.t * 1.2) + T * 0.3, T * 0.6); g.globalAlpha = 1; });
         // urso
+        if (junto && alfaUrso > 0) {   // amigo que vai junto, atrás do urso
+            var jb = (junto.anda && !menosMov) ? Math.abs(Math.sin(tempoJogo * 12 + 1)) * T * 0.12 : 0;
+            g.globalAlpha = alfaUrso; emoji(junto.e, sx(junto.x), sy(junto.y) - jb + T * 0.08, T * 0.7); g.globalAlpha = 1;
+        }
         var img = ursoImg[u.lado] || ursoImg[1];
         if (img && alfaUrso > 0) {
             var bob = (u.andando && !menosMov) ? Math.abs(Math.sin(tempoJogo * 14)) * T * 0.07 : 0;
-            g.globalAlpha = alfaUrso;
-            g.drawImage(img, sx(u.x) - img.width / 2, sy(u.y) - img.height - bob + T * 0.02);
+            var ex2 = 1, ey2 = 1;   // achata ao pousar e estica ao subir
+            if (!menosMov) { if (pouso > 0) { var q = pouso / 0.16; ey2 = 1 - 0.16 * q; ex2 = 1 + 0.12 * q; } else if (!u.chao && u.vy > 3) { ey2 = 1.06; ex2 = 0.96; } }
+            g.globalAlpha = alfaUrso; g.save(); g.translate(sx(u.x), sy(u.y) - bob + T * 0.02); g.scale(ex2, ey2);
+            g.drawImage(img, -img.width / 2, -img.height); g.restore();
             g.globalAlpha = 1;
         }
+        poeira.forEach(function (p) { g.globalAlpha = 0.5 * (1 - p.t / 0.4); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(sx(p.x), sy(p.y), T * (0.08 + p.t * 0.25), 0, 7); g.fill(); g.globalAlpha = 1; });
         // balões dos amigos
         F.deco.forEach(function (d) {
             if (d.tBalao > 0 && d.x > c0 - 1 && d.x < c1 + 1) { g.globalAlpha = Math.min(1, d.tBalao / 0.3); balao(d.balao, sx(d.x), sy(F.chao[Math.floor(d.x)] + 1.05)); g.globalAlpha = 1; }
@@ -343,7 +401,7 @@
         e.preventDefault(); ac();
         if (!F) return;
         var r = cv.getBoundingClientRect(), wx = (e.clientX - r.left) * dpr / T + camX, wy = (cv.height - (e.clientY - r.top) * dpr) / T;
-        var amigo = F.deco.filter(function (d) { var hy = F.chao[Math.floor(d.x)]; return d.amigo && Math.abs(wx - d.x) < 0.8 && wy > hy - 0.3 && wy < hy + 1.4; })[0];
+        var amigo = F.deco.filter(function (d) { var hy = F.chao[Math.floor(d.x)]; return d.amigo && !d.foi && Math.abs(wx - d.x) < 0.8 && wy > hy - 0.3 && wy < hy + 1.4; })[0];
         if (amigo) cumprimentar(amigo, NOMES[amigo.e] || 'Oi!', true); else pedirPulo();
     });
     function emCampo(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SUMMARY' || tg.tagName === 'A' || (tg.tagName === 'BUTTON' && !tg.classList.contains('av-botao'))); }
@@ -381,7 +439,7 @@
     function abrirMapa() {
         var lista = $('listaFases'), ate = Math.max(st.max + 1, st.fase); lista.innerHTML = '';
         for (var n = 1; n <= ate; n++) (function (n) {
-            var b = document.createElement('button'), total = gerarFase(n).mel.length, m = +st.melhor[n] || 0, feita = n <= st.max && st.melhor[n] !== undefined;
+            var b = document.createElement('button'), total = gerarFase(n).mel.length, m = Math.min(+st.melhor[n] || 0, total), feita = n <= st.max && st.melhor[n] !== undefined;
             b.type = 'button'; b.className = 'av-fase' + (n === st.fase ? ' atual' : '') + (feita ? ' feita' : '');
             b.innerHTML = '<span class="av-fase-e" aria-hidden="true">' + bioma(n).e + '</span><strong>' + n + '</strong><small>' +
                 (feita ? '🍯 ' + m + '/' + total + (m === total ? ' 🌟' : '') : 'Nova') + '</small>';
@@ -398,10 +456,11 @@
 
     /* ---------- Opções ---------- */
     function aplicarSozinho() { document.body.classList.toggle('sozinho', st.sozinho); }
-    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; $('optContar').checked = st.contar; aplicarSozinho();
+    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; $('optContar').checked = st.contar; $('optMusica').checked = st.musica; aplicarSozinho();
     $('optSozinho').addEventListener('change', function () { st.sozinho = this.checked; salvarSt(); aplicarSozinho(); });
     $('optAlto').addEventListener('change', function () { st.alto = this.checked; salvarSt(); });
     $('optContar').addEventListener('change', function () { st.contar = this.checked; salvarSt(); });
+    $('optMusica').addEventListener('change', function () { st.musica = this.checked; salvarSt(); if (st.musica) ac(); });
     function ursos() {
         var gr = $('grupoUrso'), atual = ursoAtual().id; gr.innerHTML = '';
         N.URSOS.forEach(function (x) {
@@ -430,9 +489,20 @@
     function plim() { som(function (t) { nota(880, t, 0.12, 0.04); nota(1175, t + 0.09, 0.16, 0.04); }); }
     function piu() { som(function (t) { nota(1320, t, 0.07, 0.02); nota(1560, t + 0.08, 0.07, 0.02); }); }
     function festa() { som(function (t) { [660, 784, 988, 1320].forEach(function (f, i) { nota(f, t + i * 0.16, 0.2); }); }); }
+    // musiquinha de caixinha de música, bem baixinha (opcional, começa desligada)
+    var MELODIA = [659, 0, 784, 0, 880, 784, 659, 0, 587, 0, 659, 0, 523, 0, 0, 0, 587, 0, 659, 0, 784, 659, 587, 0, 523, 0, 587, 0, 659, 0, 0, 0], passoMus = 0;
+    setInterval(function () {
+        if (!st.musica || !jogo.som || !ctx || document.hidden || janelaAberta()) return;
+        som(function (t) {
+            var f = MELODIA[passoMus % MELODIA.length];
+            if (f) nota(f, t, 0.5, 0.012);
+            if (passoMus % 8 === 0) nota(passoMus % 16 ? 196 : 262, t, 0.9, 0.01);
+        });
+        passoMus++;
+    }, 300);
     function falar(txt) { if (!jogo.voz || !window.speechSynthesis) return; N.dizer(txt); }
 
-    if (/[?&]teste\b/.test(location.search)) window.avTeste = { fase: function () { return F; }, urso: function () { return u; }, cam: function () { return { camX: camX, T: T, dpr: dpr }; } };
+    if (/[?&]teste\b/.test(location.search)) window.avTeste = { junto: function () { return junto; }, espera: function () { return espera; }, fase: function () { return F; }, urso: function () { return u; }, cam: function () { return { camX: camX, T: T, dpr: dpr }; } };
     ursos();
     if (!st.viu) abrirAjuda();
     novo(false); requestAnimationFrame(quadro);

@@ -41,9 +41,10 @@
             <label class="opcao"><input type="checkbox" id="optSozinho"> 🚶 O urso anda sozinho (a criança só toca para pular)</label>
             <label class="opcao"><input type="checkbox" id="optAlto"> 🦘 Pulo mais alto (mais fácil)</label>
             <label class="opcao"><input type="checkbox" id="optContar"> 🔢 Contar os potes de mel em voz alta</label>
+            <label class="opcao"><input type="checkbox" id="optMusica"> 🎵 Musiquinha calma de fundo (bem baixinha)</label>
             <h3>Escolha o urso</h3>
             <div class="grupo av-ursos" id="grupoUrso" role="radiogroup" aria-label="Urso"></div>
-            <p class="dica">Aqui não tem inimigo, buraco nem tempo correndo: o urso nunca perde. Ele pula degraus e plataformas de madeira, quica nas camas elásticas e pega potes de mel pelo caminho. Os bichinhos dizem “oi” quando o urso passa; tocando neles, o narrador diz o nome do bicho. Em <em>Fases</em> dá para repetir qualquer fase já feita. Pegar todos é opcional. Chegar na casinha vale uma estrela ⭐ no álbum dos labirintos. Dá para jogar também com as setas e a barra de espaço do teclado, ou tocando na tela para pular.</p>
+            <p class="dica">Aqui não tem inimigo, buraco nem tempo correndo: o urso nunca perde. Ele pula degraus e plataformas de madeira, quica nas camas elásticas e pega potes de mel pelo caminho. O primeiro bichinho que o urso encontra vai junto com ele até a casinha, e lá alguém da família (a lista do painel dos labirintos, com foto se tiver) espera por ele. Os outros bichinhos dizem “oi” quando o urso passa; tocando neles, o narrador diz o nome do bicho. Em <em>Fases</em> dá para repetir qualquer fase já feita. Pegar todos é opcional. Chegar na casinha vale uma estrela ⭐ no álbum dos labirintos. Dá para jogar também com as setas e a barra de espaço do teclado, ou tocando na tela para pular.</p>
         </details>
     </main>
 
@@ -51,6 +52,7 @@
         <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tFim">
             <div class="grande" aria-hidden="true" id="fimIcone">🏠</div>
             <h2 id="tFim">Chegou na casinha!</h2>
+            <p class="av-potes" id="fimPotes" aria-hidden="true"></p>
             <p id="fimTexto"></p>
             <div class="acoes"><button class="btn principal" id="btnProximo">✨ Próxima fase</button><button class="btn" id="btnDeNovo">🔁 Jogar esta de novo</button></div>
         </div>
