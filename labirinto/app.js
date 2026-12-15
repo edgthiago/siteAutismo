@@ -551,10 +551,15 @@
     });
     function botaoAjuda() {
         var b = $('btnAjuda'); b.setAttribute('aria-pressed', L.ajuda);
-        b.textContent = L.ajuda ? '💡 Esconder bolinhas' : '💡 Mostrar bolinhas';
+        b.setAttribute('aria-label', L.ajuda ? 'Bolinhas ligadas. Tocar para esconder' : 'Bolinhas desligadas. Tocar para mostrar');
     }
     $('btnRepetir').addEventListener('click', function () { iniciar(L.seed, L.deHoje); });
-    function botaoHoje() { var b = $('btnHoje'); if (b) b.textContent = '📅 Labirinto de hoje' + (salvo.hojeFeito === hoje() ? ' ✅' : ''); }
+    function botaoHoje() {
+        var b = $('btnHoje'); if (!b) return;
+        var feito = salvo.hojeFeito === hoje();
+        b.querySelector('span').textContent = feito ? '✅' : '📅';
+        b.setAttribute('aria-label', 'Labirinto de hoje' + (feito ? ', já feito' : ''));
+    }
     $('btnHoje').addEventListener('click', function () { if (tempoAcabou || (salvo.rotina.ativa && feitosSessao >= salvo.rotina.total)) reiniciarSessao(); iniciar(seedHoje(), true); });
     $('btnNovo').addEventListener('click', function () { if ((salvo.rotina.ativa && feitosSessao >= salvo.rotina.total) || tempoAcabou) reiniciarSessao(); iniciar(novoSeed()); });
     $('vitProximo').addEventListener('click', function () { iniciar(novoSeed()); });
@@ -616,16 +621,20 @@
         salvo.vistos = quantosLiberados(); salvar(); marcarNovidade();
     }
     function mostrarAlbum() {
-        var abas = $('albumAbas'); abas.innerHTML = '';
-        ALBUNS.forEach(function (al) {
+        // Um álbum por vez, com setas ◀ ▶ e bolinhas mostrando em qual está (mais simples que muitas abas).
+        var pontos = $('albumAbas'); pontos.innerHTML = '';
+        var ix = 0;
+        ALBUNS.forEach(function (al, k) {
             var itens = SEQ.filter(function (it) { return it.album === al.id; });
             var tem = SEQ.filter(function (it, i) { return it.album === al.id && liberado(i); }).length;
-            var b = document.createElement('button'); b.className = 'aba' + (al.id === albumAtual ? ' ativa' : ''); b.setAttribute('role', 'tab');
-            b.setAttribute('aria-selected', al.id === albumAtual); b.textContent = al.nome + (tem === itens.length ? ' ✅' : tem === 0 ? ' 🔒' : '');
-            b.addEventListener('click', function () { albumAtual = al.id; mostrarAlbum(); });
-            abas.appendChild(b);
-            if (al.id === albumAtual) setTimeout(function () { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }, 0);
+            var d = document.createElement('span'); d.className = 'ponto' + (al.id === albumAtual ? ' atual' : '') + (tem === itens.length ? ' completo' : '');
+            pontos.appendChild(d);
+            if (al.id === albumAtual) ix = k;
         });
+        var alAtual = ALBUNS[ix];
+        $('albumNomeAlbum').textContent = alAtual.nome;
+        $('albumPos').textContent = 'Álbum ' + (ix + 1) + ' de ' + ALBUNS.length;
+        $('albumAnt').disabled = ix === 0; $('albumProx').disabled = ix === ALBUNS.length - 1;
         var g = $('albumGrade'), tem = 0, total = 0, num = 0; g.innerHTML = ''; tremEscolhidoAlbum = null; $('albumUsar').hidden = true;
         SEQ.forEach(function (it, i) {
             if (it.album !== albumAtual) return;
@@ -643,7 +652,7 @@
                     if (it.urso) $('albumUsar').textContent = salvo.avatar === 'urso:' + it.urso.id ? '✅ Você já está com este urso' : '🐻 Jogar com este urso';
                 });
             } else {
-                b.innerHTML = '<span aria-hidden="true">❔</span><small>' + num + '</small>'; b.setAttribute('aria-label', 'Figurinha ' + num + ', ainda escondida'); b.disabled = true;
+                b.innerHTML = '<small>' + num + '</small>'; b.setAttribute('aria-label', 'Figurinha ' + num + ', ainda escondida'); b.disabled = true;
             }
             g.appendChild(b);
         });
@@ -659,6 +668,21 @@
     $('albumUsar').addEventListener('click', function () { if (tremEscolhidoAlbum) { usarTrem(tremEscolhidoAlbum); $('album').hidden = true; } });
     $('btnAlbum').addEventListener('click', abrirAlbum);
     $('albumFechar').addEventListener('click', function () { $('album').hidden = true; });
+    function trocarAlbum(passo) {
+        var ix = 0; ALBUNS.forEach(function (al, k) { if (al.id === albumAtual) ix = k; });
+        var novo = Math.max(0, Math.min(ALBUNS.length - 1, ix + passo)); if (novo === ix) return;
+        albumAtual = ALBUNS[novo].id; mostrarAlbum(); falar(ALBUNS[novo].nome);
+    }
+    $('albumAnt').addEventListener('click', function () { trocarAlbum(-1); });
+    $('albumProx').addEventListener('click', function () { trocarAlbum(1); });
+    (function () {   // deslizar o dedo para o lado troca de álbum
+        var x0 = null, y0 = 0;
+        $('albumGrade').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        $('albumGrade').addEventListener('touchend', function (e) {
+            if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) trocarAlbum(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    })();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('album').hidden = true; });
 
     /* ---------- Como eu estou? ---------- */
@@ -933,10 +957,17 @@
         NIVEIS.forEach(function (nv) {
             chip($('grupoNivel'), 'nivel', nv.id, nv.nome, nv.id === salvo.nivel, function (v) { salvo.nivel = v; iniciar(novoSeed()); });
         });
-        var lista = ['trem-azul'].concat(TRENS.filter(function (t) { return tremLiberado(t.id); }).map(function (t) { return 'trem:' + t.id; }))
-            .concat(URSOS.filter(function (u) { return ursoLiberado(u.id); }).map(function (u) { return 'urso:' + u.id; })).concat(AVATARES.slice(1));
+        var lista = URSOS.filter(function (u) { return ursoLiberado(u.id); }).map(function (u) { return 'urso:' + u.id; })
+            .concat(['trem-azul'], TRENS.filter(function (t) { return tremLiberado(t.id); }).map(function (t) { return 'trem:' + t.id; })).concat(AVATARES.slice(1));
+        var ursosTem = URSOS.filter(function (u) { return ursoLiberado(u.id); }).length, secao = '';
         lista.forEach(function (a) {
             var tr = tremDoAvatar(a), ur = ursoDoAvatar(a);
+            var sc = ur ? 'ursos' : tr ? 'trens' : 'outros';
+            if (sc !== secao) {   // títulos separam trenzinhos, ursos e outros
+                secao = sc; var t = document.createElement('p'); t.className = 'grupo-titulo';
+                t.textContent = sc === 'trens' ? '🚂 Trenzinhos' : sc === 'ursos' ? '🐻 Ursos (' + ursosTem + ' de ' + URSOS.length + ' — ganhe mais no álbum)' : '🙂 Outros';
+                $('grupoAvatar').appendChild(t);
+            }
             var sp = chip($('grupoAvatar'), 'avatar', a, tr || ur ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); tremBarra(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, tr ? tr.nome : ur ? ur.nome : null);
             if (tr) sp.appendChild(miniTrem(tr.est, 36));
             if (ur) sp.appendChild(miniUrso(ur.est, 36));
