@@ -12,12 +12,6 @@
     document.body.setAttribute('data-theme', t);
     if (jogo.menosMov) document.body.classList.add('menos-mov');
     var nome = String(jogo.nome || '').trim().split(' ')[0];
-    function estTrem() {
-        var a = jogo.avatar || 'trem-azul';
-        if (a.indexOf('trem:') !== 0) return null;
-        var id = a.slice(5), x = N.TRENS.filter(function (k) { return k.id === id; })[0];
-        return x ? x.est : null;
-    }
 
     var CATALOGO = [
         ['☀️', 'Acordar'], ['🚽', 'Banheiro'], ['🪥', 'Escovar os dentes'], ['👕', 'Trocar de roupa'], ['🥣', 'Café da manhã'],
@@ -68,7 +62,7 @@
     /* ---------- Trilho ---------- */
     var tremImg = (function () {
         var cv = document.createElement('canvas'); cv.width = cv.height = 144;
-        N.desenharTrem(cv.getContext('2d'), 72, 76, 124, 1, estTrem());
+        N.desenharPersonagem(cv.getContext('2d'), 72, 76, 124, 1, jogo.avatar);
         return cv.toDataURL();
     })();
 
@@ -113,7 +107,7 @@
         var ag = $('trilho').querySelector('.agora');
         if (ag) { ag.scrollIntoView({ block: 'center', behavior: document.body.classList.contains('menos-mov') ? 'auto' : 'smooth' }); falar('Muito bem! Agora: ' + l[f + 1].n); }
         else {
-            $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'O trenzinho passou por todas as estações.' + N.textoPremio(N.ganharPremio());
+            $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (/^urso:/.test(jogo.avatar || '') ? (N.quem(jogo.avatar) === 'a ursa' ? 'A ursa' : 'O urso') : 'O trenzinho') + ' passou por todas as estações.' + N.textoPremio(N.ganharPremio());
             $('fim').hidden = false; $('btnFimOk').focus(); falar($('fimTexto').textContent);
         }
     });
