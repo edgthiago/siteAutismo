@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de apresentação — Portal Autismo</title>
+    <meta name="description" content="Monte e imprima um cartão de bolso que explica que a criança é autista, como ela se comunica, o que ajuda e quem chamar numa emergência. Os dados ficam só no seu aparelho.">
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="icon" type="image/png" href="labirinto/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="labirinto/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/ferramentas.css">
+</head>
+<body class="pg-cartao pg-sub">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+        <div class="largura topo-linha">
+            <a class="marca" href="index.html" aria-label="Portal Autismo, página inicial">
+                <span class="marca-icone" aria-hidden="true">🧩</span>
+                <span><strong>Portal Autismo</strong><small>informação clara para famílias</small></span>
+            </a>
+            <a class="voltar" href="index.html#ferramentas">← Ferramentas</a>
+            <div class="ajustes" aria-label="Ajustes de leitura">
+                <button id="btnFonte" class="ajuste" aria-pressed="false" title="Aumentar o texto">A+</button>
+                <button id="btnTema" class="ajuste" aria-pressed="false" title="Modo escuro">🌙</button>
+            </div>
+        </div>
+    </header>
+    <main id="conteudo">
+        <section class="cabeca">
+            <div class="largura">
+                <h1>🪪 Cartão de apresentação</h1>
+                <p>Um cartão do tamanho de um cartão de banco para levar na mochila ou na carteira. Ele ajuda professores, cuidadores, socorristas e outras pessoas a entender a criança quando ela não consegue explicar. Preencha, confira a prévia e imprima. <strong>Nada é enviado pela internet</strong>: os dados ficam só neste aparelho.</p>
+            </div>
+        </section>
+        <section class="secao" style="padding-top:16px">
+            <div class="largura cartao-grade">
+                <form class="form-cartao" id="form" autocomplete="off" onsubmit="return false">
+                    <label>Nome<input type="text" id="nome" maxlength="40" placeholder="Nome da criança"></label>
+                    <fieldset><legend>Como me comunico</legend><div class="opcoes" id="opComunico"></div></fieldset>
+                    <fieldset><legend>O que me ajuda</legend><div class="opcoes" id="opAjuda"></div>
+                        <label>Meu objeto de conforto<input type="text" id="conforto" maxlength="40" placeholder="Ex.: meu trenzinho"></label></fieldset>
+                    <fieldset><legend>O que me incomoda</legend><div class="opcoes" id="opIncomoda"></div></fieldset>
+                    <label>Outras informações<textarea id="obs" rows="2" maxlength="120" placeholder="Ex.: alergia a amendoim; usa óculos"></textarea></label>
+                    <fieldset><legend>Em caso de emergência, ligue</legend>
+                        <label>Nome<input type="text" id="c1nome" maxlength="30" placeholder="Ex.: Mãe, Ana"></label>
+                        <label>Telefone<input type="tel" id="c1tel" maxlength="20" placeholder="(00) 00000-0000"></label>
+                        <label>Outro contato (opcional)<input type="text" id="c2" maxlength="40" placeholder="Ex.: Pai, João (00) 00000-0000"></label>
+                    </fieldset>
+                    <div class="opcoes"><label><input type="checkbox" id="lembrar" checked> Lembrar estes dados neste aparelho</label></div>
+                </form>
+                <div>
+                    <h2 class="nao-imprimir" style="font-size:1.3rem">Prévia</h2>
+                    <div class="lado frente" id="frente"></div>
+                    <div class="lado verso" id="verso"></div>
+                    <div class="botoes nao-imprimir">
+                        <button class="botao principal" type="button" onclick="window.print()">🖨️ Imprimir</button>
+                    </div>
+                    <p class="dica-cartao nao-imprimir">Imprima em tamanho real (100%, sem “ajustar à página”). Recorte os dois lados, cole um atrás do outro e, se puder, plastifique. Mostre o cartão para a criança e explique para que ele serve.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape"><div class="largura"><p><strong>🧩 Portal Autismo</strong>: site informativo feito por uma família, com carinho. · <a href="index.html">Página inicial</a></p></div></footer>
+    <script src="js/portal.js"></script>
+    <script src="js/cartao.js"></script>
+</body>
+</html>

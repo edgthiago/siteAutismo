@@ -6,13 +6,15 @@
 
     // Menu no celular
     var botao = document.getElementById('menuBotao'), menu = document.getElementById('menu');
-    botao.addEventListener('click', function () {
-        var aberto = menu.classList.toggle('aberto');
-        botao.setAttribute('aria-expanded', aberto);
-    });
-    menu.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); }
-    });
+    if (botao && menu) {
+        botao.addEventListener('click', function () {
+            var aberto = menu.classList.toggle('aberto');
+            botao.setAttribute('aria-expanded', aberto);
+        });
+        menu.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') { menu.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); }
+        });
+    }
 
     // Modo escuro (segue o aparelho até a pessoa escolher)
     var btnTema = document.getElementById('btnTema');
