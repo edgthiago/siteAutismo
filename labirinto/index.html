@@ -68,7 +68,6 @@
             <h3>Cores</h3>
             <div class="grupo" id="grupoTema" role="radiogroup" aria-label="Cores"></div>
             <h3>Conforto</h3>
-            <label class="opcao"><input type="checkbox" id="optSom"> Sons suaves</label>
             <label class="opcao"><input type="checkbox" id="optPass"> Passageiros no caminho</label>
             <label class="opcao"><input type="checkbox" id="optRastro" checked> Mostrar por onde passei (trilhos para o trem)</label>
             <label class="opcao"><input type="checkbox" id="optMov"> Menos movimento (sem animações)</label>
@@ -101,6 +100,17 @@
             <p class="dica">Quem espera o trem no caminho. Coloque uma foto do rosto e grave a voz de cada um (“Oi! Sou a vovó!”): quando o trem pega a pessoa, a voz toca. Fotos e vozes ficam só neste aparelho.</p>
             <div id="listaFamilia"></div>
             <button class="btn pequeno" id="btnMaisFam" type="button">➕ Passageiro</button>
+            <h3>Sons e volume</h3>
+            <p class="dica">O que toca no jogo (vale para todas as atividades):</p>
+            <div class="grupo" id="grupoModoSom" role="radiogroup" aria-label="O que toca"></div>
+            <div class="volumes">
+                <label class="vol" for="volSom"><span>🚂 Sons do trem</span><span class="vol-linha"><span aria-hidden="true">🔈</span><input type="range" id="volSom" min="0" max="10" step="1"><span aria-hidden="true">🔊</span></span><output id="volSomTxt" for="volSom"></output></label>
+                <label class="vol" for="volVoz"><span>🗣️ Narrador</span><span class="vol-linha"><span aria-hidden="true">🔈</span><input type="range" id="volVoz" min="0" max="10" step="1"><span aria-hidden="true">🔊</span></span><output id="volVozTxt" for="volVoz"></output></label>
+                <label class="vol" for="volGravada"><span>🎙️ Vozes gravadas (família e sua voz)</span><span class="vol-linha"><span aria-hidden="true">🔈</span><input type="range" id="volGravada" min="0" max="10" step="1"><span aria-hidden="true">🔊</span></span><output id="volGravadaTxt" for="volGravada"></output></label>
+            </div>
+            <p class="dica">Velocidade do narrador:</p>
+            <div class="grupo" id="grupoVelVoz" role="radiogroup" aria-label="Velocidade do narrador"></div>
+            <p class="dica">O volume geral continua nos botões do celular. Os sons do trem no máximo ficam no dobro do normal.</p>
             <h3>Sua voz</h3>
             <p class="dica">Grave frases curtas (até 6 segundos). O jogo toca a sua voz nesses momentos. A gravação fica só neste aparelho.</p>
             <div id="listaVozes"></div>
@@ -123,7 +133,6 @@
             </div>
             <img id="fotoPrev" class="foto-prev" alt="Foto de prêmio escolhida" hidden>
             <h3>Opções</h3>
-            <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
             <label class="opcao"><input type="checkbox" id="optBarra" checked> Mostrar a barra de atividades embaixo (desmarque para um modo só de labirintos)</label>
             <label class="opcao"><input type="checkbox" id="optVoltas"> Caminhos com voltas (menos becos sem saída — bom se ele se frustrar)</label>

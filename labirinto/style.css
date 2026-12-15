@@ -196,3 +196,12 @@ body.com-barra .topo a.btn[href="index.html"] { display: none; }
     .cartao .grande { font-size: 2.6rem; }
 }
 .barra-jogos[hidden] { display: none; }
+
+/* volumes */
+.volumes { display: grid; gap: 10px; margin: 6px 0; }
+.vol { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; background: var(--cartao); border-radius: 14px; padding: 8px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.vol > span:first-child { font-weight: 700; grid-column: 1 / -1; }
+.vol-linha { display: flex; align-items: center; gap: 8px; }
+.vol input[type=range] { flex: 1; min-width: 0; height: 36px; accent-color: var(--destaque); }
+.vol output { font-weight: 800; min-width: 4.5em; text-align: right; }
+body[data-theme="noite"] .painel a:not(.btn) { color: #a9c3fb; }
