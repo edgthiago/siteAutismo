@@ -89,6 +89,14 @@
             <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
             <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
             <p class="dica"><span id="versaoApp"></span>. Se algo parecer antigo: <button class="btn pequeno" id="btnAtualizar" type="button">🔄 Buscar atualização</button></p>
+            <h3>Cópia de segurança</h3>
+            <p class="dica">O álbum, as estrelas, a família (com fotos e vozes) e as rotinas ficam só neste aparelho. Guarde uma cópia de vez em quando (no Drive, no WhatsApp ou no e-mail) para não perder nada se trocar de celular.</p>
+            <div class="acoes esquerda">
+                <button class="btn" id="btnCopia" type="button">💾 Guardar cópia</button>
+                <button class="btn" id="btnRestaurar" type="button">📂 Restaurar cópia</button>
+                <input type="file" id="arqCopia" accept=".json,application/json" hidden>
+            </div>
+            <p class="dica" id="copiaMsg" role="status" aria-live="polite"></p>
             <h3>Passageiros da família</h3>
             <p class="dica">Quem espera o trem no caminho. Coloque uma foto do rosto e grave a voz de cada um (“Oi! Sou a vovó!”): quando o trem pega a pessoa, a voz toca. Fotos e vozes ficam só neste aparelho.</p>
             <div id="listaFamilia"></div>
@@ -202,6 +210,7 @@
     <script src="nucleo.js"></script>
     <script src="tempo.js"></script>
     <script src="app.js"></script>
+    <script src="copia.js"></script>
     <script src="barra.js"></script>
     <script src="atualizar.js"></script>
 </body>
