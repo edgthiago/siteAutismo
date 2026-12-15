@@ -33,13 +33,13 @@
         itens.forEach(function (it) {
             var b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
             b.setAttribute('aria-pressed', it.v === atual ? 'true' : 'false');
-            b.innerHTML = it.html; b.setAttribute('aria-label', it.label);
+            b.innerHTML = it.html; if (it.label) b.setAttribute('aria-label', it.label);
             b.addEventListener('click', function () { cb(it.v); });
             el.appendChild(b);
         });
     }
     function telaEscolha() {
-        grupo($('tempos'), TEMPOS.map(function (m) { return { v: m, html: m + ' min', label: m + (m === 1 ? ' minuto' : ' minutos') }; }), st.min,
+        grupo($('tempos'), TEMPOS.map(function (m) { return { v: m, html: m + ' min' }; }), st.min,
             function (v) { st.min = v; salvar(); telaEscolha(); });
         grupo($('depois'), DEPOIS.map(function (d) { return { v: d[0], html: '<span aria-hidden="true">' + d[1] + '</span>' + (d[2] || d[0]), label: d[2] || d[0] }; }), st.depois,
             function (v) { st.depois = v; salvar(); telaEscolha(); });

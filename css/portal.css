@@ -114,6 +114,7 @@ details p { padding: 0 20px 16px; margin: 0; }
 html.escuro .rodape { background: #0f141c; }
 .rodape a { color: #bfe3f5; }
 .fontes { color: #b3c0d6; font-size: .88rem; }
+.fontes a { display: inline-block; padding: 7px 2px; }
 
 /* topo compacto no celular: marca, ajustes e menu na mesma linha */
 @media (max-width: 1080px) {
