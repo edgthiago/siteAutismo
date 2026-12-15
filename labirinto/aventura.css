@@ -19,6 +19,8 @@ body.menos-mov .av-botao.chama { animation: none; outline: 5px solid #f1c40f; }
 body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
 .av-ursos .chip, .av-ursos button { display: inline-flex; align-items: center; gap: 6px; }
 .av-ursos canvas { width: 40px; height: 40px; }
+.av-potes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; font-size: 1.5rem; margin: 4px 0; }
+.av-potes .vazio { opacity: .25; filter: grayscale(1); }
 .av-extras { margin-top: 6px; }
 .av-passos { list-style: none; padding: 0; margin: 8px 0 14px; text-align: left; display: grid; gap: 10px; }
 .av-passos li { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 700; }
