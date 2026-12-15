@@ -1,0 +1,37 @@
+/* Registra o modo offline e mantém o aplicativo atualizado. */
+(function () {
+    'use strict';
+    var VERSAO_APP = 12;   // mesmo número de sw.js
+    var abriu = Date.now();
+    function el(id) { return document.getElementById(id); }
+
+    window.addEventListener('DOMContentLoaded', function () {
+        var v = el('versaoApp'); if (v) v.textContent = 'Versão ' + VERSAO_APP;
+        var b = el('btnAtualizar');
+        if (b) b.addEventListener('click', function () {
+            b.disabled = true; b.textContent = 'Atualizando…';
+            var tarefas = [];
+            if (window.caches) tarefas.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+            if (navigator.serviceWorker) tarefas.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            Promise.all(tarefas).catch(function () {}).then(function () { location.replace(location.pathname + '?v=' + Date.now()); });
+        });
+    });
+
+    if (!('serviceWorker' in navigator)) return;
+    var recarregou = false, tinha = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+        // Versão nova chegou: se o app acabou de abrir, recarrega na hora; senão, mostra um aviso discreto.
+        if (recarregou || !tinha) return;
+        if (Date.now() - abriu < 15000) { recarregou = true; location.reload(); return; }
+        var a = el('avisoNovo'); if (a) a.hidden = false;
+    });
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+            reg.update().catch(function () {});
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'visible') reg.update().catch(function () {});
+            });
+            return navigator.serviceWorker.ready;
+        }).then(function () { var e = el('statusOffline'); if (e) e.hidden = false; }).catch(function () {});
+    });
+})();
