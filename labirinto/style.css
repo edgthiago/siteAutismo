@@ -156,3 +156,10 @@ body[data-theme="noite"] .aba.ativa { color: #10192b; }
 .vit-fig canvas { vertical-align: middle; }
 .aviso-novo { display: block; margin: 0 auto 8px; }
 .aviso-novo[hidden] { display: none; }
+.fam-linha { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.fam-emoji { width: 56px; height: 56px; min-height: 56px; padding: 0; font-size: 1.8rem; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.fam-emoji img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.fam-nome { max-width: none; }
+.fam-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.fam-acoes label.btn { display: inline-flex; align-items: center; }
+#btnMaisFam { margin-top: 8px; }
