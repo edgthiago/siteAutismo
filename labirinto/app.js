@@ -19,6 +19,18 @@
     var MENSAGENS_TREM = ['Piuí! Chegou na estação!', 'Que viagem boa!', 'Muito bem, maquinista!', 'Trem na estação!'];
     var MENSAGENS = ['Você conseguiu!', 'Muito bem!', 'Que caminho bonito!', 'Chegou! Parabéns!', 'Isso mesmo!'];
 
+    var DEPOIS = [
+        { id: 'lanche', e: '🍎', frase: 'do lanche' }, { id: 'desenho', e: '📺', frase: 'do desenho' },
+        { id: 'parque', e: '🛝', frase: 'do parque' }, { id: 'banho', e: '🛁', frase: 'do banho' },
+        { id: 'jantar', e: '🍽️', frase: 'do jantar' }, { id: 'soneca', e: '😴', frase: 'da soneca' }
+    ];
+    var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];
+    var EMOCOES = [
+        { e: '😀', t: 'Estou feliz' }, { e: '😌', t: 'Estou calmo' }, { e: '😴', t: 'Estou cansado' },
+        { e: '🍽️', t: 'Estou com fome' }, { e: '😢', t: 'Estou triste' }, { e: '😠', t: 'Estou bravo' },
+        { e: '🙋', t: 'Preciso de ajuda' }
+    ];
+
     var DIR = {
         up:    { dx: 0,  dy: -1, bit: 1, opp: 4 },
         right: { dx: 1,  dy: 0,  bit: 2, opp: 8 },
@@ -32,7 +44,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -98,9 +110,30 @@
         L.visitados = { 0: true }; L.trilhos = []; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
+        colocarPassageiros(); renderRotina();
         msg((nome() ? 'Vamos, ' + nome() + '! ' : '') + 'Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '. Siga as bolinhas!');
         salvar(); desenhar();
     }
+    function depoisAtual() { return DEPOIS.filter(function (d) { return d.id === salvo.rotina.depois; })[0] || DEPOIS[0]; }
+    var rotinaFim = false, feitosSessao = 0;   // quantos labirintos da rotina de hoje já foram feitos (não é salvo)
+    function renderRotina() {
+        var r = $('rotina'), ro = salvo.rotina;
+        r.hidden = !ro.ativa; if (!ro.ativa) return;
+        var d = depoisAtual(), txt = 'Primeiro ', itens = '';
+        for (var i = 0; i < ro.total; i++) itens += '<span class="' + (i < feitosSessao ? 'feito' : '') + '">' + (i < feitosSessao ? '✅' : '🧩') + '</span>';
+        r.innerHTML = '<span class="rot-t">Primeiro</span>' + itens + '<span class="seta" aria-hidden="true">➜</span><span class="rot-t">Depois</span><span class="rot-dep">' + d.e + '</span>';
+        r.setAttribute('aria-label', txt + ro.total + ' labirinto' + (ro.total > 1 ? 's' : '') + ', depois ' + d.id + '. Feitos: ' + Math.min(feitosSessao, ro.total));
+    }
+    function colocarPassageiros() {
+        L.pass = {}; L.passTotal = 0; L.passPegos = 0;
+        if (!salvo.passageiros) return;
+        var cam = caminho(0, L.meta), k = Math.min(L.n <= 3 ? 1 : L.n <= 6 ? 2 : 3, cam.length - 2);
+        for (var i = 0; i < k; i++) {
+            var ix = Math.round((i + 1) * (cam.length - 1) / (k + 1));
+            if (ix > 0 && ix < cam.length - 1 && !L.pass[cam[ix]]) { L.pass[cam[ix]] = PASSAGEIROS[(L.seed + i * 3) % PASSAGEIROS.length]; L.passTotal++; }
+        }
+    }
+    function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function ehTrem() { return salvo.avatar === 'trem-azul' || salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
     function nome() { return String(salvo.nome || '').trim().slice(0, 30); }
     function comNome(t) { var n = nome(); return n ? t.replace(/[!.]+$/, '') + ', ' + n + '!' : t; }
@@ -163,19 +196,39 @@
         else { anim = null; chegou(); desenhar(); proximo(); }
     }
     function chegou() {
+        if (L.pass && L.pass[L.pos]) {
+            delete L.pass[L.pos]; L.passPegos++; tom(660, 0.25, 0.05);
+            msg('Pegou um passageiro! ' + L.passPegos + ' de ' + L.passTotal + '.');
+        }
         if (L.pos !== L.meta) return;
         L.fim = true;
         salvo.estrelas++; salvo.concluidos++;
         salvo.porNivel[L.nivel.id] = (salvo.porNivel[L.nivel.id] || 0) + 1;
+        var dia = hoje(); salvo.dias[dia] = (salvo.dias[dia] || 0) + 1;
+        Object.keys(salvo.dias).sort().slice(0, -14).forEach(function (k) { delete salvo.dias[k]; });
+        var ro = salvo.rotina, rotinaCompleta = false;
+        if (ro.ativa) { feitosSessao++; rotinaCompleta = feitosSessao >= ro.total; renderRotina(); }
         salvar(); atualizarStats();
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
         $('vitEmoji').textContent = salvo.meta;
         $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
-        $('vitTexto').textContent = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
-        $('vitSubir').hidden = !podeSubir;
-        msg($('vitoria').querySelector('h2').textContent);
+        var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
+        if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + ' passageiros.';
+        if (rotinaCompleta) {
+            var dp = depoisAtual();
+            $('vitEmoji').textContent = dp.e;
+            $('vitoria').querySelector('h2').textContent = comNome('Terminou!');
+            texto = 'Agora é hora ' + dp.frase + '! ' + dp.e;
+        }
+        $('vitTexto').textContent = texto;
+        $('vitSubir').hidden = rotinaCompleta || !podeSubir;
+        $('vitProximo').hidden = rotinaCompleta; $('vitFim').hidden = !rotinaCompleta;
+        var mostraFoto = salvo.foto && (rotinaCompleta || (!ro.ativa && salvo.concluidos % 3 === 0));
+        $('vitFoto').hidden = !mostraFoto; if (mostraFoto) $('vitFoto').src = salvo.foto;
+        rotinaFim = rotinaCompleta;
+        msg($('vitoria').querySelector('h2').textContent + ' ' + texto);
         melodia();
-        setTimeout(function () { $('vitoria').hidden = false; $('vitProximo').focus(); }, salvo.menosMov ? 0 : 350);
+        setTimeout(function () { $('vitoria').hidden = false; (rotinaCompleta ? $('vitFim') : $('vitProximo')).focus(); }, salvo.menosMov ? 0 : 350);
     }
 
     /* ---------- Desenho ---------- */
@@ -259,6 +312,11 @@
         }
         ctx.stroke();
 
+        // passageiros esperando no caminho
+        if (L.pass) {
+            var pe = c * 0.5; ctx.font = pe + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+            for (var pk in L.pass) ctx.fillText(L.pass[pk], (pk % n + 0.5) * c, ((pk / n | 0) + 0.5) * c + pe * 0.06);
+        }
         // personagem
         var ps = c * 0.68;
         if (salvo.avatar === 'trem-azul') desenharTrem(ctx, (px + 0.5) * c, (py + 0.5) * c, c * 0.85, olhando);
@@ -272,7 +330,7 @@
     var TECLAS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
     document.addEventListener('keydown', function (e) {
         if (!$('pausa').hidden) { if (e.key === 'Escape') fecharPausa(); return; }
-        if (!$('vitoria').hidden) return;
+        if (!$('vitoria').hidden || !$('emocao').hidden) return;
         var t = e.target.tagName;
         if (t === 'INPUT' || t === 'SUMMARY' || t === 'BUTTON' && e.key === ' ') return;
         var nm = TECLAS[e.key];
@@ -313,8 +371,12 @@
         b.textContent = L.ajuda ? '💡 Esconder bolinhas' : '💡 Mostrar bolinhas';
     }
     $('btnRepetir').addEventListener('click', function () { iniciar(L.seed); });
-    $('btnNovo').addEventListener('click', function () { iniciar(novoSeed()); });
+    $('btnNovo').addEventListener('click', function () { if (salvo.rotina.ativa && feitosSessao >= salvo.rotina.total) feitosSessao = 0; iniciar(novoSeed()); });
     $('vitProximo').addEventListener('click', function () { iniciar(novoSeed()); });
+    $('vitFim').addEventListener('click', function () {
+        $('vitoria').hidden = true; feitosSessao = 0; renderRotina();
+        msg(comNome('Terminou!') + ' Agora é hora ' + depoisAtual().frase + '! ' + depoisAtual().e);
+    });
     $('vitRepetir').addEventListener('click', function () { iniciar(L.seed); });
     $('vitSubir').addEventListener('click', function () {
         var ix = NIVEIS.indexOf(L.nivel); salvo.nivel = NIVEIS[Math.min(ix + 1, NIVEIS.length - 1)].id;
@@ -340,6 +402,64 @@
     $('btnPausa').addEventListener('click', abrirPausa);
     $('vitPausa').addEventListener('click', abrirPausa);
     $('pausaFechar').addEventListener('click', fecharPausa);
+
+    /* ---------- Como eu estou? ---------- */
+    function abrirEmocao() {
+        $('emResp').hidden = true; $('emGrade').hidden = false; $('tEmocao').hidden = false; $('emocao').hidden = false;
+        var g = $('emGrade'); g.innerHTML = '';
+        EMOCOES.forEach(function (x) {
+            var b = document.createElement('button'); b.className = 'em-btn'; b.setAttribute('aria-label', x.t);
+            b.innerHTML = '<span aria-hidden="true">' + x.e + '</span><small>' + x.t.replace('Estou ', '') + '</small>';
+            b.addEventListener('click', function () { escolherEmocao(x); }); g.appendChild(b);
+        });
+        g.firstChild.focus();
+    }
+    function escolherEmocao(x) {
+        salvo.emocoes.push({ t: Date.now(), e: x.e, txt: x.t }); salvo.emocoes = salvo.emocoes.slice(-30); salvar(); listas();
+        $('emGrade').hidden = true; $('tEmocao').hidden = true; $('emResp').hidden = false;
+        $('emEmoji').textContent = x.e; $('emTexto').textContent = comNome(x.t + '.');
+        var triste = (x.e === '😢' || x.e === '😠' || x.e === '🙋');
+        $('emSugestao').hidden = !triste; $('emPausa').hidden = !triste;
+        $('emFechar').focus(); falar(x.t + (triste ? '. Quer respirar um pouquinho?' : '. Obrigado por me contar.'));
+    }
+    function fecharEmocao() { $('emocao').hidden = true; }
+    $('btnEmocao').addEventListener('click', abrirEmocao);
+    $('emFechar').addEventListener('click', fecharEmocao);
+    $('emPausa').addEventListener('click', function () { fecharEmocao(); abrirPausa(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('emocao').hidden) fecharEmocao(); });
+
+    /* ---------- Listas para os pais ---------- */
+    function listas() {
+        var ul = $('listaDias'), dias = Object.keys(salvo.dias).sort().reverse().slice(0, 7); ul.innerHTML = '';
+        if (!dias.length) ul.innerHTML = '<li>Ainda não há labirintos completados.</li>';
+        dias.forEach(function (d) {
+            var p = d.split('-'), rot = d === hoje() ? 'Hoje' : p[2] + '/' + p[1], n = salvo.dias[d], li = document.createElement('li');
+            li.textContent = rot + ': ' + n + (n === 1 ? ' labirinto ' : ' labirintos ') + '⭐'.repeat(Math.min(n, 10)); ul.appendChild(li);
+        });
+        var ue = $('listaEmocoes'), em = salvo.emocoes.slice(-8).reverse(); ue.innerHTML = '';
+        if (!em.length) ue.innerHTML = '<li>Nenhum registro ainda.</li>';
+        em.forEach(function (x) {
+            var dt = new Date(x.t), li = document.createElement('li');
+            li.textContent = ('0' + dt.getDate()).slice(-2) + '/' + ('0' + (dt.getMonth() + 1)).slice(-2) + ' ' + ('0' + dt.getHours()).slice(-2) + ':' + ('0' + dt.getMinutes()).slice(-2) + ' — ' + x.e + ' ' + x.txt;
+            ue.appendChild(li);
+        });
+    }
+
+    /* ---------- Foto de prêmio (fica só no aparelho) ---------- */
+    function mostrarFoto() { $('fotoPrev').hidden = !salvo.foto; if (salvo.foto) $('fotoPrev').src = salvo.foto; $('btnTirarFoto').hidden = !salvo.foto; }
+    $('campoFoto').addEventListener('change', function () {
+        var f = this.files && this.files[0]; if (!f) return;
+        var url = URL.createObjectURL(f), img = new Image();
+        img.onload = function () {
+            var m = 480, k = Math.min(1, m / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+            cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+            salvo.foto = cv.toDataURL('image/jpeg', 0.8); salvar(); mostrarFoto();
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); };
+        img.src = url; this.value = '';
+    });
+    $('btnTirarFoto').addEventListener('click', function () { salvo.foto = ''; salvar(); mostrarFoto(); });
 
     /* ---------- Sons suaves (desligados por padrão) ---------- */
     var audio = null;
@@ -367,7 +487,7 @@
         l.appendChild(i); l.appendChild(s); grupo.appendChild(l); return s;
     }
     function montarGrupos() {
-        ['grupoNivel', 'grupoAvatar', 'grupoMeta', 'grupoTema'].forEach(function (id) { $(id).innerHTML = ''; });
+        ['grupoNivel', 'grupoAvatar', 'grupoMeta', 'grupoTema', 'grupoTotal', 'grupoDepois'].forEach(function (id) { $(id).innerHTML = ''; });
         NIVEIS.forEach(function (nv) {
             chip($('grupoNivel'), 'nivel', nv.id, nv.nome, nv.id === salvo.nivel, function (v) { salvo.nivel = v; iniciar(novoSeed()); });
         });
@@ -380,6 +500,12 @@
         });
         METAS.forEach(function (m) {
             chip($('grupoMeta'), 'meta', m, m, m === salvo.meta, function (v) { salvo.meta = v; salvar(); msg('Leve ' + av(salvo.avatar) + ' até ' + v + '.'); desenhar(); });
+        });
+        [1, 2, 3, 4, 5].forEach(function (n) {
+            chip($('grupoTotal'), 'total', String(n), String(n), n === salvo.rotina.total, function (v) { salvo.rotina.total = +v; feitosSessao = 0; salvar(); renderRotina(); });
+        });
+        DEPOIS.forEach(function (d) {
+            chip($('grupoDepois'), 'depois', d.id, d.e, d.id === salvo.rotina.depois, function (v) { salvo.rotina.depois = v; salvar(); renderRotina(); }, d.id[0].toUpperCase() + d.id.slice(1));
         });
         TEMAS.forEach(function (t) {
             chip($('grupoTema'), 'tema', t.id, t.nome, t.id === salvo.tema, function (v) { salvo.tema = v; aplicarTema(); salvar(); });
@@ -398,11 +524,14 @@
     $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
     $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
+    $('optRotina').checked = !!salvo.rotina.ativa; $('optPass').checked = !!salvo.passageiros;
+    $('optRotina').addEventListener('change', function () { salvo.rotina.ativa = this.checked; feitosSessao = 0; salvar(); renderRotina(); });
+    $('optPass').addEventListener('change', function () { salvo.passageiros = this.checked; salvar(); iniciar(L.seed); });
     $('optRastro').addEventListener('change', function () { salvo.rastro = this.checked; salvar(); desenhar(); });
     $('optMov').addEventListener('change', function () { salvo.menosMov = this.checked; aplicarMov(); salvar(); });
     $('btnZerar').addEventListener('click', function () {
         if (!confirm('Zerar estrelas e progresso deste aparelho?')) return;
-        salvo.estrelas = 0; salvo.concluidos = 0; salvo.porNivel = {}; salvar(); atualizarStats();
+        salvo.estrelas = 0; salvo.concluidos = 0; salvo.porNivel = {}; salvo.dias = {}; salvo.emocoes = []; salvar(); atualizarStats(); listas();
     });
 
     try {
@@ -414,7 +543,7 @@
 
     /* ---------- Início ---------- */
     window.addEventListener('resize', ajustarTamanho);
-    aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats();
+    aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats(); listas(); mostrarFoto();
     iniciar(salvo.seed || 1);
     ajustarTamanho();
 })();

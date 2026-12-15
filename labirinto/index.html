@@ -29,6 +29,7 @@
 
     <main id="jogo">
         <p id="mensagem" class="mensagem" role="status" aria-live="polite">Toque ou arraste o dedo no labirinto.</p>
+        <div id="rotina" class="rotina" role="img" hidden></div>
 
         <div class="tabuleiro" id="tabuleiro">
             <canvas id="canvas" aria-label="Labirinto. Leve o personagem até o objetivo." tabindex="0"></canvas>
@@ -46,6 +47,7 @@
             <button id="btnRepetir" class="btn">🔁 Repetir este</button>
             <button id="btnNovo" class="btn principal">✨ Novo labirinto</button>
             <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
+            <button id="btnEmocao" class="btn">💬 Como eu estou?</button>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
@@ -60,6 +62,7 @@
             <div class="grupo" id="grupoTema" role="radiogroup" aria-label="Cores"></div>
             <h3>Conforto</h3>
             <label class="opcao"><input type="checkbox" id="optSom"> Sons suaves</label>
+            <label class="opcao"><input type="checkbox" id="optPass"> Passageiros no caminho</label>
             <label class="opcao"><input type="checkbox" id="optRastro" checked> Mostrar por onde passei (trilhos para o trem)</label>
             <label class="opcao"><input type="checkbox" id="optMov"> Menos movimento (sem animações)</label>
         </details>
@@ -78,6 +81,20 @@
             </div>
             <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
             <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
+            <h3>Rotina “Primeiro… Depois…”</h3>
+            <label class="opcao"><input type="checkbox" id="optRotina"> Mostrar a rotina na tela</label>
+            <p class="dica">Primeiro quantos labirintos?</p>
+            <div class="grupo" id="grupoTotal" role="radiogroup" aria-label="Quantidade de labirintos"></div>
+            <p class="dica">Depois vem…</p>
+            <div class="grupo" id="grupoDepois" role="radiogroup" aria-label="O que vem depois"></div>
+            <h3>Foto de prêmio</h3>
+            <p class="dica">Escolha uma foto ou desenho (por exemplo, do personagem favorito). Ela aparece quando ele termina a rotina, ou a cada 3 labirintos se não houver rotina. Fica só neste aparelho.</p>
+            <div class="acoes esquerda">
+                <label class="btn" for="campoFoto">📷 Escolher foto</label>
+                <input type="file" id="campoFoto" accept="image/*" class="sr">
+                <button class="btn" id="btnTirarFoto" hidden>Remover foto</button>
+            </div>
+            <img id="fotoPrev" class="foto-prev" alt="Foto de prêmio escolhida" hidden>
             <h3>Opções</h3>
             <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
@@ -90,6 +107,10 @@
                 <li>Combine o fim antes: “mais 2 labirintos e depois lanche”. A <em>Pausa calma</em> ajuda a desacelerar.</li>
                 <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
             </ul>
+            <h3>Progresso dos últimos dias</h3>
+            <ul class="dias" id="listaDias"></ul>
+            <h3>Como ele disse que estava</h3>
+            <ul class="dias" id="listaEmocoes"></ul>
             <p class="info">Labirintos completados: <strong id="statTotal">0</strong>
                <button class="btn pequeno" id="btnZerar">Zerar progresso</button></p>
         </details>
@@ -103,12 +124,29 @@
             <div class="grande" id="vitEmoji" aria-hidden="true">🎉</div>
             <h2 id="tVit">Você conseguiu!</h2>
             <p id="vitTexto">Muito bem!</p>
+            <img id="vitFoto" class="vit-foto" alt="Foto de prêmio" hidden>
             <div class="acoes centro">
+                <button class="btn principal" id="vitFim" hidden>✅ Terminei</button>
                 <button class="btn principal" id="vitProximo">✨ Próximo labirinto</button>
                 <button class="btn" id="vitSubir" hidden>🚀 Tentar um maior</button>
                 <button class="btn" id="vitRepetir">🔁 Fazer de novo</button>
                 <button class="btn" id="vitPausa">🌬️ Pausa calma</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Como eu estou? -->
+    <div class="sobreposicao" id="emocao" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tEmocao">
+            <h2 id="tEmocao">Como você está?</h2>
+            <div class="em-grade" id="emGrade"></div>
+            <div id="emResp" hidden>
+                <div class="grande" id="emEmoji" aria-hidden="true"></div>
+                <p id="emTexto" class="em-texto" aria-live="polite"></p>
+                <p id="emSugestao" hidden>Quer respirar um pouquinho?</p>
+                <div class="acoes centro"><button class="btn principal" id="emPausa" hidden>🌬️ Respirar</button></div>
+            </div>
+            <div class="acoes centro"><button class="btn" id="emFechar">Voltar ao labirinto</button></div>
         </div>
     </div>
 
