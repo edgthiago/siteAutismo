@@ -105,7 +105,7 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null
+        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true
     };
     try {
         var lido = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -943,6 +943,13 @@
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
     [0, 5, 10, 15, 20].forEach(function (m) {
         chip($('grupoTempo'), 'tempo', String(m), m ? m + ' min' : 'Sem limite', m === (+salvo.tempo || 0), function (v) { salvo.tempo = +v; salvar(); reiniciarSessao(); });
+    });
+    $('optBarra').checked = salvo.barra !== false;
+    $('optBarra').addEventListener('change', function () {
+        salvo.barra = this.checked; salvar();
+        var nav = document.querySelector('.barra-jogos');
+        if (!nav) { location.reload(); return; }
+        nav.hidden = !this.checked; document.body.classList.toggle('com-barra', this.checked);
     });
     $('optVoltas').checked = !!salvo.voltas;
     $('optVoltas').addEventListener('change', function () { salvo.voltas = this.checked; salvar(); iniciar(L.seed); });

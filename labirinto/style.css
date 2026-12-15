@@ -164,3 +164,19 @@ body[data-theme="noite"] .aba.ativa { color: #10192b; }
 .fam-acoes label.btn { display: inline-flex; align-items: center; }
 #btnMaisFam { margin-top: 8px; }
 .btn, .fig, .aba { touch-action: manipulation; }
+
+/* Barra de atividades */
+.barra-jogos { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: grid; grid-template-columns: repeat(6, 1fr);
+    max-width: 720px; margin: 0 auto; background: var(--cartao); box-shadow: 0 -2px 12px rgba(0,0,0,.15);
+    border-radius: 20px 20px 0 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+.barra-jogos a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 58px;
+    text-decoration: none; color: var(--texto); border-radius: 14px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.barra-jogos span { font-size: 1.55rem; line-height: 1.1; }
+.barra-jogos small { font-size: .68rem; font-weight: 800; }
+.barra-jogos a[aria-current="page"] { background: var(--destaque); color: #fff; }
+body[data-theme="noite"] .barra-jogos a[aria-current="page"] { color: #10192b; }
+.barra-jogos a:focus-visible { outline: 3px solid var(--destaque); outline-offset: -3px; }
+body.com-barra main { padding-bottom: 96px; }
+body.com-barra .topo a.btn[href="index.html"] { display: none; }
+@media print { .barra-jogos { display: none; } }
+.barra-jogos[hidden] { display: none; }
