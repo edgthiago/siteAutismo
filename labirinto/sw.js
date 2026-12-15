@@ -1,8 +1,8 @@
 /* Modo offline: guarda os arquivos do jogo no aparelho.
    Troque o número da VERSAO (aqui e em atualizar.js) sempre que mudar algum arquivo. */
-var VERSAO = 'labirinto-v22';
+var VERSAO = 'labirinto-v23';
 var ARQUIVOS = [
-    './', './index.html', './style.css', './app.js', './nucleo.js', './atualizar.js', './barra.js', './tempo.js',
+    './', './index.html', './style.css', './app.js', './nucleo.js', './atualizar.js', './barra.js', './tempo.js', './copia.js',
     './imprimir.html', './imprimir.js', './imprimir.css',
     './historias.html', './historias.js', './historias.css',
     './rotina.html', './rotina.js', './rotina.css',
