@@ -256,11 +256,11 @@
     function msg(t, fala) { $('mensagem').textContent = t; if (fala !== false) falar(fala || t); }
     function falar(t) {
         if (!salvo.voz || !window.speechSynthesis) return;
-        try {
-            speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?]/gu, '')); u.lang = 'pt-BR'; u.rate = 0.85;
-            speechSynthesis.speak(u);
-        } catch (e) {}
+        // Emojis que fazem parte da frase viram palavras (senão a voz diria "Leve até .")
+        var PAL = { '🚉': 'a estação', '⭐': 'a estrela', '🏠': 'a casa', '🍎': 'a maçã', '🏁': 'a bandeira', '🌈': 'o arco-íris',
+            '🚂': 'o trem', '🚃': 'o vagão', '🚀': 'o foguete', '🐢': 'a tartaruga', '🐱': 'o gatinho', '🐶': 'o cachorrinho', '🦊': 'a raposa', '🤖': 'o robô' };
+        t = String(t).replace(/(Leve |até )([^\s.,!?]+)/g, function (m, a, e) { return PAL[e] ? a + PAL[e] : m; });
+        window.LabNucleo.dizer(t);
     }
     function novoSeed() { return 1 + Math.floor(Math.random() * 9999); }
 
@@ -918,7 +918,7 @@
     function aplicarTema() {
         var t = temaEfetivo();
         if (document.body.getAttribute('data-theme') !== t) document.body.setAttribute('data-theme', t);
-        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'noite' ? '#1d2433' : '#2e86c1');
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'noite' ? '#1d2433' : '#1d6fa5');
         desenhar();
     }
     setInterval(function () { if (salvo.tema === 'auto' && document.body.getAttribute('data-theme') !== temaEfetivo()) aplicarTema(); }, 60000);

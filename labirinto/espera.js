@@ -54,7 +54,7 @@
     var total = 0, fim = 0, restanteAoPausar = 0, pausado = false, laco = null, trava = null;
     function falar(txt) {
         if (!jogo.voz || !window.speechSynthesis) return;
-        try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {}
+        window.LabNucleo.dizer(txt);
     }
     var ctx = null;
     function piui() {

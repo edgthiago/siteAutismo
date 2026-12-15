@@ -173,6 +173,31 @@
         { id: 'dificil', nome: 'Difícil', n: 10 },
         { id: 'muito-dificil', nome: 'Muito difícil', n: 14 }
     ];
+    /* Voz falada igual em todas as telas: sem ler emojis, devagar e, se houver, com uma voz do Brasil. */
+    var vozBR = null;
+    function escolherVoz() {
+        try {
+            var vs = speechSynthesis.getVoices() || [], pt = vs.filter(function (v) { return /^pt[-_]BR/i.test(v.lang); });
+            if (!pt.length) pt = vs.filter(function (v) { return /^pt/i.test(v.lang); });
+            vozBR = pt.filter(function (v) { return v.localService; })[0] || pt[0] || null;
+        } catch (e) {}
+    }
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+        escolherVoz();
+        try { speechSynthesis.addEventListener('voiceschanged', escolherVoz); } catch (e) {}
+        window.addEventListener('pagehide', function () { try { speechSynthesis.cancel(); } catch (e) {} });   // trocou de tela: para de falar
+    }
+    function dizer(txt) {
+        if (typeof window === 'undefined' || !window.speechSynthesis) return;
+        try {
+            var limpo = String(txt).replace(/[^\p{L}\p{N}\s.,!?…:;'"()-]/gu, ' ').replace(/\s+/g, ' ').trim();
+            if (!limpo) return;
+            speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(limpo); u.lang = 'pt-BR'; u.rate = 0.85;
+            if (vozBR) u.voice = vozBR;
+            speechSynthesis.speak(u);
+        } catch (e) {}
+    }
     var raiz = typeof window !== 'undefined' ? window : globalThis;
-    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem };
+    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, dizer: dizer };
 })();

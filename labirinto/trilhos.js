@@ -198,7 +198,7 @@
     function piui() { if (!jogo.som) return; try { ac(); [740, 880].forEach(function (f, i) { nota(f, ctx.currentTime + i * 0.22, 0.2); }); } catch (e) {} }
     function falar(txt) {
         if (!jogo.voz || !window.speechSynthesis) return;
-        try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {}
+        window.LabNucleo.dizer(txt);
     }
 
     niveis(); novo(false);
