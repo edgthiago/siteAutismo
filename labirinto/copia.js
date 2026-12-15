@@ -4,6 +4,9 @@
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
     var FORMATO = 'meus-labirintos-copia', NAO_COPIAR = { 'tempo-jogo': 1 };
+    // Só as chaves deste site: no mesmo endereço (github.io) podem existir dados de outros projetos.
+    var MINHAS = /^(labirinto-v1|aventura-v1|espera-v1|memoria-v1|trilhos-v1|historias-pais|portal-passos|portal-cartao|portal-tema|portal-fonte)$/;
+    function copiavel(k) { return MINHAS.test(k) && !NAO_COPIAR[k]; }
     function aviso(t) { var e = $('copiaMsg'); if (e) e.textContent = t; }
 
     function banco() {
@@ -35,7 +38,7 @@
     function guardar() {
         aviso('Preparando a cópia…');
         var dados = {};
-        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!NAO_COPIAR[k]) dados[k] = localStorage.getItem(k); }
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (copiavel(k)) dados[k] = localStorage.getItem(k); }
         lerVozes().then(function (vs) {
             return Promise.all(vs.map(function (v) { return paraTexto(v[1]).then(function (t) { return [v[0], t]; }); }));
         }).then(function (vozes) {
@@ -61,11 +64,13 @@
         var fr = new FileReader();
         fr.onload = function () {
             var c = null; try { c = JSON.parse(fr.result); } catch (e) {}
-            if (!c || c.formato !== FORMATO || !c.dados) { aviso('Este arquivo não é uma cópia dos Meus Labirintos.'); return; }
+            var valido = !!c && c.formato === FORMATO && !!c.dados && typeof c.dados === 'object' && !Array.isArray(c.dados) &&
+                Object.keys(c.dados).every(function (k) { return !copiavel(k) || typeof c.dados[k] === 'string'; });
+            if (!valido) { aviso('Este arquivo não é uma cópia dos Meus Labirintos.'); return; }
             var quando = c.data ? new Date(c.data).toLocaleDateString('pt-BR') : '';
             if (!confirm('Trocar tudo o que está neste aparelho pela cópia' + (quando ? ' de ' + quando : '') + '?')) { aviso(''); return; }
             try {
-                Object.keys(c.dados).forEach(function (k) { if (!NAO_COPIAR[k]) localStorage.setItem(k, c.dados[k]); });
+                Object.keys(c.dados).forEach(function (k) { if (copiavel(k)) localStorage.setItem(k, c.dados[k]); });
             } catch (e) { aviso('Não coube no aparelho. Libere espaço e tente de novo.'); return; }
             banco().then(function (db) {
                 return new Promise(function (ok) {
