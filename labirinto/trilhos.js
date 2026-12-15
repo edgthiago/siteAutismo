@@ -155,6 +155,11 @@
         var est = ganharEstrela();
         if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
         $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você montou o trilho.' + (est ? ' Ganhou uma estrela ⭐ ' + (est === 1 ? 'É a sua primeira!' : 'Já são ' + est + '.') : '');
+        // A cada 3 trilhos no mesmo tamanho, oferece (sem obrigar) um tamanho maior.
+        if (!st.vit || typeof st.vit !== 'object') st.vit = {};
+        st.vit[st.nivel] = (st.vit[st.nivel] || 0) + 1; salvarSt();
+        var ix = NIVEIS.indexOf(nivel());
+        $('btnSubir').hidden = !(ix < NIVEIS.length - 1 && st.vit[st.nivel] % 3 === 0);
         $('fim').hidden = false; $('btnProximo').focus(); piui(); falar('O trem chegou! ' + $('fimTexto').textContent);
     }
     function ganharEstrela() {   // vale no mesmo progresso dos labirintos (estrelas e álbum)
@@ -176,6 +181,9 @@
     });
     $('btnNovo').addEventListener('click', function () { novo(true); });
     $('btnProximo').addEventListener('click', function () { novo(true); });
+    $('btnSubir').addEventListener('click', function () {
+        var ix = NIVEIS.indexOf(nivel()); st.nivel = NIVEIS[Math.min(ix + 1, NIVEIS.length - 1)].id; salvarSt(); niveis(); novo(true);
+    });
 
     function niveis() {
         var gr = $('grupoNivel'); gr.innerHTML = '';
