@@ -10,7 +10,7 @@ window.LabTempo = (function () {
         { id: 'jantar', e: '🍽️', frase: 'do jantar' }, { id: 'soneca', e: '😴', frase: 'da soneca' },
         { id: 'descanso', e: '🛋️', frase: 'de descansar' }
     ];
-    function cfg() { try { return JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) { return {}; } }
+    function cfg() { var c = null; try { c = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {} return (c && typeof c === 'object') ? c : {}; }
     function ler() {
         var s = null;
         try { s = JSON.parse(localStorage.getItem(CH) || 'null'); } catch (e) {}

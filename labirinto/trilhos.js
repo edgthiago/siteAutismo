@@ -6,6 +6,7 @@
 
     var jogo = {};
     try { jogo = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var h = new Date().getHours(), t = jogo.tema || 'auto';
     if (t === 'auto') t = (h >= 19 || h < 6) ? 'noite' : 'mar';
     document.body.setAttribute('data-theme', t);
@@ -32,7 +33,8 @@
     var NIVEIS = [{ id: 'facil', nome: '🙂 Fácil (3×3)', n: 3, extras: false }, { id: 'medio', nome: '😊 Médio (4×4)', n: 4, extras: false }, { id: 'dificil', nome: '😎 Difícil (5×5)', n: 5, extras: true }];
     var CH = 'trilhos-v1', st = {};
     try { st = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
-    st.nivel = st.nivel || 'facil'; st.seed = st.seed || 1;
+    if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
+    st.nivel = st.nivel || 'facil'; st.seed = Math.max(1, Math.floor(+st.seed) || 1);
     function salvarSt() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
     function nivel() { return NIVEIS.filter(function (x) { return x.id === st.nivel; })[0] || NIVEIS[0]; }
 
@@ -152,7 +154,7 @@
     function vitoria() {
         var est = ganharEstrela();
         if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
-        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você montou o trilho.' + (est ? ' Ganhou uma estrela ⭐ Já são ' + est + '.' : '');
+        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você montou o trilho.' + (est ? ' Ganhou uma estrela ⭐ ' + (est === 1 ? 'É a sua primeira!' : 'Já são ' + est + '.') : '');
         $('fim').hidden = false; $('btnProximo').focus(); piui(); falar('O trem chegou! ' + $('fimTexto').textContent);
     }
     function ganharEstrela() {   // vale no mesmo progresso dos labirintos (estrelas e álbum)
