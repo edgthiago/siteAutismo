@@ -97,7 +97,7 @@
     var G = 30, VEL = 4.2, MEIA = 0.32;
     var u = { x: 2.5, y: 2, vy: 0, chao: true, lado: 1, andando: false };
     var pegos = 0, chegou = false, tCoiote = 0, tPulo = 0, parado = 0, avisouPulo = false, tempoJogo = 0, brilhos = [], confete = [];
-    var tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0, junto = null, rastro = [], pouso = 0, poeira = [], espera = null, avisouEspera = false;
+    var distAndada = 0, tParado = 0, tFeliz = 0, tPiscar = 0, proxPiscar = 3, tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0, junto = null, rastro = [], pouso = 0, poeira = [], espera = null, avisouEspera = false;
     var segura = { esq: false, dir: false }, passoTeclado = 0, passoLado = 1;
 
     function novo(proxima, repetir) {
@@ -105,7 +105,7 @@
         F = gerarFase(st.fase);
         u = { x: 2.5, y: F.chao[2], vy: 0, chao: true, lado: 1, andando: false };
         pegos = 0; chegou = false; parado = 0; brilhos = []; confete = []; tempoJogo = 0; tEntrada = -1; alfaUrso = 1; naCama = null; pulosCama = 0;
-        junto = null; rastro = [{ x: u.x, y: u.y }]; pouso = 0; poeira = []; espera = quemEspera(st.fase); avisouEspera = false;
+        junto = null; tParado = 0; tFeliz = 0; rastro = [{ x: u.x, y: u.y }]; pouso = 0; poeira = []; espera = quemEspera(st.fase); avisouEspera = false;
         $('fim').hidden = true; $('btnPular').classList.remove('chama');
         $('hudFase').textContent = 'Fase ' + st.fase + ' ' + F.bioma.e;
         hud(); ajustar();
@@ -137,6 +137,8 @@
         if (dir < 0) { var ct = Math.floor(nx - MEIA); if (alturaCol(ct) > u.y + 0.05) nx = ct + 1 + MEIA + 0.001; }
         u.x = Math.max(0.5, Math.min(F.W - 0.5, nx));
         var andou = Math.abs(u.x - x0) > 0.0005;
+        distAndada += Math.abs(u.x - x0);
+        if (andou || dir || !u.chao || tPulo > 0) tParado = 0; else tParado += dt;
         u.andando = andou && u.chao;
         // pulo (com uma folguinha antes e depois do chão, para não frustrar)
         tCoiote = u.chao ? 0.12 : Math.max(0, tCoiote - dt);
@@ -173,7 +175,7 @@
         // mel
         F.mel.forEach(function (m) {
             if (!m.pego && Math.abs(u.x - m.x) < 0.65 && Math.abs(u.y + 0.45 - m.y) < 0.8) {
-                m.pego = true; pegos++; plim();
+                m.pego = true; pegos++; plim(); tFeliz = 0.7;
                 if (!menosMov) brilhos.push({ x: m.x, y: m.y, t: 0 });
                 var todos = pegos === F.mel.length;
                 $('msg').textContent = todos ? 'Pegou todos os potes de mel! 🍯' : 'Mel! 🍯 ' + pegos + ' de ' + F.mel.length;
@@ -205,7 +207,8 @@
     function animar(dt) {
         brilhos = brilhos.filter(function (b) { b.t += dt; return b.t < 0.7; });
         poeira = poeira.filter(function (p) { p.t += dt; p.x += p.vx * dt; p.y += 0.4 * dt; return p.t < 0.4; });
-        pouso = Math.max(0, pouso - dt);
+        pouso = Math.max(0, pouso - dt); tFeliz = Math.max(0, tFeliz - dt);
+        proxPiscar -= dt; if (proxPiscar <= 0) { tPiscar = 0.15; proxPiscar = 2.5 + Math.random() * 2.5; } tPiscar = Math.max(0, tPiscar - dt);
         if (junto) {   // o amigo segue o urso, uns passinhos atrás
             var alvo = rastro[Math.max(0, rastro.length - 16)];
             junto.lado = alvo.x > junto.x + 0.01 ? 1 : alvo.x < junto.x - 0.01 ? -1 : junto.lado || 1;
@@ -224,7 +227,7 @@
     }
     function entrar(dt) {
         tEntrada += dt; u.lado = 1; u.andando = true;
-        if (u.x < F.casa + 1) u.x = Math.min(F.casa + 1, u.x + 2 * dt);
+        if (u.x < F.casa + 1) { distAndada += Math.min(2 * dt, F.casa + 1 - u.x); u.x = Math.min(F.casa + 1, u.x + 2 * dt); } else u.andando = false;
         rastro.push({ x: u.x, y: u.y });
         alfaUrso = Math.max(0, 1 - tEntrada / 0.9);
         if (tEntrada >= 1.3) { tEntrada = -1; vitoria(); }
@@ -247,18 +250,38 @@
     }
 
     /* ---------- Desenho ---------- */
-    var cv = $('tela'), g = cv.getContext('2d'), T = 40, dpr = 1, ursoImg = {}, camX = 0;
+    var cv = $('tela'), g = cv.getContext('2d'), T = 40, dpr = 1, ursoImg = {}, ursoMedida = null, camX = 0;
+    /* Quadros do urso, feitos na hora e guardados: andar (4), pulo, aceno, piscar e sorriso */
+    var PASSOS = [1, 0, -1, 0];
+    function quadroUrso(chave, lado) {
+        var k = chave + lado; if (ursoImg[k]) return ursoImg[k];
+        var m = ursoMedida, pose = {};
+        if (chave.indexOf('andar') === 0) pose.passo = PASSOS[+chave.charAt(5)];
+        if (chave.indexOf('pulo') === 0) { pose.bracos = 'cima'; pose.passo = 0.6; }
+        if (chave.indexOf('tchau') === 0) { pose.bracos = 'tchau'; pose.aceno = chave.charAt(5) === '1' ? 1 : -1; pose.boca = 'aberta'; }
+        if (chave.indexOf('F') > 0) pose.boca = 'aberta';
+        if (chave.indexOf('P') > 0) pose.olhos = 'fechados';
+        var c = document.createElement('canvas'); c.width = c.height = m.S;
+        N.desenharUrso(c.getContext('2d'), m.S / 2, m.S - 0.5 * m.tam, m.tam, lado, m.est, pose);
+        return (ursoImg[k] = c);
+    }
+    function chaveUrso() {
+        var k;
+        if (!u.chao && tEntrada < 0) k = 'pulo';
+        else if (u.andando) k = 'andar' + (Math.floor(distAndada / 0.22) % 4);
+        else if (tParado > 5 && (tParado - 5) % 9 < 2.4) k = 'tchau' + (Math.floor(tParado * 5) % 2);
+        else k = 'parado';
+        if (tFeliz > 0 && k.indexOf('tchau') < 0) k += '-F';
+        if (tPiscar > 0 && k !== 'pulo') k += '-P';
+        return k;
+    }
     function ajustar() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         var w = cv.clientWidth || 320, h = cv.clientHeight || 240;
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
         T = cv.height / 8;
         var est = ursoAtual().est, tam = T * 1.15, S = Math.ceil(tam * 1.6);
-        [1, -1].forEach(function (lado) {
-            var c = document.createElement('canvas'); c.width = c.height = S;
-            N.desenharUrso(c.getContext('2d'), S / 2, S - 0.5 * tam, tam, lado, est);
-            ursoImg[lado] = c;
-        });
+        ursoImg = {}; ursoMedida = { est: est, tam: tam, S: S };
         desenhar();
     }
     function emoji(e, x, y, tam) { g.fillStyle = '#000'; g.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(e, x, y); }
@@ -347,7 +370,7 @@
             var jb = (junto.anda && !menosMov) ? Math.abs(Math.sin(tempoJogo * 12 + 1)) * T * 0.12 : 0;
             g.globalAlpha = alfaUrso; emoji(junto.e, sx(junto.x), sy(junto.y) - jb + T * 0.08, T * 0.7); g.globalAlpha = 1;
         }
-        var img = ursoImg[u.lado] || ursoImg[1];
+        var img = ursoMedida ? quadroUrso(chaveUrso(), u.lado || 1) : null;
         if (img && alfaUrso > 0) {
             var bob = (u.andando && !menosMov) ? Math.abs(Math.sin(tempoJogo * 14)) * T * 0.07 : 0;
             var ex2 = 1, ey2 = 1;   // achata ao pousar e estica ao subir
