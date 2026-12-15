@@ -13,7 +13,7 @@ body.menos-mov .m-dentro { transition: none; }
 .m-e { font-size: clamp(2.2rem, 11vw, 3.6rem); line-height: 1; }
 .m-frente img.m-foto { width: 70%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .m-frente canvas { width: 80%; height: auto; }
-.m-nome { font-weight: 800; font-size: clamp(.75rem, 3.4vw, 1rem); text-align: center; padding: 0 4px; line-height: 1.1; }
+.m-nome { font-weight: 800; font-size: clamp(.75rem, 3.4vw, 1rem); text-align: center; padding: 0 4px; line-height: 1.1; color: var(--texto); }
 body:not(.menos-mov) .m-carta.par .m-frente { animation: m-pula .5s ease; }
 @keyframes m-pula { 50% { transform: rotateY(180deg) scale(1.08); } }
 .m-grade, .m-carta { touch-action: manipulation; }

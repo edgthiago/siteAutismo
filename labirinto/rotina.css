@@ -28,3 +28,4 @@ body:not(.menos-mov) .r-trem { animation: r-chega .6s ease-out; }
 .r-novo { display: grid; grid-template-columns: 76px 1fr auto; gap: 8px; margin-top: 10px; }
 .r-novo .campo { max-width: none; }
 .campo.curto { text-align: center; font-size: 1.4rem; }
+body[data-theme="noite"] .r-abas .btn[aria-selected="true"] { color: #10192b; }
