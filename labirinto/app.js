@@ -82,7 +82,8 @@
         while (t < TRENS.length) q.push({ album: 2, trem: TRENS[t++] });
         return q;
     })();
-    var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];
+    var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];   // usados se a família estiver vazia
+    var FAMILIA_PADRAO = [{ id: 'mamae', e: '👩', nome: 'Mamãe' }, { id: 'papai', e: '👨', nome: 'Papai' }, { id: 'vovo', e: '👵', nome: 'Vovó' }];
     var EMOCOES = [
         { e: '😀', t: 'Estou feliz' }, { e: '😌', t: 'Estou calmo' }, { e: '😴', t: 'Estou cansado' },
         { e: '🍽️', t: 'Estou com fome' }, { e: '😢', t: 'Estou triste' }, { e: '😠', t: 'Estou bravo' },
@@ -102,7 +103,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -199,9 +200,41 @@
         L.pass = {}; L.passTotal = 0; L.passPegos = 0;
         if (!salvo.passageiros) return;
         var cam = caminho(0, L.meta), k = Math.min(L.n <= 3 ? 1 : L.n <= 6 ? 2 : 3, cam.length - 2);
+        var fam = familia(); L.passLevados = [];
+        if (fam.length) k = Math.min(k, fam.length);
         for (var i = 0; i < k; i++) {
             var ix = Math.round((i + 1) * (cam.length - 1) / (k + 1));
-            if (ix > 0 && ix < cam.length - 1 && !L.pass[cam[ix]]) { L.pass[cam[ix]] = PASSAGEIROS[(L.seed + i * 3) % PASSAGEIROS.length]; L.passTotal++; }
+            if (ix > 0 && ix < cam.length - 1 && !L.pass[cam[ix]]) {
+                L.pass[cam[ix]] = fam.length ? fam[(L.seed + i) % fam.length] : { e: PASSAGEIROS[(L.seed + i * 3) % PASSAGEIROS.length] };
+                L.passTotal++;
+            }
+        }
+    }
+    function familia() {
+        return (Array.isArray(salvo.familia) ? salvo.familia : []).filter(function (f) { return f && String(f.nome || '').trim(); });
+    }
+    function listaNomes(l) {
+        var n = l.map(function (x) { return x.toLowerCase(); });
+        return n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n[0];
+    }
+    var fotosFam = {};   // imagens carregadas das fotos da família
+    function imgFamilia(f) {
+        if (!f.foto) return null;
+        var im = fotosFam[f.id];
+        if (!im || im.src !== f.foto) { im = fotosFam[f.id] = new Image(); im.onload = function () { desenhar(); }; im.src = f.foto; }
+        return im.complete && im.naturalWidth ? im : null;
+    }
+    function desenharPassageiro(p, x, y, c, pe) {
+        var im = p.nome ? imgFamilia(p) : null, r = c * 0.3;
+        if (im) {
+            ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.closePath();
+            ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip(); ctx.drawImage(im, x - r, y - r, r * 2, r * 2); ctx.restore();
+            ctx.save(); ctx.lineWidth = Math.max(2, c * 0.04); ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); ctx.restore();
+        } else ctx.fillText(p.e || '🙂', x, y + pe * 0.06);
+        if (p.nome && c >= 56) {
+            var fs = Math.max(11, c * 0.16); ctx.save(); ctx.font = '800 ' + fs + 'px system-ui, sans-serif';
+            ctx.lineWidth = fs * 0.28; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.fillStyle = '#1f3a4d';
+            ctx.strokeText(p.nome, x, y + r + fs * 0.65); ctx.fillText(p.nome, x, y + r + fs * 0.65); ctx.restore();
         }
     }
     function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -264,8 +297,12 @@
     }
     function chegou() {
         if (L.pass && L.pass[L.pos]) {
-            delete L.pass[L.pos]; L.passPegos++; tom(660, 0.25, 0.05);
-            msg('Pegou um passageiro! ' + L.passPegos + ' de ' + L.passTotal + '.');
+            var pg = L.pass[L.pos]; delete L.pass[L.pos]; L.passPegos++; tom(660, 0.25, 0.05);
+            if (pg.nome) {
+                L.passLevados.push(pg.nome);
+                var tocouP = pg.id && tocarVoz('pass-' + pg.id);
+                msg(pg.nome + ' entrou no trem! ' + pg.e, tocouP ? false : undefined);
+            } else msg('Pegou um passageiro! ' + L.passPegos + ' de ' + L.passTotal + '.');
         }
         if (L.pos !== L.meta) return;
         L.fim = true;
@@ -282,7 +319,8 @@
         $('vitEmoji').textContent = salvo.meta;
         $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
         var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
-        if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
+        if (L.passTotal && L.passLevados.length === L.passTotal) texto += ' Levou ' + listaNomes(L.passLevados) + ' até a estação!';
+        else if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
         var novos = SEQ.filter(function (it, i) { return limite(i) === salvo.concluidos; });
         mostrarNovas(novos);
         if (novos.some(function (it) { return it.trem; })) montarGrupos();
@@ -389,7 +427,7 @@
         // passageiros esperando no caminho
         if (L.pass) {
             var pe = c * 0.5; ctx.font = pe + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
-            for (var pk in L.pass) ctx.fillText(L.pass[pk], (pk % n + 0.5) * c, ((pk / n | 0) + 0.5) * c + pe * 0.06);
+            for (var pk in L.pass) desenharPassageiro(L.pass[pk], (pk % n + 0.5) * c, ((pk / n | 0) + 0.5) * c, c, pe);
         }
         // personagem
         var ps = c * 0.68;
@@ -714,24 +752,87 @@
         if (gravador) pararGravacao();
         navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
             var pedacos = [], rec = new MediaRecorder(stream);
-            gravador = rec; gravandoId = id; montarVozes();
+            gravador = rec; gravandoId = id; montarVozes(); montarFamilia();
             rec.ondataavailable = function (e) { if (e.data && e.data.size) pedacos.push(e.data); };
             rec.onstop = function () {
                 stream.getTracks().forEach(function (t) { t.stop(); });
                 var blob = new Blob(pedacos, { type: rec.mimeType || 'audio/webm' });
                 gravador = null; gravandoId = null;
                 if (blob.size) { definirAudio(id, blob); bancoGravar(id, blob).catch(function () {}); }
-                montarVozes();
+                montarVozes(); montarFamilia();
             };
             rec.start();
             setTimeout(function () { if (gravador === rec && rec.state === 'recording') rec.stop(); }, 6000);   // no máximo 6 segundos
         }).catch(function () {
-            gravador = null; gravandoId = null; montarVozes();
+            gravador = null; gravandoId = null; montarVozes(); montarFamilia();
             alert('Não foi possível usar o microfone. Verifique a permissão do navegador.');
         });
     }
     function pararGravacao() { if (gravador && gravador.state === 'recording') gravador.stop(); }
-    bancoLerTudo().then(function (tudo) { for (var k in tudo) definirAudio(k, tudo[k]); montarVozes(); }).catch(function () { montarVozes(); });
+    bancoLerTudo().then(function (tudo) { for (var k in tudo) definirAudio(k, tudo[k]); montarVozes(); montarFamilia(); }).catch(function () { montarVozes(); montarFamilia(); });
+
+    /* ---------- Passageiros da família ---------- */
+    var EMOJIS_FAM = ['👩', '👨', '👵', '👴', '👧', '👦', '👶', '🧑', '👱‍♀️', '👱', '🧔', '👩‍🦱', '👨‍🦱', '🐶', '🐱'];
+    function montarFamilia() {
+        var box = $('listaFamilia'); if (!box) return;
+        box.innerHTML = '';
+        var lista = Array.isArray(salvo.familia) ? salvo.familia : (salvo.familia = []);
+        var podeGravar = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        lista.forEach(function (f, i) {
+            var linha = document.createElement('div'); linha.className = 'fam-linha';
+            var bE = document.createElement('button'); bE.type = 'button'; bE.className = 'btn pequeno fam-emoji';
+            bE.setAttribute('aria-label', 'Trocar figura de ' + (f.nome || 'passageiro'));
+            if (f.foto) { var im = document.createElement('img'); im.src = f.foto; im.alt = ''; bE.appendChild(im); } else bE.textContent = f.e || '🙂';
+            bE.addEventListener('click', function () { if (f.foto) return; f.e = EMOJIS_FAM[(EMOJIS_FAM.indexOf(f.e) + 1) % EMOJIS_FAM.length]; mudouFamilia(); });
+            var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'campo fam-nome'; inp.maxLength = 16; inp.value = f.nome || '';
+            inp.placeholder = 'Nome (ex.: Vovó)'; inp.setAttribute('aria-label', 'Nome do passageiro ' + (i + 1));
+            inp.addEventListener('change', function () { f.nome = inp.value.trim(); mudouFamilia(true); });
+            linha.appendChild(bE); linha.appendChild(inp);
+            var acoes = document.createElement('div'); acoes.className = 'fam-acoes';
+            var lF = document.createElement('label'); lF.className = 'btn pequeno'; lF.textContent = f.foto ? '📷 Trocar foto' : '📷 Foto';
+            var cF = document.createElement('input'); cF.type = 'file'; cF.accept = 'image/*'; cF.className = 'sr';
+            cF.addEventListener('change', function () { if (cF.files && cF.files[0]) fotoRedonda(cF.files[0], function (url) { f.foto = url; mudouFamilia(); }); });
+            lF.appendChild(cF); acoes.appendChild(lF);
+            if (f.foto) acoes.appendChild(botaoP('✕ Foto', 'Tirar a foto de ' + f.nome, function () { f.foto = ''; mudouFamilia(); }));
+            if (podeGravar) {
+                var vid = 'pass-' + f.id, grav = gravandoId === vid;
+                var bG = botaoP(grav ? '⏹️ Parar' : (audios[vid] ? '🎙️ Regravar voz' : '🎙️ Gravar voz'), 'Gravar a voz de ' + f.nome, function () { grav ? pararGravacao() : gravar(vid); });
+                if (grav) bG.classList.add('gravando');
+                acoes.appendChild(bG);
+                if (audios[vid] && !grav) {
+                    acoes.appendChild(botaoP('▶️', 'Ouvir a voz de ' + f.nome, function () { var u = salvo.usarMinhaVoz; salvo.usarMinhaVoz = true; tocarVoz(vid); salvo.usarMinhaVoz = u; }));
+                }
+            }
+            acoes.appendChild(botaoP('🗑️', 'Remover ' + (f.nome || 'passageiro'), function () {
+                if (!confirm('Remover ' + (f.nome || 'este passageiro') + '?')) return;
+                lista.splice(i, 1); definirAudio('pass-' + f.id, null); bancoGravar('pass-' + f.id, null).catch(function () {}); mudouFamilia();
+            }));
+            linha.appendChild(acoes);
+            box.appendChild(linha);
+        });
+        $('btnMaisFam').disabled = lista.length >= 8;
+    }
+    function botaoP(txt, rotulo, fn) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn pequeno'; b.textContent = txt; b.setAttribute('aria-label', rotulo);
+        b.addEventListener('click', fn); return b;
+    }
+    function mudouFamilia(semRemontar) { salvar(); if (!semRemontar) montarFamilia(); iniciar(L.seed); }
+    function fotoRedonda(arquivo, pronto) {   // recorta no centro e reduz para 160×160, para caber no aparelho
+        var url = URL.createObjectURL(arquivo), im = new Image();
+        im.onload = function () {
+            var lado = Math.min(im.width, im.height), cv = document.createElement('canvas'); cv.width = cv.height = 160;
+            cv.getContext('2d').drawImage(im, (im.width - lado) / 2, (im.height - lado) / 2, lado, lado, 0, 0, 160, 160);
+            URL.revokeObjectURL(url); pronto(cv.toDataURL('image/jpeg', 0.8));
+        };
+        im.onerror = function () { URL.revokeObjectURL(url); alert('Não foi possível abrir esta foto.'); };
+        im.src = url;
+    }
+    $('btnMaisFam').addEventListener('click', function () {
+        salvo.familia = Array.isArray(salvo.familia) ? salvo.familia : [];
+        salvo.familia.push({ id: 'p' + Date.now().toString(36), e: EMOJIS_FAM[salvo.familia.length % EMOJIS_FAM.length], nome: '' });
+        salvar(); montarFamilia();
+        var ins = $('listaFamilia').querySelectorAll('.fam-nome'); if (ins.length) ins[ins.length - 1].focus();
+    });
 
     /* ---------- Sons suaves (desligados por padrão) ---------- */
     var audio = null;
