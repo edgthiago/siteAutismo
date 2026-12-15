@@ -23,6 +23,7 @@
     st.max = Math.max(0, Math.min(999, Math.floor(+st.max) || 0));
     st.sozinho = !!st.sozinho; st.alto = !!st.alto; st.viu = !!st.viu;
     st.contar = st.contar !== false; st.musica = !!st.musica; st.pulaSozinho = !!st.pulaSozinho;
+    if (!st.douradas || typeof st.douradas !== 'object' || Array.isArray(st.douradas)) st.douradas = {};
     if (!st.amigos || typeof st.amigos !== 'object' || Array.isArray(st.amigos)) st.amigos = {};
     if (typeof st.urso !== 'string') st.urso = '';
     if (!st.melhor || typeof st.melhor !== 'object' || Array.isArray(st.melhor)) st.melhor = {};
@@ -38,7 +39,7 @@
     var BIOMAS = [
         { nome: 'Floresta', e: '🌳', ceu: ['#a9dcff', '#eaf7ff'], topo: '#63b545', terra: '#8a5a3b', morro: '#9fd58a', deco: ['🌳', '🌲', '🌷', '🍄'], amigos: ['🐰', '🐿️', '🦋', '🦔'] },
         { nome: 'Praia', e: '🏖️', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
-        { nome: 'Neve', e: '❄️', ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
+        { nome: 'Neve', e: '❄️', neve: true, ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
         { nome: 'Campo', e: '🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] },
         { nome: 'Noite estrelada', e: '🌙', escuro: true, ceu: ['#1d2a5c', '#46518f'], topo: '#5b8f62', terra: '#5a4334', morro: '#33406e', deco: ['🌲', '🍄', '🌳', '🌲'], amigos: ['🦉', '🐸', '🦔', '🐌'] }
     ];
@@ -100,21 +101,29 @@
         var estrelas = []; for (i = 0; i < 40; i++) estrelas.push({ x: r(), y: 0.45 + r() * 0.5, s: 0.5 + r(), f: r() * 6 });
         var vagalumes = []; for (i = 0; i < W / 3; i++) vagalumes.push({ x: r() * W, y: 2 + r() * 3, f: r() * 6 });
         var rio = {}; rios.forEach(function (c) { rio[c] = true; });
-        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, estrelas: estrelas, vagalumes: vagalumes, rio: rio, casa: W - 6, bioma: b };
+        var dourada;
+        if (camas.length) { var cm0 = camas[0]; dourada = { x: cm0.x + 2.2, y: chao[Math.floor(cm0.x)] + 3.7 }; }
+        else if (plats.length) { var pm = plats[Math.floor(plats.length / 2)]; dourada = { x: pm.x0 + 2.5, y: pm.y + 1.7 }; }
+        else {
+            for (var dc = Math.floor(W / 2); dc < W - 10; dc++) if (chao[dc - 1] === chao[dc] && chao[dc] === chao[dc + 1] && !mel.some(function (m) { return Math.abs(m.x - dc - 0.5) < 1.6; })) break;
+            dourada = { x: dc + 0.5, y: chao[dc] + 1.6 };
+        }
+        var flocos = []; for (i = 0; i < 45; i++) flocos.push({ x: r(), y: r(), v: 0.04 + r() * 0.05, s: 0.5 + r(), f: r() * 6 });
+        return { dourada: dourada, flocos: flocos, n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, estrelas: estrelas, vagalumes: vagalumes, rio: rio, casa: W - 6, bioma: b };
     }
 
     /* ---------- Estado ---------- */
     var G = 30, VEL = 4.2, MEIA = 0.32;
     var u = { x: 2.5, y: 2, vy: 0, chao: true, lado: 1, andando: false };
     var pegos = 0, chegou = false, tCoiote = 0, tPulo = 0, parado = 0, avisouPulo = false, tempoJogo = 0, brilhos = [], confete = [];
-    var distAndada = 0, tParado = 0, tFeliz = 0, tPiscar = 0, proxPiscar = 3, tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0, junto = null, rastro = [], pouso = 0, poeira = [], espera = null, avisouEspera = false;
+    var achouDourada = false, frutas = [], distAndada = 0, tParado = 0, tFeliz = 0, tPiscar = 0, proxPiscar = 3, tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0, junto = null, rastro = [], pouso = 0, poeira = [], espera = null, avisouEspera = false;
     var segura = { esq: false, dir: false }, passoTeclado = 0, passoLado = 1;
 
     function novo(proxima, repetir) {
         if (proxima) { st.fase++; salvarSt(); }
         F = gerarFase(st.fase);
         u = { x: 2.5, y: F.chao[2], vy: 0, chao: true, lado: 1, andando: false };
-        pegos = 0; chegou = false; parado = 0; brilhos = []; confete = []; tempoJogo = 0; tEntrada = -1; alfaUrso = 1; naCama = null; pulosCama = 0;
+        pegos = 0; chegou = false; parado = 0; achouDourada = false; frutas = []; brilhos = []; confete = []; tempoJogo = 0; tEntrada = -1; alfaUrso = 1; naCama = null; pulosCama = 0;
         junto = null; tParado = 0; tFeliz = 0; rastro = [{ x: u.x, y: u.y }]; pouso = 0; poeira = []; espera = quemEspera(st.fase); avisouEspera = false;
         $('fim').hidden = true; $('btnPular').classList.remove('chama');
         $('hudFase').textContent = 'Fase ' + st.fase + ' ' + F.bioma.e;
@@ -123,7 +132,7 @@
         if ($('ajuda').hidden) falar(repetir ? 'Vamos de novo!' : 'Vamos levar ' + oUrso() + ' até a casinha! Pegue os potes de mel.');
     }
     function hud() {
-        $('hudMel').textContent = '🍯 ' + pegos + ' de ' + F.mel.length;
+        $('hudMel').textContent = '🍯 ' + pegos + ' de ' + F.mel.length + (achouDourada ? ' ⭐' : '');
         var pc = Math.max(0, Math.min(100, (u.x - 2.5) / (F.casa - 2.5) * 100)).toFixed(1) + '%';
         $('barraCaminho').style.width = pc; $('marcaUrso').style.left = pc;
     }
@@ -154,7 +163,11 @@
         tCoiote = u.chao ? 0.12 : Math.max(0, tCoiote - dt);
         if (tPulo > 0) {
             tPulo -= dt;
-            if (tCoiote > 0) { u.vy = st.alto ? 13 : 11; u.chao = false; tCoiote = 0; tPulo = 0; boing(); }
+            if (tCoiote > 0) {
+                var sobreCama = F.camas.filter(function (c) { return Math.abs(u.x - c.x) < 0.55 && Math.abs(u.y - F.chao[Math.floor(c.x)]) < 0.01; })[0];
+                if (sobreCama) { u.vy = 15; sobreCama.mola = 0.3; molejo(); pulosCama = 1; } else { u.vy = st.alto ? 13 : 11; boing(); }
+                u.chao = false; tCoiote = 0; tPulo = 0;
+            }
         }
         // cair
         var y0 = u.y; u.vy -= G * dt; if (u.vy < -18) u.vy = -18; u.y += u.vy * dt;
@@ -193,6 +206,13 @@
                 if (st.contar) falar(todos ? pegos + '! Todos os potes!' : String(pegos));
             }
         });
+        // estrela dourada escondida
+        var D = F.dourada;
+        if (!achouDourada && Math.abs(u.x - D.x) < 0.7 && Math.abs(u.y + 0.45 - D.y) < 0.85) {
+            achouDourada = true; st.douradas[st.fase] = true; salvarSt(); brilho(); tFeliz = 1.2; hud();
+            if (!menosMov) for (var bi = 0; bi < 5; bi++) brilhos.push({ x: D.x + (bi - 2) * 0.3, y: D.y, t: -bi * 0.08 });
+            $('msg').textContent = 'Achou a estrela dourada escondida! ⭐'; falar('Achou a estrela dourada!');
+        }
         // amigos dizem "oi" quando o urso passa
         F.deco.forEach(function (d) {
             if (d.amigo && !d.oi && Math.abs(u.x - d.x) < 1.1) {
@@ -218,6 +238,9 @@
     }
     function animar(dt) {
         brilhos = brilhos.filter(function (b) { b.t += dt; return b.t < 0.7; });
+        frutas = frutas.filter(function (f) { f.t += dt; if (f.y > f.chao) { f.vy -= 20 * dt; f.y = Math.max(f.chao, f.y + f.vy * dt); } return f.t < 2.2; });
+        if (F && F.bioma.neve && !menosMov) F.flocos.forEach(function (fl) { fl.y = (fl.y + fl.v * dt) % 1; });
+        if (F) F.deco.forEach(function (d) { if (d.mexe) d.mexe = Math.max(0, d.mexe - dt); });
         poeira = poeira.filter(function (p) { p.t += dt; p.x += p.vx * dt; p.y += 0.4 * dt; return p.t < 0.4; });
         pouso = Math.max(0, pouso - dt); tFeliz = Math.max(0, tFeliz - dt);
         proxPiscar -= dt; if (proxPiscar <= 0) { tPiscar = 0.15; proxPiscar = 2.5 + Math.random() * 2.5; } tPiscar = Math.max(0, tPiscar - dt);
@@ -253,6 +276,7 @@
         $('tFim').textContent = todos ? 'Pegou todos os potes!' : 'Chegou na casinha!';
         var t = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (todos ? 'Chegou na casinha com todos os ' + pegos + ' potes de mel! 🌟' : 'Chegou na casinha e pegou ' + pegos + ' de ' + F.mel.length + ' potes de mel.');
         if (junto) t += ' ' + oBicho(junto.e).replace(/^./, function (c) { return c.toUpperCase(); }) + ' veio junto!' + (junto.novo ? ' Amigo novo nos 🐾 Amigos!' : '');
+        if (achouDourada) t += ' Achou a estrela dourada! ⭐';
         if (espera) t += ' ' + espera.nome + ' estava esperando!';
         var potes = $('fimPotes'); potes.innerHTML = '';
         F.mel.forEach(function (m, i) { var sp = document.createElement('span'); sp.textContent = '🍯'; if (i >= pegos) sp.className = 'vazio'; potes.appendChild(sp); });
@@ -337,7 +361,9 @@
             if (d.foi || d.x < c0 - 1 || d.x > c1 + 1) return;
             var pulinho = d.amigo && !menosMov ? Math.abs(Math.sin(tempoJogo * 2 + d.fase)) * T * 0.12 : 0;
             if (d.salto > 0) pulinho += Math.sin(d.salto / 0.5 * Math.PI) * T * 0.45;
-            emoji(d.e, sx(d.x), sy(F.chao[Math.floor(d.x)]) - pulinho + T * 0.08, d.amigo ? T * 0.75 : T * 1.15);
+            var dx0 = sx(d.x), dy0 = sy(F.chao[Math.floor(d.x)]) - pulinho + T * 0.08;
+            if (d.mexe > 0) { g.save(); g.translate(dx0, dy0); g.rotate(Math.sin(d.mexe * 22) * 0.14 * (d.mexe / 0.6)); emoji(d.e, 0, 0, T * 1.15); g.restore(); }
+            else emoji(d.e, dx0, dy0, d.amigo ? T * 0.75 : T * 1.15);
         });
         // casinha
         var hc = F.chao[F.casa];
@@ -401,7 +427,16 @@
             var f = menosMov ? 0 : Math.sin(tempoJogo * 3 + m.x) * T * 0.06;
             emoji('🍯', sx(m.x), sy(m.y) + T * 0.3 + f, T * 0.7);
         });
-        brilhos.forEach(function (bb) { g.globalAlpha = 1 - bb.t / 0.7; emoji('✨', sx(bb.x), sy(bb.y + bb.t * 1.2) + T * 0.3, T * 0.6); g.globalAlpha = 1; });
+        // estrela dourada (gira devagar e brilha)
+        if (!achouDourada && F.dourada.x > c0 - 1 && F.dourada.x < c1 + 1) {
+            var dxs = sx(F.dourada.x), dys = sy(F.dourada.y), rr = T * 0.32, gi = menosMov ? 0 : tempoJogo * 1.2;
+            g.globalAlpha = 0.35; g.fillStyle = '#fff59d'; g.beginPath(); g.arc(dxs, dys, rr * 1.7, 0, 7); g.fill(); g.globalAlpha = 1;
+            g.fillStyle = '#ffc107'; g.strokeStyle = '#b8860b'; g.lineWidth = Math.max(1.5, T * 0.04); g.beginPath();
+            for (var si = 0; si < 10; si++) { var sa = gi - Math.PI / 2 + si * Math.PI / 5, sr = si % 2 ? rr * 0.45 : rr; g.lineTo(dxs + Math.cos(sa) * sr, dys + Math.sin(sa) * sr); }
+            g.closePath(); g.fill(); g.stroke();
+        }
+        frutas.forEach(function (f) { g.globalAlpha = Math.min(1, (2.2 - f.t) / 0.5); emoji(f.e, sx(f.x), sy(f.y) + T * 0.05, T * 0.45); g.globalAlpha = 1; });
+        brilhos.forEach(function (bb) { if (bb.t < 0) return; g.globalAlpha = 1 - bb.t / 0.7; emoji('✨', sx(bb.x), sy(bb.y + bb.t * 1.2) + T * 0.3, T * 0.6); g.globalAlpha = 1; });
         // urso
         if (junto && alfaUrso > 0) {   // amigo que vai junto, atrás do urso
             var jb = (junto.anda && !menosMov) ? Math.abs(Math.sin(tempoJogo * 12 + 1)) * T * 0.12 : 0;
@@ -421,6 +456,8 @@
         F.deco.forEach(function (d) {
             if (d.tBalao > 0 && d.x > c0 - 1 && d.x < c1 + 1) { g.globalAlpha = Math.min(1, d.tBalao / 0.3); balao(d.balao, sx(d.x), sy(F.chao[Math.floor(d.x)] + 1.05)); g.globalAlpha = 1; }
         });
+        // neve caindo devagar
+        if (b.neve && !menosMov) { g.fillStyle = 'rgba(255,255,255,.9)'; F.flocos.forEach(function (fl) { var fx = ((fl.x * W + Math.sin(tempoJogo + fl.f) * T * 0.3) % W + W) % W; g.beginPath(); g.arc(fx, fl.y * H, T * 0.045 * fl.s, 0, 7); g.fill(); }); }
         // confete da chegada
         confete.forEach(function (cf) { g.fillStyle = cf.cor; g.save(); g.translate(sx(cf.x), sy(cf.y)); g.rotate(cf.t * 4 + cf.f); g.fillRect(-T * 0.08, -T * 0.04, T * 0.16, T * 0.08); g.restore(); });
         if (noite && !b.escuro) { g.fillStyle = 'rgba(12,22,52,.32)'; g.fillRect(0, 0, W, H); }
@@ -462,7 +499,14 @@
         if (!F) return;
         var r = cv.getBoundingClientRect(), wx = (e.clientX - r.left) * dpr / T + camX, wy = (cv.height - (e.clientY - r.top) * dpr) / T;
         var amigo = F.deco.filter(function (d) { var hy = F.chao[Math.floor(d.x)]; return d.amigo && !d.foi && Math.abs(wx - d.x) < 0.8 && wy > hy - 0.3 && wy < hy + 1.4; })[0];
-        if (amigo) cumprimentar(amigo, NOMES[amigo.e] || 'Oi!', true); else pedirPulo();
+        if (amigo) { cumprimentar(amigo, NOMES[amigo.e] || 'Oi!', true); return; }
+        var enfeite = F.deco.filter(function (d) { var hy = F.chao[Math.floor(d.x)]; return !d.amigo && Math.abs(wx - d.x) < 0.7 && wy > hy - 0.2 && wy < hy + 1.5; })[0];
+        if (enfeite) {
+            enfeite.mexe = 0.6; tlim(enfeite.e);
+            var fruta = { '🌳': '🍎', '🌴': '🥥', '🌲': '🌰', '🌻': '🌼', '🌷': '🌸' }[enfeite.e], hy = F.chao[Math.floor(enfeite.x)];
+            if (fruta && frutas.length < 6) frutas.push({ e: fruta, x: enfeite.x + (Math.random() - 0.5) * 0.5, y: hy + 1, vy: 0, chao: hy + 0.05, t: 0 });
+        }
+        pedirPulo();
     });
     function emCampo(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SUMMARY' || tg.tagName === 'A' || (tg.tagName === 'BUTTON' && !tg.classList.contains('av-botao'))); }
     document.addEventListener('keydown', function (e) {
@@ -502,8 +546,8 @@
             var b = document.createElement('button'), total = gerarFase(n).mel.length, m = Math.min(+st.melhor[n] || 0, total), feita = n <= st.max && st.melhor[n] !== undefined;
             b.type = 'button'; b.className = 'av-fase' + (n === st.fase ? ' atual' : '') + (feita ? ' feita' : '');
             b.innerHTML = '<span class="av-fase-e" aria-hidden="true">' + bioma(n).e + '</span><strong>' + n + '</strong><small>' +
-                (feita ? '🍯 ' + m + '/' + total + (m === total ? ' 🌟' : '') : 'Nova') + '</small>';
-            b.setAttribute('aria-label', 'Fase ' + n + ', ' + bioma(n).nome + (feita ? ', pegou ' + m + ' de ' + total + ' potes de mel' : ', nova'));
+                (feita ? '🍯 ' + m + '/' + total + (m === total ? ' 🌟' : '') + (st.douradas[n] ? ' ⭐' : '') : 'Nova') + '</small>';
+            b.setAttribute('aria-label', 'Fase ' + n + ', ' + bioma(n).nome + (feita ? ', pegou ' + m + ' de ' + total + ' potes de mel' + (st.douradas[n] ? ', achou a estrela dourada' : '') : ', nova'));
             b.addEventListener('click', function () { st.fase = n; salvarSt(); fecharMapa(); novo(false); });
             lista.appendChild(b);
         })(n);
@@ -565,6 +609,8 @@
     function boing() { som(function (t) { nota(260, t, 0.14, 0.03, 430); }); }
     function molejo() { som(function (t) { nota(180, t, 0.25, 0.04, 520); }); }
     function plim() { som(function (t) { nota(880, t, 0.12, 0.04); nota(1175, t + 0.09, 0.16, 0.04); }); }
+    function brilho() { som(function (t) { [988, 1319, 1568, 1976].forEach(function (f, i) { nota(f, t + i * 0.07, 0.18, 0.035); }); }); }
+    function tlim(e) { var f = { '🌳': 392, '🌲': 440, '🌴': 349, '🌷': 659, '🌻': 587, '🌼': 698, '🍄': 523, '⛄': 330, '🐚': 784 }[e] || 494; som(function (t) { nota(f, t, 0.25, 0.03); }); }
     function piu() { som(function (t) { nota(1320, t, 0.07, 0.02); nota(1560, t + 0.08, 0.07, 0.02); }); }
     function festa() { som(function (t) { [660, 784, 988, 1320].forEach(function (f, i) { nota(f, t + i * 0.16, 0.2); }); }); }
     // musiquinha de caixinha de música, bem baixinha (opcional, começa desligada)
