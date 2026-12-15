@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Relógio do trenzinho</title>
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="espera.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>⏳ Relógio</h1>
+        <a class="btn pequeno" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <!-- Escolher -->
+        <section id="escolha" class="e-bloco" aria-labelledby="tEsc">
+            <h2 id="tEsc" class="e-titulo">Quanto tempo?</h2>
+            <div class="e-tempos" id="tempos"></div>
+            <h2 class="e-titulo">E depois?</h2>
+            <div class="e-depois" id="depois"></div>
+            <div class="acoes"><button class="btn principal e-grande" id="btnComecar">▶️ Começar</button></div>
+            <p class="dica e-dica">Use para esperar (“o lanche fica pronto quando o trem chegar”) ou para avisar uma troca (“quando o trem chegar, é hora do banho”). Mostre o relógio no começo e lembre no meio do caminho. O tempo continua contando mesmo se a tela apagar.</p>
+        </section>
+
+        <!-- Contando -->
+        <section id="contando" class="e-bloco" hidden aria-labelledby="tAgora">
+            <h2 id="tAgora" class="e-titulo">Esperando o trem chegar…</h2>
+            <div class="e-relogio">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="92" class="e-fundo"/>
+                    <path id="fatia" class="e-fatia" d=""/>
+                    <circle cx="100" cy="100" r="10" class="e-centro"/>
+                </svg>
+            </div>
+            <div class="e-pista" aria-hidden="true">
+                <div class="e-trilhos"></div>
+                <img id="trem" class="e-trem" alt="">
+                <span class="e-estacao" id="estacao">🚉</span>
+            </div>
+            <p class="e-falta" id="falta" aria-live="polite"></p>
+            <div class="acoes">
+                <button class="btn" id="btnPausar">⏸️ Pausar</button>
+                <button class="btn" id="btnMais">➕ 1 minuto</button>
+                <button class="btn" id="btnParar">⏹️ Parar</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="sobreposicao" id="chegou" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tChegou">
+            <div class="grande" id="chegouEmoji" aria-hidden="true">🚉</div>
+            <h2 id="tChegou">O trem chegou!</h2>
+            <p id="chegouTexto"></p>
+            <div class="acoes"><button class="btn principal" id="btnOk">👍 Combinado</button></div>
+        </div>
+    </div>
+
+    <script src="nucleo.js"></script>
+    <script src="espera.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>
