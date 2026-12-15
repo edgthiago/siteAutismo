@@ -1,17 +1,80 @@
 {
   "name": "Meus Labirintos",
   "short_name": "Labirintos",
-  "description": "Labirintos calmos com um trenzinho azul. Sem tempo e sem erro.",
+  "description": "Labirintos, trilhos e jogo da memória com trenzinhos, mais histórias, rotina e relógio de espera. Calmo, sem pressa e sem erro.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#eef6fb",
-  "theme_color": "#2e86c1",
+  "theme_color": "#1d6fa5",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trilhos",
+      "short_name": "Trilhos",
+      "url": "./trilhos.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Jogo da memória",
+      "short_name": "Memória",
+      "url": "./memoria.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Minha rotina",
+      "short_name": "Rotina",
+      "url": "./rotina.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Relógio de espera",
+      "short_name": "Relógio",
+      "url": "./espera.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

@@ -120,11 +120,7 @@
     }
     function falar() {
         if (!window.speechSynthesis) return;
-        try {
-            speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance($('texto').textContent.replace(/[^\p{L}\p{N}\s.,!?…]/gu, ''));
-            u.lang = 'pt-BR'; u.rate = 0.85; speechSynthesis.speak(u);
-        } catch (e) {}
+        window.LabNucleo.dizer($('texto').textContent);
     }
     $('btnProx').addEventListener('click', function () { pag = pag >= atual.paginas.length ? 0 : pag + 1; mostrar(); });
     $('btnAnt').addEventListener('click', function () { if (pag > 0) { pag--; mostrar(); } });

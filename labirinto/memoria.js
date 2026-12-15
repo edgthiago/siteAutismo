@@ -135,7 +135,7 @@
     function piui() { if (!jogo.som) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); [740, 880].forEach(function (f, i) { nota(f, ctx.currentTime + 0.3 + i * 0.22, 0.2); }); } catch (e) {} }
     function falar(txt) {
         if (!jogo.voz || !window.speechSynthesis) return;
-        try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {}
+        window.LabNucleo.dizer(txt);
     }
     var vozes = {};   // vozes gravadas da família (mesmo banco do jogo)
     (function () {
