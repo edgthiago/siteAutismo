@@ -19,11 +19,11 @@
 .opcoes { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 .opcoes label { font-weight: 600; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
 .opcoes input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
-.lado { width: 100%; max-width: 430px; aspect-ratio: 85.6 / 54; background: #fff; color: #1f3a4d; border: 2px solid #2e86c1; border-radius: 14px; padding: 12px 14px; box-sizing: border-box; overflow: hidden; font-size: 12.5px; line-height: 1.35; margin-bottom: 14px; box-shadow: var(--sombra); }
+.lado { width: 100%; max-width: 430px; aspect-ratio: 85.6 / 54; background: #fff; color: #1f3a4d; border: 2px solid #1d6fa5; border-radius: 14px; padding: 12px 14px; box-sizing: border-box; overflow: hidden; font-size: 12.5px; line-height: 1.35; margin-bottom: 14px; box-shadow: var(--sombra); }
 .lado h3 { margin: 0 0 4px; font-size: 15px; color: #1f6a9c; }
 .lado ul { margin: 2px 0 0; padding-left: 16px; }
 .lado p { margin: 0 0 4px; }
-.lado .faixa { background: #2e86c1; color: #fff; margin: -12px -14px 8px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
+.lado .faixa { background: #1d6fa5; color: #fff; margin: -12px -14px 8px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
 .lado.frente .grande-nome { font-size: 20px; font-weight: 800; margin: 2px 0 6px; }
 .lado .emerg { margin-top: 6px; font-weight: 800; }
 .dica-cartao { font-size: .92rem; color: var(--suave); }
