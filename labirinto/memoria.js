@@ -100,7 +100,7 @@
             else if (c.it.urso) { var cu = document.createElement('canvas'); cu.width = cu.height = 160; cu.setAttribute('aria-hidden', 'true'); N.desenharUrso(cu.getContext('2d'), 80, 86, 136, 1, c.it.urso); frente.appendChild(cu); }
             else { var e = document.createElement('span'); e.className = 'm-e'; e.setAttribute('aria-hidden', 'true'); e.textContent = c.it.e; frente.appendChild(e); }
             var nm = document.createElement('span'); nm.className = 'm-nome'; nm.textContent = c.it.nome.replace(/^Trenzinho (de |do |da |dos |das )?/, ''); frente.appendChild(nm);
-            dentro.appendChild(verso); dentro.appendChild(frente); b.appendChild(dentro);
+            dentro.setAttribute('aria-hidden', 'true'); dentro.appendChild(verso); dentro.appendChild(frente); b.appendChild(dentro);   // o nome da carta só é lido quando ela vira (aria-label do botão)
             b.addEventListener('click', function () { virar(i); });
             c.el = b; g.appendChild(b);
         });
