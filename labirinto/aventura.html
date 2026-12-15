@@ -23,6 +23,7 @@
         <div class="av-cena" id="cena">
             <canvas id="tela" role="img" aria-label="O urso no caminho até a casinha"></canvas>
             <div class="av-hud" aria-hidden="true"><span id="hudMel">🍯 0 de 0</span><span id="hudFase">Fase 1</span></div>
+            <div class="av-inicio" id="inicio" hidden><span class="av-inicio-e" id="inicioE" aria-hidden="true"></span><strong id="inicioFase"></strong><span id="inicioNome"></span><small id="inicioQuem"></small></div>
             <div class="av-progresso" aria-hidden="true"><span id="barraCaminho"></span><b id="marcaUrso">🐻</b><i>🏠</i></div>
         </div>
         <div class="av-controles" role="group" aria-label="Controles do urso">
@@ -46,6 +47,7 @@
             <label class="opcao"><input type="checkbox" id="optMusica"> 🎵 Musiquinha calma de fundo (bem baixinha)</label>
             <h3>Escolha o urso</h3>
             <div class="grupo av-ursos" id="grupoUrso" role="radiogroup" aria-label="Urso"></div>
+            <p class="dica" id="resumo" aria-live="off"></p>
             <p class="dica">Aqui não tem inimigo, buraco nem tempo correndo: o urso nunca perde. Ele pula degraus e plataformas de madeira, passa por pontes sobre os rios, quica nas camas elásticas e pega potes de mel pelo caminho. O primeiro bichinho que o urso encontra vai junto com ele até a casinha, e lá alguém da família (a lista do painel dos labirintos, com foto se tiver) espera por ele. Os outros bichinhos dizem “oi” quando o urso passa; tocando neles, o narrador diz o nome do bicho. Cada fase tem uma <strong>estrela dourada escondida</strong> ⭐ (às vezes no alto, depois de uma plataforma ou cama elástica). Tocar nas árvores e flores faz elas balançarem. Em <em>Fases</em> dá para repetir qualquer fase já feita. Pegar todos é opcional. Chegar na casinha vale uma estrela ⭐ no álbum dos labirintos. Dá para jogar também com as setas e a barra de espaço do teclado, ou tocando na tela para pular.</p>
         </details>
     </main>
@@ -76,6 +78,7 @@
     <div class="sobreposicao" id="mapa" hidden>
         <div class="cartao av-mapa" role="dialog" aria-modal="true" aria-labelledby="tMapa">
             <h2 id="tMapa">🗺️ Fases</h2>
+            <p id="mapaTotal"></p>
             <div class="av-lista" id="listaFases"></div>
             <div class="acoes"><button class="btn" id="btnFecharMapa" type="button">Fechar</button></div>
         </div>
