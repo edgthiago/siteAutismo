@@ -123,3 +123,23 @@ label.btn { display:inline-flex; align-items:center; cursor:pointer; }
 .voz-txt { flex: 1 1 180px; font-size: .95rem; }
 .voz-linha .btn.pequeno { margin-left: 0; }
 .btn.gravando { background: #e74c3c; color: #fff; }
+
+/* tempo de jogar */
+.tempo { display:flex; align-items:center; gap:8px; width: min(94vw, 62vh, 640px); }
+.tempo[hidden] { display:none; }
+.tempo-trilho { position:relative; flex:1; height: 14px; border-radius: 999px; background: var(--cartao); box-shadow: inset 0 0 0 2px var(--rastro); margin: 14px 18px 4px 4px; }
+.tempo-cheio { position:absolute; left:0; top:0; bottom:0; width:0; border-radius: 999px; background: var(--rastro); transition: width 1s linear; }
+.tempo-trem { position:absolute; top:50%; left:0; transform: translate(-50%, -62%); font-size: 1.6rem; transition: left 1s linear; }
+.tempo-fim { font-size: 1.5rem; }
+.tempo.acabou .tempo-cheio { background: var(--caminho); }
+/* álbum */
+.cartao-largo { max-width: 560px; max-height: 92vh; overflow:auto; }
+.album-grade { display:grid; grid-template-columns: repeat(5, 1fr); gap:6px; margin: 10px 0; }
+.fig { font: inherit; border: 2px solid transparent; border-radius: 14px; background: var(--fundo); color: var(--texto); padding: 6px 2px; cursor:pointer; min-height: 64px; }
+.fig span { display:block; font-size: 1.8rem; line-height: 1.1; }
+.fig small { display:block; font-size: .62rem; font-weight:700; overflow:hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fig:hover:not(:disabled) { border-color: var(--destaque); }
+.fig-vazia { opacity: .45; cursor: default; }
+.vit-fig { font-size: 1.05rem; margin: 8px 0; }
+.vit-fig[hidden] { display:none; }
+.fig-nova { font-size: 2rem; vertical-align: middle; }
