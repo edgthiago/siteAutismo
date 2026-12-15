@@ -120,6 +120,7 @@
         clearInterval(laco); laco = null; manterTela(false); piui();
         $('chegouEmoji').textContent = emojiDepois();
         var txt = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (st.depois ? 'Agora é ' + horaDe() + '!' : 'Você esperou até o fim.');
+        txt += N.textoPremio(N.ganharPremio());
         $('chegouTexto').textContent = txt; $('chegou').hidden = false; $('btnOk').focus(); falar('O trem chegou! ' + txt);
     }
 

@@ -19,7 +19,7 @@
     var VEICULOS = [['🚂', 'Trem'], ['🚌', 'Ônibus'], ['🚒', 'Bombeiro'], ['✈️', 'Avião'], ['🚀', 'Foguete'], ['🚁', 'Helicóptero'], ['⛵', 'Barco'], ['🚜', 'Trator'], ['🚲', 'Bicicleta'], ['🚑', 'Ambulância']];
     var TEMAS = [
         { id: 'misturado', nome: '🎲 Misturado' }, { id: 'familia', nome: '👨‍👩‍👦 Família' }, { id: 'trens', nome: '🚂 Trenzinhos' },
-        { id: 'bichos', nome: '🐾 Bichos' }, { id: 'veiculos', nome: '🚗 Veículos' }
+        { id: 'bichos', nome: '🐾 Bichos' }, { id: 'veiculos', nome: '🚗 Veículos' }, { id: 'ursos', nome: '🐻 Ursos' }
     ];
     var PARES = [2, 3, 4, 6];
     var CH = 'memoria-v1', st = {};
@@ -52,6 +52,7 @@
         if (tema === 'trens') return trens;
         if (tema === 'bichos') return bi;
         if (tema === 'veiculos') return ve;
+        if (tema === 'ursos') return N.URSOS.map(function (u) { return { k: 'u-' + u.id, nome: u.nome, urso: u.est }; });
         return embaralhar(fam.slice()).slice(0, 2).concat(embaralhar(trens.slice()).slice(0, 2), embaralhar(bi.slice()).slice(0, 2), embaralhar(ve.slice()).slice(0, 2));
     }
 
@@ -88,6 +89,7 @@
             var frente = document.createElement('div'); frente.className = 'm-face m-frente';
             if (c.it.foto) { var im = document.createElement('img'); im.className = 'm-foto'; im.src = c.it.foto; im.alt = ''; frente.appendChild(im); }
             else if ('trem' in c.it) frente.appendChild(desenhoTrem(c.it.trem));
+            else if (c.it.urso) { var cu = document.createElement('canvas'); cu.width = cu.height = 160; cu.setAttribute('aria-hidden', 'true'); N.desenharUrso(cu.getContext('2d'), 80, 86, 136, 1, c.it.urso); frente.appendChild(cu); }
             else { var e = document.createElement('span'); e.className = 'm-e'; e.setAttribute('aria-hidden', 'true'); e.textContent = c.it.e; frente.appendChild(e); }
             var nm = document.createElement('span'); nm.className = 'm-nome'; nm.textContent = c.it.nome.replace(/^Trenzinho (de |do |da |dos |das )?/, ''); frente.appendChild(nm);
             dentro.appendChild(verso); dentro.appendChild(frente); b.appendChild(dentro);
@@ -121,8 +123,9 @@
         }
     }
     function fim() {
+        var r = N.ganharPremio();
         if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
-        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares.';
+        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares.' + N.textoPremio(r);
         // A cada 3 vitórias com o mesmo número de pares, oferece (sem obrigar) mais cartas.
         if (!st.vit || typeof st.vit !== 'object') st.vit = {};
         st.vit[st.pares] = (st.vit[st.pares] || 0) + 1; salvar();

@@ -102,9 +102,9 @@
     }
 
     /* ---------- Leitura ---------- */
-    var atual = null, pag = 0;
+    var atual = null, pag = 0, premiou = false;
     function abrir(h) {
-        atual = h; pag = 0;
+        atual = h; pag = 0; premiou = false;
         $('lista').hidden = true; $('leitura').hidden = false;
         $('btnEditar').hidden = $('btnApagar').hidden = !h.minha;
         mostrar(); window.scrollTo(0, 0); $('btnProx').focus();
@@ -116,7 +116,9 @@
         var sp = document.createElement('span'); sp.className = 'h-e'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = emo; cena.appendChild(sp);
         var cv = document.createElement('canvas'); cv.width = cv.height = 168; cv.setAttribute('aria-hidden', 'true');
         N.desenharTrem(cv.getContext('2d'), 84, 90, 140, 1, estTrem()); cena.appendChild(cv);
-        $('texto').textContent = fim ? 'Fim! ' + (nome ? 'Muito bem, ' + nome + '!' : 'Muito bem!') : personalizar(atual.paginas[pag][1]);
+        var premio = '';
+        if (fim && !premiou) { premiou = true; premio = N.textoPremio(N.ganharPremio()); }   // ler a história até o fim também vale estrela
+        $('texto').textContent = fim ? 'Fim! ' + (nome ? 'Muito bem, ' + nome + '!' : 'Muito bem!') + premio : personalizar(atual.paginas[pag][1]);
         var pts = $('pontos'); pts.innerHTML = '';
         for (var i = 0; i <= total; i++) { var d = document.createElement('span'); if (i === pag) d.className = 'atual'; pts.appendChild(d); }
         $('btnAnt').disabled = pag === 0;
