@@ -76,13 +76,35 @@
             for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
             g.closePath(); g.fill();
         }
+        function coracao(x, y, r, cor) {
+            g.fillStyle = cor; g.beginPath();
+            g.arc(x - r * 0.5, y - r * 0.2, r * 0.55, Math.PI, 0); g.arc(x + r * 0.5, y - r * 0.2, r * 0.55, Math.PI, 0);
+            g.lineTo(x, y + r); g.closePath(); g.fill();
+        }
         function padrao(x, y, w, h, r) {          // desenho especial por cima da cor do corpo
             if (!est.padrao) return;
             g.save(); forma(x, y, w, h, r); g.clip();
             var pc = est.pc || '#ffffff', i, j;
             if (est.padrao === 'arcoiris') {
-                var cores = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
-                cores.forEach(function (cor, k) { g.fillStyle = cor; g.fillRect(x, y + k * h / 6, w, h / 6 + 0.002); });
+                var cores = est.cores || ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
+                cores.forEach(function (cor, k) { g.fillStyle = cor; g.fillRect(x, y + k * h / cores.length, w, h / cores.length + 0.002); });
+            } else if (est.padrao === 'coracoes') {
+                for (i = 0; i < 6; i++) for (j = 0; j < 7; j++) coracao(x + 0.07 + i * 0.13 + (j % 2) * 0.065, y + 0.07 + j * 0.12, 0.03, pc);
+            } else if (est.padrao === 'xadrez') {
+                g.fillStyle = pc; for (i = 0; i < 12; i++) for (j = 0; j < 12; j++) if ((i + j) % 2) g.fillRect(x + i * 0.08, y + j * 0.08, 0.08, 0.08);
+            } else if (est.padrao === 'pintas') {
+                [[0.15, 0.2, 0.06], [0.5, 0.12, 0.045], [0.8, 0.3, 0.07], [0.3, 0.55, 0.05], [0.65, 0.65, 0.06], [0.1, 0.85, 0.05], [0.9, 0.85, 0.04], [0.45, 0.9, 0.035]]
+                    .forEach(function (p) { circ(x + p[0] * w, y + p[1] * h, p[2], pc); });
+            } else if (est.padrao === 'ondas' || est.padrao === 'zigue') {
+                g.strokeStyle = pc; g.lineWidth = 0.035;
+                for (j = 0; j < 6; j++) {
+                    g.beginPath();
+                    for (i = 0; i <= 24; i++) {
+                        var xx = x + i * 0.05, yy = y + 0.08 + j * 0.13 + (est.padrao === 'ondas' ? Math.sin(i * 1.2) * 0.025 : (i % 2 ? 0.03 : -0.03));
+                        if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy);
+                    }
+                    g.stroke();
+                }
             } else if (est.padrao === 'bolinhas') {
                 for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) circ(x + 0.06 + i * 0.12 + (j % 2) * 0.06, y + 0.06 + j * 0.11, 0.028, pc);
             } else if (est.padrao === 'listras') {
@@ -130,7 +152,17 @@
         { id: 'natal', nome: 'Trenzinho de Natal', est: { cab: '#1b5e20', cald: '#c62828', teto: '#ffffff', faixa: '#1b5e20', rosto: '#ffebee', padrao: 'estrelas', pc: '#ffffff' } },
         { id: 'limao', nome: 'Trenzinho limão', est: { cab: '#827717', cald: '#cddc39', teto: '#33691e', faixa: '#33691e', rosto: '#f9fbe7' } },
         { id: 'ceu', nome: 'Trenzinho do céu', est: { cab: '#0288d1', cald: '#81d4fa', teto: '#ffffff', faixa: '#ffffff', rosto: '#ffffff', padrao: 'bolinhas', pc: '#ffffff' } },
-        { id: 'turquesa', nome: 'Trenzinho turquesa', est: { cab: '#00838f', cald: '#26c6da', teto: '#ff7043', faixa: '#ff7043', rosto: '#e0f7fa' } }
+        { id: 'turquesa', nome: 'Trenzinho turquesa', est: { cab: '#00838f', cald: '#26c6da', teto: '#ff7043', faixa: '#ff7043', rosto: '#e0f7fa' } },
+        { id: 'coracoes', nome: 'Trenzinho dos corações', est: { cab: '#c2185b', cald: '#f8bbd0', teto: '#c2185b', faixa: '#c2185b', rosto: '#fce4ec', padrao: 'coracoes', pc: '#e91e63' } },
+        { id: 'xadrez', nome: 'Trenzinho de corrida', est: { cab: '#212121', cald: '#fafafa', teto: '#e53935', faixa: '#e53935', rosto: '#ffebee', padrao: 'xadrez', pc: '#212121' } },
+        { id: 'dino', nome: 'Trenzinho dinossauro', est: { cab: '#2e7d32', cald: '#66bb6a', teto: '#f9a825', faixa: '#f9a825', rosto: '#dcedc8', padrao: 'pintas', pc: '#1b5e20' } },
+        { id: 'ondas', nome: 'Trenzinho das ondas', est: { cab: '#0d47a1', cald: '#29b6f6', teto: '#ffffff', faixa: '#ffeb3b', rosto: '#e1f5fe', padrao: 'ondas', pc: '#ffffff' } },
+        { id: 'relampago', nome: 'Trenzinho relâmpago', est: { cab: '#f57f17', cald: '#ffeb3b', teto: '#263238', faixa: '#263238', rosto: '#fffde7', padrao: 'zigue', pc: '#ff6f00' } },
+        { id: 'joaninha', nome: 'Trenzinho joaninha', est: { cab: '#b71c1c', cald: '#e53935', teto: '#212121', faixa: '#212121', rosto: '#ffcdd2', padrao: 'pintas', pc: '#212121' } },
+        { id: 'pastel', nome: 'Trenzinho arco-íris pastel', est: { padrao: 'arcoiris', cores: ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#d7baff'], teto: '#b39ddb', faixa: '#ffffff', rosto: '#ffffff' } },
+        { id: 'zebra', nome: 'Trenzinho zebra', est: { cab: '#212121', cald: '#fafafa', teto: '#ff7043', faixa: '#ff7043', rosto: '#eeeeee', padrao: 'listras', pc: '#212121' } },
+        { id: 'vulcao', nome: 'Trenzinho vulcão', est: { cab: '#3e2723', cald: '#5d4037', teto: '#ff5722', faixa: '#ff9800', rosto: '#ffccbc', padrao: 'pintas', pc: '#ff7043' } },
+        { id: 'arcoiris-noite', nome: 'Trenzinho arco-íris da noite', est: { padrao: 'arcoiris', cores: ['#3949ab', '#5e35b1', '#8e24aa', '#d81b60', '#1e88e5', '#00897b'], teto: '#ffd54f', faixa: '#ffd54f', rosto: '#e8eaf6' } }
     ];
 
     var NIVEIS = [

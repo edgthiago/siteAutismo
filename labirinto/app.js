@@ -32,17 +32,54 @@
         ['🍄', 'Cogumelo'], ['🐿️', 'Esquilo'], ['🛶', 'Canoa'], ['🦔', 'Ouriço'], ['🎠', 'Carrossel'], ['🐞', 'Joaninha'],
         ['🛰️', 'Satélite'], ['🦭', 'Foca'], ['🌍', 'Planeta Terra'], ['🎪', 'Circo'], ['🧸', 'Ursinho'], ['🎆', 'Fogos de artifício']
     ];
-    var TRENS = LabNucleo.TRENS;
-    var ALBUNS = [{ id: 1, nome: 'Álbum 1' }, { id: 2, nome: '🚂 Trenzinhos' }, { id: 3, nome: 'Álbum 3' }];
+    // Álbuns temáticos (24 figurinhas cada), liberados depois dos três primeiros.
+    var TEMAS = [
+        { id: 4, nome: '🌊 Fundo do mar', figs: [
+            ['🐠', 'Peixe colorido'], ['🦈', 'Tubarão'], ['🐡', 'Baiacu'], ['🦑', 'Lula'], ['🦞', 'Lagosta'], ['🐚', 'Concha'],
+            ['🦐', 'Camarão'], ['🐟', 'Peixinho'], ['🦦', 'Lontra'], ['🐋', 'Baleia azul'], ['⚓', 'Âncora'], ['🤿', 'Máscara de mergulho'],
+            ['🚢', 'Navio'], ['🏝️', 'Ilha'], ['🌊', 'Onda'], ['🐊', 'Jacaré'], ['⛴️', 'Balsa'], ['🎣', 'Vara de pescar'],
+            ['🐸', 'Sapo'], ['🏄', 'Surfista'], ['🦆', 'Pato'], ['🦢', 'Cisne'], ['🏊', 'Nadador'], ['🔱', 'Tridente'] ] },
+        { id: 5, nome: '🚗 Veículos', figs: [
+            ['🚄', 'Trem-bala'], ['🚇', 'Metrô'], ['🚋', 'Bonde'], ['🚝', 'Monotrilho'], ['🚞', 'Trem da montanha'], ['🚉', 'Estação'],
+            ['🛤️', 'Ferrovia'], ['🚚', 'Caminhão'], ['🏎️', 'Carro de corrida'], ['🏍️', 'Moto'], ['🚕', 'Táxi'], ['🚙', 'Jipe'],
+            ['🚐', 'Van'], ['🚛', 'Carreta'], ['🚧', 'Obras'], ['🏗️', 'Guindaste'], ['🚎', 'Ônibus elétrico'], ['🛴', 'Patinete'],
+            ['🚦', 'Semáforo'], ['⛽', 'Posto de gasolina'], ['🚔', 'Viatura'], ['🛺', 'Tuk-tuk'], ['🚖', 'Táxi chegando'], ['🚥', 'Sinal'] ] },
+        { id: 6, nome: '🌌 Céu e espaço', figs: [
+            ['🌞', 'Sol'], ['⭐', 'Estrela'], ['☄️', 'Cometa'], ['🪐', 'Saturno'], ['🌕', 'Lua cheia'], ['🌠', 'Estrela cadente'],
+            ['👨‍🚀', 'Astronauta'], ['🔭', 'Telescópio'], ['☁️', 'Nuvem'], ['⛈️', 'Tempestade'], ['❄️', 'Floco de neve'], ['🌪️', 'Tornado'],
+            ['⚡', 'Raio'], ['🌅', 'Nascer do sol'], ['🌌', 'Via Láctea'], ['🌤️', 'Sol com nuvem'], ['💧', 'Gota de chuva'], ['🌬️', 'Vento'],
+            ['🎈', 'Balão'], ['🪁', 'Pipa'], ['🌖', 'Lua minguante'], ['🌏', 'Terra vista do espaço'], ['🌟', 'Estrela brilhante'], ['🌑', 'Lua nova'] ] },
+        { id: 7, nome: '🍓 Comidas', figs: [
+            ['🍎', 'Maçã'], ['🍌', 'Banana'], ['🍇', 'Uva'], ['🍓', 'Morango'], ['🍒', 'Cereja'], ['🍍', 'Abacaxi'],
+            ['🥝', 'Kiwi'], ['🥕', 'Cenoura'], ['🌽', 'Milho'], ['🥦', 'Brócolis'], ['🍐', 'Pera'], ['🍊', 'Laranja'],
+            ['🍋', 'Limão'], ['🥥', 'Coco'], ['🥑', 'Abacate'], ['🍞', 'Pão'], ['🧀', 'Queijo'], ['🥚', 'Ovo'],
+            ['🍕', 'Pizza'], ['🍪', 'Biscoito'], ['🍦', 'Sorvete'], ['🎂', 'Bolo'], ['🧁', 'Cupcake'], ['🥨', 'Pretzel'] ] },
+        { id: 8, nome: '🐾 Bichos', figs: [
+            ['🐶', 'Cachorro'], ['🐱', 'Gato'], ['🐭', 'Ratinho'], ['🐹', 'Hamster'], ['🐰', 'Coelho'], ['🦊', 'Raposa'],
+            ['🐻', 'Urso'], ['🐷', 'Porquinho'], ['🐵', 'Macaco'], ['🐔', 'Galinha'], ['🐥', 'Pintinho'], ['🦅', 'Águia'],
+            ['🐺', 'Lobo'], ['🐴', 'Cavalo'], ['🦄', 'Unicórnio'], ['🐑', 'Ovelha'], ['🐐', 'Cabra'], ['🦌', 'Veado'],
+            ['🦘', 'Canguru'], ['🦛', 'Hipopótamo'], ['🦏', 'Rinoceronte'], ['🐌', 'Caracol'], ['🐜', 'Formiga'], ['🦥', 'Bicho-preguiça'] ] }
+    ];
+    var TRENS = LabNucleo.TRENS, TRENS_INICIAIS = 20;
+    var ALBUNS = [{ id: 1, nome: '🦁 Álbum 1' }, { id: 2, nome: '🚂 Trenzinhos' }, { id: 3, nome: '🐳 Álbum 3' }]
+        .concat(TEMAS.map(function (t) { return { id: t.id, nome: t.nome }; }));
     // Ordem de liberação: álbum 1; depois o trenzinho arco-íris de presente; depois alternando figurinhas do álbum 3 e trenzinhos.
     var SEQ = (function () {
         var q = [], a = 0, t = 1;
         FIGURINHAS.forEach(function (f) { q.push({ album: 1, e: f[0], nome: f[1] }); });
         q.push({ album: 2, trem: TRENS[0] });
-        while (a < FIG_A3.length || t < TRENS.length) {
+        while (a < FIG_A3.length || t < TRENS_INICIAIS) {
             if (a < FIG_A3.length) { q.push({ album: 3, e: FIG_A3[a][0], nome: FIG_A3[a][1] }); a++; }
-            if (t < TRENS.length) q.push({ album: 2, trem: TRENS[t++] });
+            if (t < TRENS_INICIAIS) q.push({ album: 2, trem: TRENS[t++] });
         }
+        // Depois: um álbum temático por vez, com um trenzinho novo a cada 12 figurinhas.
+        TEMAS.forEach(function (tm) {
+            tm.figs.forEach(function (f, k) {
+                q.push({ album: tm.id, e: f[0], nome: f[1] });
+                if ((k + 1) % 12 === 0 && t < TRENS.length) q.push({ album: 2, trem: TRENS[t++] });
+            });
+        });
+        while (t < TRENS.length) q.push({ album: 2, trem: TRENS[t++] });
         return q;
     })();
     var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];
@@ -97,9 +134,6 @@
     /* ---------- Jogo ---------- */
     var L = { n: 3, g: [], seed: 1, pos: 0, meta: 0, visitados: {}, trilhos: [], ajuda: true, fim: false, nivel: NIVEIS[1] };
     var anim = null, animT = 1, px = 0, py = 0, fila = [];
-    var VAGOES = [5, 15, 30];   // estrelas necessárias para cada vagão
-    var CORES_VAGAO = ['#e74c3c', '#f1c40f', '#2ecc71'];
-    function numVagoes(est) { return VAGOES.filter(function (v) { return est >= v; }).length; }        // posição desenhada (em células, fracionária)
 
     function nivelAtual() { return NIVEIS.filter(function (x) { return x.id === salvo.nivel; })[0] || NIVEIS[0]; }
 
@@ -191,27 +225,6 @@
     var olhando = 1;   // 1 = trem virado para a direita, -1 = para a esquerda
 
     var desenharTrem = LabNucleo.desenharTrem;   // trenzinho azul (personagem original, sem marcas)
-    function desenharVagao(g, cx, cy, tam, cor) {
-        g.save(); g.translate(cx, cy); g.scale(tam, tam);
-        function ret(x, y, w, h, r, c) { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
-        function circ(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-        ret(-0.42, -0.3, 0.84, 0.52, 0.08, cor);
-        ret(-0.46, -0.36, 0.92, 0.09, 0.04, '#34495e');
-        ret(-0.32, -0.2, 0.22, 0.18, 0.04, '#e8f4ff'); ret(0.1, -0.2, 0.22, 0.18, 0.04, '#e8f4ff');
-        [-0.22, 0.22].forEach(function (x) { circ(x, 0.27, 0.11, '#2b3a4a'); circ(x, 0.27, 0.04, '#f1c40f'); });
-        g.restore();
-    }
-    function desenharVagoes(c) {
-        var nv = ehTrem() ? numVagoes(salvo.estrelas) : 0; if (!nv) return;
-        var n = L.n, agora = L.rota || [L.pos], antes = anim ? anim.rotaAntes : agora, t = anim ? animT : 1;
-        for (var i = nv - 1; i >= 0; i--) {
-            var b = agora[agora.length - 2 - i]; if (b === undefined) continue;
-            var a = antes[antes.length - 2 - i]; if (a === undefined) a = b;
-            var x = ((a % n) + ((b % n) - (a % n)) * t + 0.5) * c, y = ((a / n | 0) + ((b / n | 0) - (a / n | 0)) * t + 0.5) * c;
-            if (tremDoAvatar(salvo.avatar)) desenharVagao(ctx, x, y, c * 0.62, CORES_VAGAO[i]);
-            else { var fs = c * 0.5; ctx.font = fs + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; ctx.fillText('🚃', x, y + fs * 0.06); }
-        }
-    }
     function msg(t, fala) { $('mensagem').textContent = t; if (fala !== false) falar(fala || t); }
     function falar(t) {
         if (!salvo.voz || !window.speechSynthesis) return;
@@ -256,9 +269,7 @@
         }
         if (L.pos !== L.meta) return;
         L.fim = true;
-        var vagoesAntes = numVagoes(salvo.estrelas);
         salvo.estrelas++; salvo.concluidos++;
-        var ganhouVagao = numVagoes(salvo.estrelas) > vagoesAntes;
         salvo.porNivel[L.nivel.id] = (salvo.porNivel[L.nivel.id] || 0) + 1;
         if (L.deHoje) { salvo.hojeFeito = hoje(); botaoHoje(); }
         var dia = hoje(); salvo.dias[dia] = (salvo.dias[dia] || 0) + 1;
@@ -267,13 +278,11 @@
         if (ro.ativa) { feitosSessao++; rotinaCompleta = feitosSessao >= ro.total; renderRotina(); }
         if (tempoAcabou) rotinaCompleta = true;
         salvar(); atualizarStats();
-        $('vagoesInfo').textContent = vagoesTexto();
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
         $('vitEmoji').textContent = salvo.meta;
         $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
         var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
         if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
-        if (ganhouVagao && ehTrem()) texto += ' 🎁 O trem ganhou um vagão novo!';
         var novos = SEQ.filter(function (it, i) { return limite(i) === salvo.concluidos; });
         mostrarNovas(novos);
         if (novos.some(function (it) { return it.trem; })) montarGrupos();
@@ -382,7 +391,6 @@
             var pe = c * 0.5; ctx.font = pe + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
             for (var pk in L.pass) ctx.fillText(L.pass[pk], (pk % n + 0.5) * c, ((pk / n | 0) + 0.5) * c + pe * 0.06);
         }
-        desenharVagoes(c);
         // personagem
         var ps = c * 0.68;
         var trAv = tremDoAvatar(salvo.avatar);
@@ -522,9 +530,16 @@
 
     /* ---------- Álbum de figurinhas ---------- */
     var albumAtual = 1, tremEscolhidoAlbum = null;
+    function quantosLiberados() { return SEQ.filter(function (it, i) { return liberado(i); }).length; }
+    function marcarNovidade() {   // 🆕 no botão do álbum quando há figurinhas que ele ainda não viu
+        var novas = quantosLiberados() - (salvo.vistos || 0);
+        $('btnAlbum').textContent = '📒 Meu álbum' + (novas > 0 ? ' 🆕' : '');
+        $('btnAlbum').classList.toggle('tem-novidade', novas > 0);
+    }
     function abrirAlbum() {
         var ult = 1; SEQ.forEach(function (it, i) { if (liberado(i)) ult = it.album; });
         albumAtual = ult; mostrarAlbum(); $('album').hidden = false; $('albumFechar').focus();
+        salvo.vistos = quantosLiberados(); salvar(); marcarNovidade();
     }
     function mostrarAlbum() {
         var abas = $('albumAbas'); abas.innerHTML = '';
@@ -532,9 +547,10 @@
             var itens = SEQ.filter(function (it) { return it.album === al.id; });
             var tem = SEQ.filter(function (it, i) { return it.album === al.id && liberado(i); }).length;
             var b = document.createElement('button'); b.className = 'aba' + (al.id === albumAtual ? ' ativa' : ''); b.setAttribute('role', 'tab');
-            b.setAttribute('aria-selected', al.id === albumAtual); b.textContent = al.nome + (tem === itens.length ? ' ✅' : '');
+            b.setAttribute('aria-selected', al.id === albumAtual); b.textContent = al.nome + (tem === itens.length ? ' ✅' : tem === 0 ? ' 🔒' : '');
             b.addEventListener('click', function () { albumAtual = al.id; mostrarAlbum(); });
             abas.appendChild(b);
+            if (al.id === albumAtual) setTimeout(function () { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }, 0);
         });
         var g = $('albumGrade'), tem = 0, total = 0, num = 0; g.innerHTML = ''; tremEscolhidoAlbum = null; $('albumUsar').hidden = true;
         SEQ.forEach(function (it, i) {
@@ -811,11 +827,7 @@
     }
     setInterval(function () { if (salvo.tema === 'auto' && document.body.getAttribute('data-theme') !== temaEfetivo()) aplicarTema(); }, 60000);
     function aplicarMov() { document.body.classList.toggle('menos-mov', !!salvo.menosMov); }
-    function vagoesTexto() {
-        var nv = numVagoes(salvo.estrelas), prox = VAGOES[nv];
-        return 'Vagões do trem: ' + nv + ' de ' + VAGOES.length + (prox ? ' (próximo com ' + prox + ' estrelas, faltam ' + (prox - salvo.estrelas) + ')' : ' — todos conquistados! 🎉');
-    }
-    function atualizarStats() { if ($('vagoesInfo')) $('vagoesInfo').textContent = vagoesTexto(); $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
+    function atualizarStats() { marcarNovidade(); $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
 
     $('optVoz').checked = !!salvo.voz; $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
     $('optSom').checked = !!salvo.som; $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
@@ -858,9 +870,14 @@
     }
     if (salvo.avatar.indexOf('trem:') === 0 && !(tremDoAvatar(salvo.avatar) && tremLiberado(salvo.avatar.slice(5)))) salvo.avatar = 'trem-azul';
     tremBarra();
+    // Versões antigas não guardavam o que ele já viu: considera visto até o fim dos três primeiros álbuns.
+    var NA_VERSAO_ANTERIOR = 80, chegaramNovas = false;
+    if (salvo.vistos == null) { salvo.vistos = Math.min(quantosLiberados(), NA_VERSAO_ANTERIOR); salvar(); }
+    chegaramNovas = quantosLiberados() > salvo.vistos;
     aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats(); listas(); mostrarFoto(); renderTempo();
     iniciar(salvo.seed || 1);
     ajustarTamanho();
+    if (chegaramNovas) msg('Chegaram figurinhas novas no álbum! 🆕');
 })();
 
 /* ---------- Tela cheia e instalação ---------- */
