@@ -87,3 +87,10 @@ body.menos-mov * { animation: none !important; transition: none !important; }
 
 @media (max-width: 420px) { body { font-size: 17px; } .direcoes { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); } }
 .direcoes[hidden] { display: none; }
+.acoes.esquerda { justify-content: flex-start; }
+.dica { font-size: .95rem; margin: 8px 0; opacity: .9; }
+/* Evita gestos acidentais no celular (puxar para atualizar, selecionar texto, menu de toque longo) */
+html, body { overscroll-behavior: none; }
+.tabuleiro, .direcoes, .acoes, .topo, .mensagem { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.btn[hidden] { display: none; }

@@ -10,7 +10,7 @@
         { id: 'dificil', nome: 'Difícil', n: 10 },
         { id: 'muito-dificil', nome: 'Muito difícil', n: 14 }
     ];
-    var AVATARES = ['🚂', '🚃', '🚀', '🐢', '🐱', '🐶', '🦊', '🤖'];
+    var AVATARES = ['trem-azul', '🚂', '🚃', '🚀', '🐢', '🐱', '🐶', '🦊', '🤖'];
     var METAS = ['🚉', '⭐', '🏠', '🍎', '🏁', '🌈'];
     var TEMAS = [
         { id: 'mar', nome: 'Mar' }, { id: 'floresta', nome: 'Floresta' },
@@ -32,13 +32,14 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, avatar: '🚂', meta: '🚉', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
     try {
         var lido = JSON.parse(localStorage.getItem(KEY) || '{}');
         for (var k in lido) { if (k in salvo) salvo[k] = lido[k]; }
+        if (salvo.avatar === '🚂' && !lido.avatarEscolhido) salvo.avatar = 'trem-azul';
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
 
@@ -97,10 +98,34 @@
         L.visitados = { 0: true }; L.trilhos = []; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
-        msg('Leve ' + salvo.avatar + ' até ' + salvo.meta + '. ' + 'Siga as bolinhas!');
+        msg('Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '. Siga as bolinhas!');
         salvar(); desenhar();
     }
-    function ehTrem() { return salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
+    function ehTrem() { return salvo.avatar === 'trem-azul' || salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
+    function av(a) { return a === 'trem-azul' ? 'o trenzinho' : a; }
+    var olhando = 1;   // 1 = trem virado para a direita, -1 = para a esquerda
+
+    /* Trenzinho azul desenhado à mão (personagem original, sem marcas) */
+    function desenharTrem(g, cx, cy, tam, lado) {
+        g.save(); g.translate(cx, cy); g.scale(tam * lado, tam); g.lineJoin = 'round'; g.lineCap = 'round';
+        function ret(x, y, w, h, r, cor) { g.fillStyle = cor; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
+        function circ(x, y, r, cor) { g.fillStyle = cor; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+        circ(0.02, -0.46, 0.06, 'rgba(255,255,255,.95)'); circ(0.1, -0.52, 0.045, 'rgba(255,255,255,.85)');   // fumaça
+        ret(0.04, -0.4, 0.14, 0.22, 0.03, '#34495e'); ret(0.01, -0.43, 0.2, 0.07, 0.03, '#2c3e50');            // chaminé
+        ret(-0.46, -0.42, 0.32, 0.7, 0.05, '#2563b8');                                                         // cabine
+        ret(-0.5, -0.46, 0.4, 0.08, 0.04, '#d62f2f');                                                          // teto
+        ret(-0.4, -0.3, 0.2, 0.2, 0.04, '#e8f4ff');                                                            // janela
+        ret(-0.2, -0.2, 0.62, 0.48, 0.12, '#3b8de0');                                                          // caldeira
+        ret(-0.2, 0.18, 0.7, 0.1, 0.03, '#d62f2f');                                                            // faixa vermelha
+        [-0.3, -0.05, 0.22].forEach(function (x, i) {                                                         // rodas
+            circ(x, 0.32, i === 0 ? 0.14 : 0.115, '#2b3a4a'); circ(x, 0.32, 0.05, '#f1c40f');
+        });
+        circ(0.36, 0.0, 0.2, '#7fbcf2');                                                                       // rosto
+        circ(0.3, -0.04, 0.045, '#fff'); circ(0.42, -0.04, 0.045, '#fff');
+        circ(0.315, -0.04, 0.02, '#1b2733'); circ(0.435, -0.04, 0.02, '#1b2733');
+        g.strokeStyle = '#1b2733'; g.lineWidth = 0.022; g.beginPath(); g.arc(0.36, 0.03, 0.08, 0.25, Math.PI - 0.25); g.stroke();
+        g.restore();
+    }
     function msg(t) { $('mensagem').textContent = t; falar(t); }
     function falar(t) {
         if (!salvo.voz || !window.speechSynthesis) return;
@@ -117,7 +142,7 @@
         var d = DIR[nm], n = L.n;
         if (!(L.g[L.pos] & d.bit)) { fila = []; return false; }  // parede: apenas não anda, sem aviso
         var x = L.pos % n, y = (L.pos / n) | 0, nx = x + d.dx, ny = y + d.dy;
-        L.trilhos.push([L.pos, ny * n + nx]); L.pos = ny * n + nx; L.visitados[L.pos] = true;
+        if (d.dx) olhando = d.dx; L.trilhos.push([L.pos, ny * n + nx]); L.pos = ny * n + nx; L.visitados[L.pos] = true;
         tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
         if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); proximo(); }
         else {
@@ -234,8 +259,11 @@
 
         // personagem
         var ps = c * 0.68;
-        ctx.font = ps + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
-        ctx.fillText(salvo.avatar, (px + 0.5) * c, (py + 0.5) * c + ps * 0.06);
+        if (salvo.avatar === 'trem-azul') desenharTrem(ctx, (px + 0.5) * c, (py + 0.5) * c, c * 0.85, olhando);
+        else {
+            ctx.font = ps + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+            ctx.fillText(salvo.avatar, (px + 0.5) * c, (py + 0.5) * c + ps * 0.06);
+        }
     }
 
     /* ---------- Entradas ---------- */
@@ -334,7 +362,7 @@
         var s = document.createElement('span'); s.textContent = rotulo;
         if (aria) i.setAttribute('aria-label', aria);
         i.addEventListener('change', function () { aoMudar(valor); });
-        l.appendChild(i); l.appendChild(s); grupo.appendChild(l);
+        l.appendChild(i); l.appendChild(s); grupo.appendChild(l); return s;
     }
     function montarGrupos() {
         ['grupoNivel', 'grupoAvatar', 'grupoMeta', 'grupoTema'].forEach(function (id) { $(id).innerHTML = ''; });
@@ -342,10 +370,14 @@
             chip($('grupoNivel'), 'nivel', nv.id, nv.nome, nv.id === salvo.nivel, function (v) { salvo.nivel = v; iniciar(novoSeed()); });
         });
         AVATARES.forEach(function (a) {
-            chip($('grupoAvatar'), 'avatar', a, a, a === salvo.avatar, function (v) { salvo.avatar = v; salvar(); msg('Leve ' + v + ' até ' + salvo.meta + '.'); desenhar(); });
+            var sp = chip($('grupoAvatar'), 'avatar', a, a === 'trem-azul' ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, a === 'trem-azul' ? 'Trenzinho azul' : null);
+            if (a === 'trem-azul') {
+                var mini = document.createElement('canvas'); mini.width = mini.height = 72; mini.style.cssText = 'width:36px;height:36px;vertical-align:middle';
+                desenharTrem(mini.getContext('2d'), 36, 38, 62, 1); sp.appendChild(mini);
+            }
         });
         METAS.forEach(function (m) {
-            chip($('grupoMeta'), 'meta', m, m, m === salvo.meta, function (v) { salvo.meta = v; salvar(); msg('Leve ' + salvo.avatar + ' até ' + v + '.'); desenhar(); });
+            chip($('grupoMeta'), 'meta', m, m, m === salvo.meta, function (v) { salvo.meta = v; salvar(); msg('Leve ' + av(salvo.avatar) + ' até ' + v + '.'); desenhar(); });
         });
         TEMAS.forEach(function (t) {
             chip($('grupoTema'), 'tema', t.id, t.nome, t.id === salvo.tema, function (v) { salvo.tema = v; aplicarTema(); salvar(); });
@@ -380,4 +412,32 @@
     aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats();
     iniciar(salvo.seed || 1);
     ajustarTamanho();
+})();
+
+/* ---------- Tela cheia e instalação ---------- */
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var instalado = (window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches)) || navigator.standalone;
+    var cheia = $('btnTelaCheia'), inst = $('btnInstalar');
+    var el = document.documentElement;
+    var podeCheia = !instalado && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (podeCheia) {
+        cheia.hidden = false;
+        cheia.addEventListener('click', function () {
+            var ativa = document.fullscreenElement || document.webkitFullscreenElement;
+            try {
+                if (ativa) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+                else { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+            } catch (e) {}
+        });
+        var rot = function () { cheia.textContent = (document.fullscreenElement || document.webkitFullscreenElement) ? '⛶ Sair da tela cheia' : '⛶ Tela cheia'; setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 150); };
+        document.addEventListener('fullscreenchange', rot); document.addEventListener('webkitfullscreenchange', rot);
+    }
+    if (instalado) { $('dicaInstalar').hidden = true; }
+    var adiado = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); adiado = e; if (!instalado) inst.hidden = false; });
+    inst.addEventListener('click', function () {
+        if (!adiado) return; adiado.prompt(); adiado.userChoice.then(function () { adiado = null; inst.hidden = true; });
+    });
+    window.addEventListener('appinstalled', function () { inst.hidden = true; $('dicaInstalar').hidden = true; });
 })();

@@ -2,7 +2,15 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Labirintos">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Meus Labirintos</title>
     <meta name="description" content="Labirintos calmos e sem pressa: sem tempo, sem erro, sem sons altos.">
     <link rel="stylesheet" href="style.css">
@@ -60,6 +68,13 @@
             <summary>👨‍👩‍👦 Para os pais e cuidadores</summary>
             <h3 id="tNivel">Tamanho do labirinto</h3>
             <div class="grupo" id="grupoNivel" role="radiogroup" aria-labelledby="tNivel"></div>
+            <h3>Tela cheia e aplicativo</h3>
+            <div class="acoes esquerda">
+                <button class="btn" id="btnTelaCheia" hidden>⛶ Tela cheia</button>
+                <button class="btn" id="btnInstalar" hidden>📲 Instalar como aplicativo</button>
+            </div>
+            <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
+            <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
             <h3>Opções</h3>
             <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
@@ -105,5 +120,14 @@
     </div>
 
     <script src="app.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("sw.js").then(function () {
+                    return navigator.serviceWorker.ready;
+                }).then(function () { var e = document.getElementById("statusOffline"); if (e) e.hidden = false; }).catch(function () {});
+            });
+        }
+    </script>
 </body>
 </html>
