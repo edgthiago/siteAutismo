@@ -232,7 +232,7 @@
         var rotaAntes = L.rota.slice(), nova = ny * n + nx;
         if (L.rota.length >= 2 && L.rota[L.rota.length - 2] === nova) L.rota.pop(); else L.rota.push(nova);
         L.pos = nova; L.visitados[L.pos] = true; sessaoAtiva = true;
-        tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
+        if (ehTrem()) tchuc(); else tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
         if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); proximo(); }
         else {
             anim = { x0: x, y0: y, x1: nx, y1: ny, c0: y * n + x, rotaAntes: rotaAntes, t0: performance.now(), dur: 110 };
@@ -730,7 +730,39 @@
         } catch (e) {}
     }
     function melodia() {
+        if (ehTrem()) { piui(); return; }
         [523, 659, 784].forEach(function (f, i) { setTimeout(function () { tom(f, 0.5, 0.08); }, i * 220); });
+    }
+    // "tchuc" baixinho: um sopro curto de ruído filtrado, como o vapor do trem
+    var ruido = null;
+    function tchuc() {
+        if (!salvo.som) return;
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            if (!ruido) {
+                ruido = audio.createBuffer(1, audio.sampleRate * 0.2, audio.sampleRate);
+                var d = ruido.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            }
+            var fonte = audio.createBufferSource(), filtro = audio.createBiquadFilter(), g = audio.createGain(), t = audio.currentTime;
+            fonte.buffer = ruido; filtro.type = 'bandpass'; filtro.frequency.value = 900; filtro.Q.value = 0.8;
+            g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+            fonte.connect(filtro); filtro.connect(g); g.connect(audio.destination); fonte.start(t); fonte.stop(t + 0.15);
+        } catch (e) {}
+    }
+    // "piuí" suave: duas notas com leve vibrato, volume baixo
+    function piui() {
+        if (!salvo.som) return;
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            [[740, 0, 0.35], [880, 0.38, 0.6]].forEach(function (n) {
+                var t = audio.currentTime + n[1], o = audio.createOscillator(), o2 = audio.createOscillator(), lfo = audio.createOscillator(), lg = audio.createGain(), g = audio.createGain();
+                o.type = 'sine'; o2.type = 'sine'; o.frequency.value = n[0]; o2.frequency.value = n[0] * 1.5;
+                lfo.frequency.value = 6; lg.gain.value = 6; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+                g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.06); g.gain.setValueAtTime(0.05, t + n[2] - 0.08); g.gain.linearRampToValueAtTime(0, t + n[2]);
+                o.connect(g); o2.connect(g); g.connect(audio.destination);
+                [o, o2, lfo].forEach(function (x) { x.start(t); x.stop(t + n[2] + 0.05); });
+            });
+        } catch (e) {}
     }
 
     /* ---------- Configurações na tela ---------- */

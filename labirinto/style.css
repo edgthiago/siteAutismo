@@ -48,6 +48,7 @@ canvas:focus-visible, .btn:focus-visible, .dir:focus-visible, .chip:focus-within
 .btn { font: inherit; font-weight:700; border:2px solid transparent; border-radius: 999px; padding: 12px 20px; min-height: 48px;
        background: var(--cartao); color: var(--texto); box-shadow: 0 2px 6px rgba(0,0,0,.15); cursor:pointer; }
 .btn:hover { border-color: var(--destaque); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .btn[aria-pressed="true"] { background: var(--caminho); color:#2b1d00; }
 .btn.principal { background: var(--destaque); color:#fff; }
 body[data-theme="noite"] .btn.principal { color:#10192b; }
