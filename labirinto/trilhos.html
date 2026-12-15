@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Monte os trilhos</title>
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="trilhos.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>🛤️ Trilhos</h1>
+        <a class="btn pequeno" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="mensagem" id="msg" aria-live="polite">Toque nos trilhos para girar. Ligue o trem até a estação!</p>
+        <div class="t-tabuleiro" id="tabuleiro">
+            <div class="t-grade" id="grade" role="grid" aria-label="Peças de trilho"></div>
+            <img class="t-trem" id="trem" alt="">
+        </div>
+        <div class="acoes">
+            <button class="btn" id="btnDica">💡 Dica</button>
+            <button class="btn principal" id="btnNovo">✨ Outro trilho</button>
+        </div>
+
+        <details class="painel">
+            <summary>⚙️ Tamanho</summary>
+            <div class="grupo" id="grupoNivel" role="radiogroup" aria-label="Tamanho"></div>
+            <p class="dica">Cada toque gira a peça um quarto de volta. No <em>Fácil</em> só as peças do caminho são trilhos. No <em>Difícil</em> há trilhos extras que não levam a lugar nenhum. A <em>Dica</em> acerta uma peça por vez. Cada trilho completo vale uma estrela ⭐ no álbum dos labirintos.</p>
+        </details>
+    </main>
+
+    <div class="sobreposicao" id="fim" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tFim">
+            <div class="grande" aria-hidden="true">🚉</div>
+            <h2 id="tFim">O trem chegou!</h2>
+            <p id="fimTexto"></p>
+            <div class="acoes"><button class="btn principal" id="btnProximo">✨ Próximo trilho</button></div>
+        </div>
+    </div>
+
+    <script src="nucleo.js"></script>
+    <script src="trilhos.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>

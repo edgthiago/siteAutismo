@@ -1,0 +1,16 @@
+.t-tabuleiro { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
+.t-grade { display: grid; gap: 0; background: #8fcf7a; border-radius: 18px; padding: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+body[data-theme="noite"] .t-grade { background: #2f5d3a; }
+.t-cel { aspect-ratio: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; line-height: 1; }
+.t-peca { width: 100%; height: 100%; border: 0; padding: 0; background: rgba(255,255,255,.12); border-radius: 10px; cursor: pointer; }
+.t-peca:focus-visible { outline: 4px solid var(--destaque); outline-offset: -4px; }
+.t-peca svg { width: 100%; height: 100%; display: block; overflow: hidden; transition: transform .25s ease; }
+body.menos-mov .t-peca svg { transition: none; }
+.t-peca.ok .t-trilho { stroke: #f1c40f; }
+.t-peca.dica { animation: t-dica 1s ease 2; }
+@keyframes t-dica { 50% { background: rgba(255,255,255,.6); } }
+.t-cenario { font-size: clamp(1.4rem, 7vw, 2.4rem); }
+.t-borda { font-size: clamp(1.8rem, 9vw, 3rem); }
+.t-trem { position: absolute; left: 0; top: 0; pointer-events: none; transition: transform .32s linear; z-index: 2; }
+body.menos-mov .t-trem { transition: none; }
+.t-grade, .t-peca { touch-action: manipulation; }

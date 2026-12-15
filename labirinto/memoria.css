@@ -16,3 +16,4 @@ body.menos-mov .m-dentro { transition: none; }
 .m-nome { font-weight: 800; font-size: clamp(.75rem, 3.4vw, 1rem); text-align: center; padding: 0 4px; line-height: 1.1; }
 body:not(.menos-mov) .m-carta.par .m-frente { animation: m-pula .5s ease; }
 @keyframes m-pula { 50% { transform: rotateY(180deg) scale(1.08); } }
+.m-grade, .m-carta { touch-action: manipulation; }

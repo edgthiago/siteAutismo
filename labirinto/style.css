@@ -163,3 +163,4 @@ body[data-theme="noite"] .aba.ativa { color: #10192b; }
 .fam-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .fam-acoes label.btn { display: inline-flex; align-items: center; }
 #btnMaisFam { margin-top: 8px; }
+.btn, .fig, .aba { touch-action: manipulation; }
