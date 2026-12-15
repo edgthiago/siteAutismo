@@ -3,6 +3,8 @@
 .av-hud { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .av-hud span { background: rgba(255,255,255,.88); color: #1b2a3a; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: clamp(1rem, 4.4vw, 1.3rem); }
 .av-progresso { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.55); pointer-events: none; }
+.av-progresso b { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); font-size: 1.1rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.av-progresso i { position: absolute; right: -6px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.1rem; line-height: 1; }
 .av-progresso span { display: block; height: 100%; width: 0; border-radius: 99px; background: #f1a10f; }
 .av-controles { display: flex; gap: 12px; justify-content: space-between; align-items: center; max-width: 900px; margin: 12px auto 4px; }
 .av-botao { font: inherit; font-size: 2rem; font-weight: 800; min-width: 76px; min-height: 76px; border-radius: 22px; border: 3px solid rgba(0,0,0,.12); background: var(--cartao, #fff); color: inherit; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
@@ -17,6 +19,20 @@ body.menos-mov .av-botao.chama { animation: none; outline: 5px solid #f1c40f; }
 body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
 .av-ursos .chip, .av-ursos button { display: inline-flex; align-items: center; gap: 6px; }
 .av-ursos canvas { width: 40px; height: 40px; }
+.av-extras { margin-top: 6px; }
+.av-passos { list-style: none; padding: 0; margin: 8px 0 14px; text-align: left; display: grid; gap: 10px; }
+.av-passos li { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 700; }
+.av-passos li > span:first-child { flex: 0 0 52px; height: 52px; border-radius: 14px; background: var(--fundo); display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+.av-mapa { max-height: 86vh; display: flex; flex-direction: column; }
+.av-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; overflow-y: auto; padding: 4px; margin: 8px 0; }
+.av-fase { font: inherit; color: inherit; border: 3px solid transparent; border-radius: 16px; background: var(--fundo); padding: 8px 4px; min-height: 92px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.av-fase .av-fase-e { font-size: 1.5rem; }
+.av-fase strong { font-size: 1.3rem; }
+.av-fase small { font-size: .8rem; font-weight: 700; }
+.av-fase.atual { border-color: var(--destaque); }
+.av-fase.feita { background: #fff3cf; color: #3b2a00; }
+body[data-theme="noite"] .av-fase.feita { background: #4a3b12; color: #fff3cf; }
+.av-fase:focus-visible { outline: 4px solid var(--destaque); outline-offset: 2px; }
 /* Celular deitado: cena no meio, setas à esquerda e "Pular" à direita (sem cobrir o urso) */
 @media (orientation: landscape) and (max-height: 540px) {
     .av-jogo { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "esq cena pular" "dir cena pular"; gap: 8px 10px; max-width: 1000px; margin: 0 auto; align-items: center; }
@@ -25,4 +41,9 @@ body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
     #btnEsq { grid-area: esq; align-self: end; } #btnDir { grid-area: dir; align-self: start; }
     .av-botao.pular { grid-area: pular; margin: 0; min-width: 84px; min-height: 120px; }
     .av-botao { min-width: 64px; min-height: 72px; font-size: 1.6rem; }
+    #ajuda .cartao, .av-mapa { max-height: 94vh; overflow-y: auto; padding-top: 10px; padding-bottom: 10px; }
+    #ajuda h2 { margin: 0; }
+    .av-passos { grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 6px 0 8px; }
+    .av-passos li { font-size: 1rem; }
+    .av-passos li > span:first-child { flex-basis: 42px; height: 42px; font-size: 1.4rem; }
 }
