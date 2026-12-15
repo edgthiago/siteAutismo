@@ -1,0 +1,28 @@
+.av-cena { position: relative; width: 100%; max-width: 900px; margin: 0 auto; height: min(56vh, 460px, 88vw); min-height: 220px; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.15); background: #bfe6ff; }
+#tela { display: block; width: 100%; height: 100%; touch-action: none; }
+.av-hud { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
+.av-hud span { background: rgba(255,255,255,.88); color: #1b2a3a; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+.av-progresso { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.55); pointer-events: none; }
+.av-progresso span { display: block; height: 100%; width: 0; border-radius: 99px; background: #f1a10f; }
+.av-controles { display: flex; gap: 12px; justify-content: space-between; align-items: center; max-width: 900px; margin: 12px auto 4px; }
+.av-botao { font: inherit; font-size: 2rem; font-weight: 800; min-width: 76px; min-height: 76px; border-radius: 22px; border: 3px solid rgba(0,0,0,.12); background: var(--cartao, #fff); color: inherit; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.av-botao small { font-size: .85rem; margin-top: 2px; }
+.av-botao.pular { margin-left: auto; min-width: 120px; background: var(--destaque); color: #fff; }
+body[data-theme="noite"] .av-botao.pular { color: #10192b; }
+.av-botao.ativo { transform: scale(.94); filter: brightness(.92); }
+.av-botao.chama { animation: av-chama 1.2s ease-in-out infinite; }
+body.menos-mov .av-botao.chama { animation: none; outline: 5px solid #f1c40f; }
+@keyframes av-chama { 50% { box-shadow: 0 0 0 10px rgba(241,196,15,.55); } }
+.av-botao:focus-visible { outline: 4px solid var(--destaque); outline-offset: 3px; }
+body.sozinho #btnEsq, body.sozinho #btnDir { visibility: hidden; }
+.av-ursos .chip, .av-ursos button { display: inline-flex; align-items: center; gap: 6px; }
+.av-ursos canvas { width: 40px; height: 40px; }
+/* Celular deitado: cena no meio, setas à esquerda e "Pular" à direita (sem cobrir o urso) */
+@media (orientation: landscape) and (max-height: 540px) {
+    .av-jogo { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "esq cena pular" "dir cena pular"; gap: 8px 10px; max-width: 1000px; margin: 0 auto; align-items: center; }
+    .av-cena { grid-area: cena; height: calc(100vh - 112px); min-height: 200px; max-width: none; }
+    .av-controles { display: contents; }
+    #btnEsq { grid-area: esq; align-self: end; } #btnDir { grid-area: dir; align-self: start; }
+    .av-botao.pular { grid-area: pular; margin: 0; min-width: 84px; min-height: 120px; }
+    .av-botao { min-width: 64px; min-height: 72px; font-size: 1.6rem; }
+}

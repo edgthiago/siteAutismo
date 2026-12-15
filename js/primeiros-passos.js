@@ -23,7 +23,7 @@
             ['transicoes', 'Combinar como avisar mudanças', 'Troca de professor, passeios e festas: peça para ser avisada antes e prepare com uma história social.']
         ] },
         { t: '🏠 Casa e família', itens: [
-            ['rotina', 'Montar uma rotina visual', 'Mostrar o “agora” e o “depois” com figuras diminui a ansiedade. Você pode usar a rotina do trenzinho deste site.'],
+            ['rotina', 'Montar uma rotina visual', 'Mostrar o “agora” e o “depois” com figuras diminui a ansiedade. Pode ser com fotos, desenhos ou figuras impressas, na altura dos olhos da criança.'],
             ['calmo', 'Criar um cantinho calmo', 'Um lugar com pouca luz e barulho, almofadas e objetos de conforto, para quando tudo ficar “demais”.'],
             ['aprender', 'Aprender sobre autismo com fontes confiáveis', 'Desconfie de promessas de cura, dietas milagrosas e tratamentos caros sem comprovação.'],
             ['rede', 'Encontrar outras famílias', 'Grupos de apoio e associações ajudam com informação e acolhimento.'],

@@ -1,7 +1,7 @@
 {
   "name": "Meus Labirintos",
   "short_name": "Labirintos",
-  "description": "Labirintos, trilhos e jogo da memória com trenzinhos, mais histórias, rotina e relógio de espera. Calmo, sem pressa e sem erro.",
+  "description": "Labirintos, trilhos, jogo da memória e aventura do urso, mais histórias e relógio de espera. Calmo, sem pressa e sem erro.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",
@@ -53,9 +53,9 @@
       ]
     },
     {
-      "name": "Minha rotina",
-      "short_name": "Rotina",
-      "url": "./rotina.html",
+      "name": "Aventura do urso",
+      "short_name": "Aventura",
+      "url": "./aventura.html",
       "icons": [
         {
           "src": "icons/icon-192.png",
