@@ -25,6 +25,26 @@
         ['✈️', 'Avião'], ['🌻', 'Girassol'], ['🐙', 'Polvo'], ['🌋', 'Vulcão'], ['⛵', 'Barco'], ['🦉', 'Coruja'],
         ['🚀', 'Foguete'], ['🍉', 'Melancia'], ['⛄', 'Boneco de neve'], ['🦋', 'Borboleta'], ['🌙', 'Lua'], ['🏆', 'Troféu']
     ];
+    var FIG_A3 = [
+        ['🐳', 'Baleia'], ['🚲', 'Bicicleta'], ['🐼', 'Panda'], ['🚌', 'Ônibus'], ['🦜', 'Papagaio'], ['🛸', 'Disco voador'],
+        ['🦓', 'Zebra'], ['🚤', 'Lancha'], ['🐨', 'Coala'], ['🏕️', 'Acampamento'], ['🦀', 'Caranguejo'], ['🚠', 'Teleférico'],
+        ['🦕', 'Braquiossauro'], ['🌵', 'Cacto'], ['🚓', 'Carro de polícia'], ['🐝', 'Abelha'], ['🦩', 'Flamingo'], ['🚑', 'Ambulância'],
+        ['🍄', 'Cogumelo'], ['🐿️', 'Esquilo'], ['🛶', 'Canoa'], ['🦔', 'Ouriço'], ['🎠', 'Carrossel'], ['🐞', 'Joaninha'],
+        ['🛰️', 'Satélite'], ['🦭', 'Foca'], ['🌍', 'Planeta Terra'], ['🎪', 'Circo'], ['🧸', 'Ursinho'], ['🎆', 'Fogos de artifício']
+    ];
+    var TRENS = LabNucleo.TRENS;
+    var ALBUNS = [{ id: 1, nome: 'Álbum 1' }, { id: 2, nome: '🚂 Trenzinhos' }, { id: 3, nome: 'Álbum 3' }];
+    // Ordem de liberação: álbum 1; depois o trenzinho arco-íris de presente; depois alternando figurinhas do álbum 3 e trenzinhos.
+    var SEQ = (function () {
+        var q = [], a = 0, t = 1;
+        FIGURINHAS.forEach(function (f) { q.push({ album: 1, e: f[0], nome: f[1] }); });
+        q.push({ album: 2, trem: TRENS[0] });
+        while (a < FIG_A3.length || t < TRENS.length) {
+            if (a < FIG_A3.length) { q.push({ album: 3, e: FIG_A3[a][0], nome: FIG_A3[a][1] }); a++; }
+            if (t < TRENS.length) q.push({ album: 2, trem: TRENS[t++] });
+        }
+        return q;
+    })();
     var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];
     var EMOCOES = [
         { e: '😀', t: 'Estou feliz' }, { e: '😌', t: 'Estou calmo' }, { e: '😴', t: 'Estou cansado' },
@@ -151,10 +171,23 @@
         }
     }
     function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-    function ehTrem() { return salvo.avatar === 'trem-azul' || salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
+    function limite(i) { return i < 30 ? i + 1 : i; }       // o 31º item (arco-íris) vem de presente junto com o último do álbum 1
+    function liberado(i) { return salvo.concluidos >= limite(i); }
+    function nomeItem(it) { return it.trem ? it.trem.nome : it.nome; }
+    function tremDoAvatar(a) {
+        if (a === 'trem-azul') return { id: 'azul', nome: 'Trenzinho azul', est: null };
+        if (a && a.indexOf('trem:') === 0) { var id = a.slice(5); return TRENS.filter(function (t) { return t.id === id; })[0] || null; }
+        return null;
+    }
+    function tremLiberado(id) { for (var i = 0; i < SEQ.length; i++) if (SEQ[i].trem && SEQ[i].trem.id === id) return liberado(i); return false; }
+    function miniTrem(est, px) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = px * 2; cv.style.width = cv.style.height = px + 'px'; cv.style.verticalAlign = 'middle';
+        desenharTrem(cv.getContext('2d'), px, px * 1.05, px * 1.72, 1, est); return cv;
+    }
+    function ehTrem() { return !!tremDoAvatar(salvo.avatar) || salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
     function nome() { return String(salvo.nome || '').trim().slice(0, 30); }
     function comNome(t) { var n = nome(); return n ? t.replace(/[!.]+$/, '') + ', ' + n + '!' : t; }
-    function av(a) { return a === 'trem-azul' ? 'o trenzinho' : a; }
+    function av(a) { var t = tremDoAvatar(a); return t ? (a === 'trem-azul' ? 'o trenzinho' : 'o ' + t.nome.toLowerCase()) : a; }
     var olhando = 1;   // 1 = trem virado para a direita, -1 = para a esquerda
 
     var desenharTrem = LabNucleo.desenharTrem;   // trenzinho azul (personagem original, sem marcas)
@@ -175,7 +208,7 @@
             var b = agora[agora.length - 2 - i]; if (b === undefined) continue;
             var a = antes[antes.length - 2 - i]; if (a === undefined) a = b;
             var x = ((a % n) + ((b % n) - (a % n)) * t + 0.5) * c, y = ((a / n | 0) + ((b / n | 0) - (a / n | 0)) * t + 0.5) * c;
-            if (salvo.avatar === 'trem-azul') desenharVagao(ctx, x, y, c * 0.62, CORES_VAGAO[i]);
+            if (tremDoAvatar(salvo.avatar)) desenharVagao(ctx, x, y, c * 0.62, CORES_VAGAO[i]);
             else { var fs = c * 0.5; ctx.font = fs + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; ctx.fillText('🚃', x, y + fs * 0.06); }
         }
     }
@@ -241,9 +274,9 @@
         var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
         if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
         if (ganhouVagao && ehTrem()) texto += ' 🎁 O trem ganhou um vagão novo!';
-        var fig = FIGURINHAS[salvo.concluidos - 1];
-        $('vitFig').hidden = !fig;
-        if (fig) $('vitFig').innerHTML = '<span class="fig-nova" aria-hidden="true">' + fig[0] + '</span> Figurinha nova: <strong>' + fig[1] + '</strong>';
+        var novos = SEQ.filter(function (it, i) { return limite(i) === salvo.concluidos; });
+        mostrarNovas(novos);
+        if (novos.some(function (it) { return it.trem; })) montarGrupos();
         if (rotinaCompleta) {
             var dp = depoisAtual();
             $('vitEmoji').textContent = dp.e;
@@ -352,7 +385,8 @@
         desenharVagoes(c);
         // personagem
         var ps = c * 0.68;
-        if (salvo.avatar === 'trem-azul') desenharTrem(ctx, (px + 0.5) * c, (py + 0.5) * c, c * 0.85, olhando);
+        var trAv = tremDoAvatar(salvo.avatar);
+        if (trAv) desenharTrem(ctx, (px + 0.5) * c, (py + 0.5) * c, c * 0.85, olhando, trAv.est);
         else {
             ctx.font = ps + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
             ctx.fillText(salvo.avatar, (px + 0.5) * c, (py + 0.5) * c + ps * 0.06);
@@ -473,23 +507,65 @@
     $('vitPausa').addEventListener('click', abrirPausa);
     $('pausaFechar').addEventListener('click', fecharPausa);
 
+    function mostrarNovas(novos) {
+        var box = $('vitFig'); box.innerHTML = ''; box.hidden = !novos.length; if (!novos.length) return;
+        box.appendChild(document.createTextNode(novos.length > 1 ? 'Figurinhas novas: ' : 'Figurinha nova: '));
+        novos.forEach(function (it, k) {
+            if (k) box.appendChild(document.createTextNode(' e '));
+            var ic = it.trem ? miniTrem(it.trem.est, 34) : document.createElement('span');
+            if (!it.trem) { ic.className = 'fig-nova'; ic.textContent = it.e; }
+            ic.setAttribute('aria-hidden', 'true'); box.appendChild(ic);
+            var b = document.createElement('strong'); b.textContent = ' ' + nomeItem(it); box.appendChild(b);
+        });
+        if (novos.some(function (it) { return it.trem; })) box.appendChild(document.createTextNode('. Você já pode brincar com ele! 🚂'));
+    }
+
     /* ---------- Álbum de figurinhas ---------- */
+    var albumAtual = 1, tremEscolhidoAlbum = null;
     function abrirAlbum() {
-        var g = $('albumGrade'), tem = Math.min(salvo.concluidos, FIGURINHAS.length); g.innerHTML = '';
-        FIGURINHAS.forEach(function (f, i) {
-            var b = document.createElement('button'); b.className = 'fig' + (i < tem ? '' : ' fig-vazia');
-            if (i < tem) {
-                b.innerHTML = '<span aria-hidden="true">' + f[0] + '</span><small>' + f[1] + '</small>'; b.setAttribute('aria-label', f[1]);
-                b.addEventListener('click', function () { $('albumNome').textContent = f[0] + ' ' + f[1]; falar(f[1]); });
+        var ult = 1; SEQ.forEach(function (it, i) { if (liberado(i)) ult = it.album; });
+        albumAtual = ult; mostrarAlbum(); $('album').hidden = false; $('albumFechar').focus();
+    }
+    function mostrarAlbum() {
+        var abas = $('albumAbas'); abas.innerHTML = '';
+        ALBUNS.forEach(function (al) {
+            var itens = SEQ.filter(function (it) { return it.album === al.id; });
+            var tem = SEQ.filter(function (it, i) { return it.album === al.id && liberado(i); }).length;
+            var b = document.createElement('button'); b.className = 'aba' + (al.id === albumAtual ? ' ativa' : ''); b.setAttribute('role', 'tab');
+            b.setAttribute('aria-selected', al.id === albumAtual); b.textContent = al.nome + (tem === itens.length ? ' ✅' : '');
+            b.addEventListener('click', function () { albumAtual = al.id; mostrarAlbum(); });
+            abas.appendChild(b);
+        });
+        var g = $('albumGrade'), tem = 0, total = 0, num = 0; g.innerHTML = ''; tremEscolhidoAlbum = null; $('albumUsar').hidden = true;
+        SEQ.forEach(function (it, i) {
+            if (it.album !== albumAtual) return;
+            total++; num++; var ok = liberado(i); if (ok) tem++;
+            var b = document.createElement('button'); b.className = 'fig' + (ok ? '' : ' fig-vazia');
+            if (ok) {
+                if (it.trem) { var sp = document.createElement('span'); sp.appendChild(miniTrem(it.trem.est, 40)); b.appendChild(sp); }
+                else { b.innerHTML = '<span aria-hidden="true">' + it.e + '</span>'; }
+                var sm = document.createElement('small'); sm.textContent = it.trem ? it.trem.nome.replace('Trenzinho ', '') : it.nome; b.appendChild(sm);
+                b.setAttribute('aria-label', nomeItem(it));
+                b.addEventListener('click', function () {
+                    $('albumNome').textContent = (it.trem ? '' : it.e + ' ') + nomeItem(it); falar(nomeItem(it));
+                    tremEscolhidoAlbum = it.trem || null; $('albumUsar').hidden = !it.trem;
+                    if (it.trem) $('albumUsar').textContent = salvo.avatar === 'trem:' + it.trem.id ? '✅ Você já está com este trem' : '🚂 Brincar com este trem';
+                });
             } else {
-                b.innerHTML = '<span aria-hidden="true">❔</span><small>' + (i + 1) + '</small>'; b.setAttribute('aria-label', 'Figurinha ' + (i + 1) + ', ainda escondida'); b.disabled = true;
+                b.innerHTML = '<span aria-hidden="true">❔</span><small>' + num + '</small>'; b.setAttribute('aria-label', 'Figurinha ' + num + ', ainda escondida'); b.disabled = true;
             }
             g.appendChild(b);
         });
-        $('albumConta').textContent = tem + ' de ' + FIGURINHAS.length + (tem >= FIGURINHAS.length ? ' — álbum completo! 🏆' : '');
-        $('albumNome').textContent = tem ? 'Toque numa figurinha.' : 'Complete um labirinto para ganhar a primeira!';
-        $('album').hidden = false; $('albumFechar').focus();
+        var todos = SEQ.every(function (it, i) { return liberado(i); });
+        $('albumConta').textContent = tem + ' de ' + total + (tem >= total ? ' — álbum completo! 🏆' : '') + (todos ? ' Todos os álbuns completos!' : '');
+        $('albumNome').textContent = tem ? (albumAtual === 2 ? 'Toque num trenzinho para brincar com ele.' : 'Toque numa figurinha.') : 'Continue fazendo labirintos para ganhar figurinhas aqui!';
     }
+    function usarTrem(t) {
+        salvo.avatar = 'trem:' + t.id; salvo.avatarEscolhido = true; salvar();
+        montarGrupos(); tremBarra(); desenhar();
+        msg('Agora você está com o ' + t.nome.toLowerCase() + '!');
+    }
+    $('albumUsar').addEventListener('click', function () { if (tremEscolhidoAlbum) { usarTrem(tremEscolhidoAlbum); $('album').hidden = true; } });
     $('btnAlbum').addEventListener('click', abrirAlbum);
     $('albumFechar').addEventListener('click', function () { $('album').hidden = true; });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('album').hidden = true; });
@@ -671,12 +747,11 @@
         NIVEIS.forEach(function (nv) {
             chip($('grupoNivel'), 'nivel', nv.id, nv.nome, nv.id === salvo.nivel, function (v) { salvo.nivel = v; iniciar(novoSeed()); });
         });
-        AVATARES.forEach(function (a) {
-            var sp = chip($('grupoAvatar'), 'avatar', a, a === 'trem-azul' ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, a === 'trem-azul' ? 'Trenzinho azul' : null);
-            if (a === 'trem-azul') {
-                var mini = document.createElement('canvas'); mini.width = mini.height = 72; mini.style.cssText = 'width:36px;height:36px;vertical-align:middle';
-                desenharTrem(mini.getContext('2d'), 36, 38, 62, 1); sp.appendChild(mini);
-            }
+        var lista = ['trem-azul'].concat(TRENS.filter(function (t) { return tremLiberado(t.id); }).map(function (t) { return 'trem:' + t.id; })).concat(AVATARES.slice(1));
+        lista.forEach(function (a) {
+            var tr = tremDoAvatar(a);
+            var sp = chip($('grupoAvatar'), 'avatar', a, tr ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); tremBarra(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, tr ? tr.nome : null);
+            if (tr) sp.appendChild(miniTrem(tr.est, 36));
         });
         METAS.forEach(function (m) {
             chip($('grupoMeta'), 'meta', m, m, m === salvo.meta, function (v) { salvo.meta = v; salvar(); msg('Leve ' + av(salvo.avatar) + ' até ' + v + '.'); desenhar(); });
@@ -745,10 +820,12 @@
 
     /* ---------- Início ---------- */
     window.addEventListener('resize', ajustarTamanho);
-    (function () {   // trenzinho azul na barra de tempo
-        var tt = $('tempoTrem'), cv = document.createElement('canvas'); cv.width = cv.height = 64; cv.style.cssText = 'width:32px;height:32px;display:block';
-        desenharTrem(cv.getContext('2d'), 32, 34, 54, 1); tt.textContent = ''; tt.appendChild(cv);
-    })();
+    function tremBarra() {   // o trem da barra de tempo é o mesmo que ele escolheu
+        var tr = tremDoAvatar(salvo.avatar) || tremDoAvatar('trem-azul'), tt = $('tempoTrem'), cv = miniTrem(tr.est, 32);
+        cv.style.display = 'block'; tt.textContent = ''; tt.appendChild(cv);
+    }
+    if (salvo.avatar.indexOf('trem:') === 0 && !(tremDoAvatar(salvo.avatar) && tremLiberado(salvo.avatar.slice(5)))) salvo.avatar = 'trem-azul';
+    tremBarra();
     aplicarTema(); aplicarMov(); montarGrupos(); atualizarStats(); listas(); mostrarFoto(); renderTempo();
     iniciar(salvo.seed || 1);
     ajustarTamanho();

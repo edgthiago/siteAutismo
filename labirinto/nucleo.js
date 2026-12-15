@@ -64,26 +64,74 @@
         return r;
     }
     /* Trenzinho azul desenhado à mão (personagem original, sem marcas) */
-    function desenharTrem(g, cx, cy, tam, lado) {
+    function desenharTrem(g, cx, cy, tam, lado, est) {
+        est = est || {};
+        var C = { cab: est.cab || '#2563b8', teto: est.teto || '#d62f2f', cald: est.cald || '#3b8de0', faixa: est.faixa || '#d62f2f', rosto: est.rosto || '#7fbcf2' };
         g.save(); g.translate(cx, cy); g.scale(tam * lado, tam); g.lineJoin = 'round'; g.lineCap = 'round';
-        function ret(x, y, w, h, r, cor) { g.fillStyle = cor; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
+        function forma(x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+        function ret(x, y, w, h, r, cor) { g.fillStyle = cor; forma(x, y, w, h, r); g.fill(); }
         function circ(x, y, r, cor) { g.fillStyle = cor; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+        function estrela(x, y, r, cor) {
+            g.fillStyle = cor; g.beginPath();
+            for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+            g.closePath(); g.fill();
+        }
+        function padrao(x, y, w, h, r) {          // desenho especial por cima da cor do corpo
+            if (!est.padrao) return;
+            g.save(); forma(x, y, w, h, r); g.clip();
+            var pc = est.pc || '#ffffff', i, j;
+            if (est.padrao === 'arcoiris') {
+                var cores = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
+                cores.forEach(function (cor, k) { g.fillStyle = cor; g.fillRect(x, y + k * h / 6, w, h / 6 + 0.002); });
+            } else if (est.padrao === 'bolinhas') {
+                for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) circ(x + 0.06 + i * 0.12 + (j % 2) * 0.06, y + 0.06 + j * 0.11, 0.028, pc);
+            } else if (est.padrao === 'listras') {
+                g.fillStyle = pc; for (i = 0; i < 10; i++) g.fillRect(x + 0.04 + i * 0.12, y, 0.05, h);
+            } else if (est.padrao === 'estrelas') {
+                [[0.18, 0.2], [0.55, 0.15], [0.35, 0.5], [0.75, 0.45], [0.1, 0.75], [0.6, 0.8]].forEach(function (p) { estrela(x + p[0] * w, y + p[1] * h, 0.045, pc); });
+            }
+            g.restore();
+        }
         circ(0.02, -0.46, 0.06, 'rgba(255,255,255,.95)'); circ(0.1, -0.52, 0.045, 'rgba(255,255,255,.85)');   // fumaça
         ret(0.04, -0.4, 0.14, 0.22, 0.03, '#34495e'); ret(0.01, -0.43, 0.2, 0.07, 0.03, '#2c3e50');            // chaminé
-        ret(-0.46, -0.42, 0.32, 0.7, 0.05, '#2563b8');                                                         // cabine
-        ret(-0.5, -0.46, 0.4, 0.08, 0.04, '#d62f2f');                                                          // teto
+        ret(-0.46, -0.42, 0.32, 0.7, 0.05, C.cab); padrao(-0.46, -0.42, 0.32, 0.7, 0.05);                      // cabine
+        ret(-0.5, -0.46, 0.4, 0.08, 0.04, C.teto);                                                             // teto
         ret(-0.4, -0.3, 0.2, 0.2, 0.04, '#e8f4ff');                                                            // janela
-        ret(-0.2, -0.2, 0.62, 0.48, 0.12, '#3b8de0');                                                          // caldeira
-        ret(-0.2, 0.18, 0.7, 0.1, 0.03, '#d62f2f');                                                            // faixa vermelha
+        ret(-0.2, -0.2, 0.62, 0.48, 0.12, C.cald); padrao(-0.2, -0.2, 0.62, 0.48, 0.12);                       // caldeira
+        ret(-0.2, 0.18, 0.7, 0.1, 0.03, C.faixa);                                                              // faixa
         [-0.3, -0.05, 0.22].forEach(function (x, i) {                                                         // rodas
             circ(x, 0.32, i === 0 ? 0.14 : 0.115, '#2b3a4a'); circ(x, 0.32, 0.05, '#f1c40f');
         });
-        circ(0.36, 0.0, 0.2, '#7fbcf2');                                                                       // rosto
+        circ(0.36, 0.0, 0.2, C.rosto);                                                                         // rosto
         circ(0.3, -0.04, 0.045, '#fff'); circ(0.42, -0.04, 0.045, '#fff');
         circ(0.315, -0.04, 0.02, '#1b2733'); circ(0.435, -0.04, 0.02, '#1b2733');
         g.strokeStyle = '#1b2733'; g.lineWidth = 0.022; g.beginPath(); g.arc(0.36, 0.03, 0.08, 0.25, Math.PI - 0.25); g.stroke();
         g.restore();
     }
+
+    /* Coleção de trenzinhos originais (prêmios do álbum). */
+    var TRENS = [
+        { id: 'arcoiris', nome: 'Trenzinho arco-íris', est: { padrao: 'arcoiris', teto: '#8e24aa', faixa: '#ffffff', rosto: '#d7f0ff' } },
+        { id: 'vermelho', nome: 'Trenzinho vermelho', est: { cab: '#b71c1c', cald: '#e53935', teto: '#37474f', faixa: '#ffca28', rosto: '#ffcdd2' } },
+        { id: 'bolinhas', nome: 'Trenzinho de bolinhas', est: { cab: '#1565c0', cald: '#42a5f5', padrao: 'bolinhas', pc: '#ffffff' } },
+        { id: 'verde', nome: 'Trenzinho verde', est: { cab: '#1b5e20', cald: '#43a047', teto: '#f9a825', faixa: '#e53935', rosto: '#c8e6c9' } },
+        { id: 'noite', nome: 'Trenzinho da noite', est: { cab: '#1a237e', cald: '#283593', teto: '#ffd54f', faixa: '#ffd54f', rosto: '#c5cae9', padrao: 'estrelas', pc: '#ffd54f' } },
+        { id: 'amarelo', nome: 'Trenzinho amarelo', est: { cab: '#f9a825', cald: '#fdd835', teto: '#1565c0', faixa: '#1565c0', rosto: '#fff9c4' } },
+        { id: 'listrado', nome: 'Trenzinho listrado', est: { cab: '#00695c', cald: '#26a69a', padrao: 'listras', pc: '#b2dfdb', teto: '#ff7043', faixa: '#ff7043', rosto: '#e0f2f1' } },
+        { id: 'roxo', nome: 'Trenzinho roxo', est: { cab: '#4a148c', cald: '#8e24aa', teto: '#f06292', faixa: '#f06292', rosto: '#e1bee7' } },
+        { id: 'melancia', nome: 'Trenzinho melancia', est: { cab: '#2e7d32', cald: '#f48fb1', teto: '#1b5e20', faixa: '#2e7d32', rosto: '#fce4ec', padrao: 'bolinhas', pc: '#212121' } },
+        { id: 'laranja', nome: 'Trenzinho laranja', est: { cab: '#e65100', cald: '#fb8c00', teto: '#3949ab', faixa: '#3949ab', rosto: '#ffe0b2' } },
+        { id: 'dourado', nome: 'Trenzinho dourado', est: { cab: '#b8860b', cald: '#fbc02d', teto: '#6d4c41', faixa: '#6d4c41', rosto: '#fff8e1', padrao: 'estrelas', pc: '#fffde7' } },
+        { id: 'rosa', nome: 'Trenzinho rosa', est: { cab: '#ad1457', cald: '#f06292', teto: '#7b1fa2', faixa: '#ffffff', rosto: '#fce4ec' } },
+        { id: 'mar', nome: 'Trenzinho do mar', est: { cab: '#01579b', cald: '#0288d1', padrao: 'listras', pc: '#81d4fa', teto: '#ffffff', faixa: '#ffffff', rosto: '#e1f5fe' } },
+        { id: 'bombeiro', nome: 'Trenzinho bombeiro', est: { cab: '#c62828', cald: '#e53935', teto: '#ffffff', faixa: '#ffffff', rosto: '#ffebee' } },
+        { id: 'chocolate', nome: 'Trenzinho chocolate', est: { cab: '#4e342e', cald: '#795548', teto: '#f8bbd0', faixa: '#f8bbd0', rosto: '#d7ccc8', padrao: 'bolinhas', pc: '#f8bbd0' } },
+        { id: 'prateado', nome: 'Trenzinho prateado', est: { cab: '#607d8b', cald: '#b0bec5', teto: '#37474f', faixa: '#1e88e5', rosto: '#eceff1' } },
+        { id: 'natal', nome: 'Trenzinho de Natal', est: { cab: '#1b5e20', cald: '#c62828', teto: '#ffffff', faixa: '#1b5e20', rosto: '#ffebee', padrao: 'estrelas', pc: '#ffffff' } },
+        { id: 'limao', nome: 'Trenzinho limão', est: { cab: '#827717', cald: '#cddc39', teto: '#33691e', faixa: '#33691e', rosto: '#f9fbe7' } },
+        { id: 'ceu', nome: 'Trenzinho do céu', est: { cab: '#0288d1', cald: '#81d4fa', teto: '#ffffff', faixa: '#ffffff', rosto: '#ffffff', padrao: 'bolinhas', pc: '#ffffff' } },
+        { id: 'turquesa', nome: 'Trenzinho turquesa', est: { cab: '#00838f', cald: '#26c6da', teto: '#ff7043', faixa: '#ff7043', rosto: '#e0f7fa' } }
+    ];
 
     var NIVEIS = [
         { id: 'mini', nome: 'Mini', n: 3 },
@@ -94,5 +142,5 @@
         { id: 'muito-dificil', nome: 'Muito difícil', n: 14 }
     ];
     var raiz = typeof window !== 'undefined' ? window : globalThis;
-    raiz.LabNucleo = { DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem };
+    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem };
 })();

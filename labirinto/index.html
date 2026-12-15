@@ -117,6 +117,7 @@
                 <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
                 <li>Como jogar: tocar ao lado do trem faz ele andar até a próxima curva ou cruzamento; ali a criança escolhe o caminho. Também dá para arrastar o dedo pelo caminho.</li>
                 <li>O trem ganha vagões coloridos com 5, 15 e 30 estrelas — um prêmio que ele vê dentro do jogo.</li>
+                <li>Ao completar o primeiro álbum ele ganha o trenzinho arco-íris. Depois, a cada labirinto, vem uma figurinha nova ou um trenzinho novo (20 trenzinhos originais), e ele pode brincar com os trens que ganhou.</li>
                 <li>Sessões curtas de 5 a 10 minutos, de preferência junto com você. Comente: “Vamos pra cima! Agora pra direita!”</li>
                 <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
                 <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se ele gostar de repetição.</li>
@@ -159,10 +160,11 @@
     <div class="sobreposicao" id="album" hidden>
         <div class="cartao cartao-largo" role="dialog" aria-modal="true" aria-labelledby="tAlbum">
             <h2 id="tAlbum">📒 Meu álbum</h2>
+            <div class="album-abas" id="albumAbas" role="tablist"></div>
             <p class="info" id="albumConta"></p>
             <div class="album-grade" id="albumGrade"></div>
             <p class="em-texto" id="albumNome" aria-live="polite"></p>
-            <div class="acoes centro"><button class="btn principal" id="albumFechar">Voltar ao labirinto</button></div>
+            <div class="acoes centro"><button class="btn principal" id="albumUsar" hidden>🚂 Brincar com este trem</button><button class="btn" id="albumFechar">Voltar ao labirinto</button></div>
         </div>
     </div>
 
