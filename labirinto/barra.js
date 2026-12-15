@@ -3,7 +3,7 @@
     'use strict';
     var ITENS = [
         ['index.html', '🚂', 'Labirinto'], ['trilhos.html', '🛤️', 'Trilhos'], ['memoria.html', '🃏', 'Memória'],
-        ['historias.html', '📖', 'Histórias'], ['rotina.html', '🗓️', 'Rotina'], ['espera.html', '⏳', 'Relógio']
+        ['aventura.html', '🐻', 'Aventura'], ['historias.html', '📖', 'Histórias'], ['espera.html', '⏳', 'Relógio']
     ];
     var s = {};
     try { s = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}

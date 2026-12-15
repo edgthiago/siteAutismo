@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aventura do urso</title>
+    <meta name="theme-color" content="#1d6fa5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="aventura.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>🐻 Aventura</h1>
+        <a class="btn pequeno" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="mensagem" id="msg" aria-live="polite">Leve o urso até a casinha 🏠 e pegue os potes de mel 🍯.</p>
+        <div class="av-jogo">
+        <div class="av-cena" id="cena">
+            <canvas id="tela" role="img" aria-label="O urso no caminho até a casinha"></canvas>
+            <div class="av-hud" aria-hidden="true"><span id="hudMel">🍯 0 de 0</span><span id="hudFase">Fase 1</span></div>
+            <div class="av-progresso" aria-hidden="true"><span id="barraCaminho"></span></div>
+        </div>
+        <div class="av-controles" role="group" aria-label="Controles do urso">
+            <button class="av-botao" id="btnEsq" type="button" aria-label="Andar para trás">◀</button>
+            <button class="av-botao" id="btnDir" type="button" aria-label="Andar para frente">▶</button>
+            <button class="av-botao pular" id="btnPular" type="button" aria-label="Pular">⬆<small>Pular</small></button>
+        </div>
+        </div>
+
+        <details class="painel">
+            <summary>⚙️ Opções</summary>
+            <label class="opcao"><input type="checkbox" id="optSozinho"> 🚶 O urso anda sozinho (a criança só toca para pular)</label>
+            <label class="opcao"><input type="checkbox" id="optAlto"> 🦘 Pulo mais alto (mais fácil)</label>
+            <h3>Escolha o urso</h3>
+            <div class="grupo av-ursos" id="grupoUrso" role="radiogroup" aria-label="Urso"></div>
+            <p class="dica">Aqui não tem inimigo, buraco nem tempo correndo: o urso nunca perde. Ele pula degraus e plataformas de madeira e pega potes de mel pelo caminho. Pegar todos é opcional. Chegar na casinha vale uma estrela ⭐ no álbum dos labirintos. Dá para jogar também com as setas e a barra de espaço do teclado, ou tocando na tela para pular.</p>
+        </details>
+    </main>
+
+    <div class="sobreposicao" id="fim" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tFim">
+            <div class="grande" aria-hidden="true">🏠</div>
+            <h2 id="tFim">Chegou na casinha!</h2>
+            <p id="fimTexto"></p>
+            <div class="acoes"><button class="btn principal" id="btnProximo">✨ Próxima fase</button><button class="btn" id="btnDeNovo">🔁 Jogar esta de novo</button></div>
+        </div>
+    </div>
+
+    <script src="nucleo.js"></script>
+    <script src="tempo.js"></script>
+    <script src="aventura.js"></script>
+    <script src="barra.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>
