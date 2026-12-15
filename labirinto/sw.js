@@ -1,12 +1,12 @@
 /* Modo offline: guarda os arquivos do jogo no aparelho.
    Troque o número da VERSAO (aqui e em atualizar.js) sempre que mudar algum arquivo. */
-var VERSAO = 'labirinto-v15';
+var VERSAO = 'labirinto-v16';
 var ARQUIVOS = [
     './', './index.html', './style.css', './app.js', './nucleo.js', './atualizar.js',
     './imprimir.html', './imprimir.js', './imprimir.css',
     './historias.html', './historias.js', './historias.css',
     './rotina.html', './rotina.js', './rotina.css',
-    './espera.html', './espera.js', './espera.css', './manifest.webmanifest',
+    './espera.html', './espera.js', './espera.css', './memoria.html', './memoria.js', './memoria.css', './manifest.webmanifest',
     './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

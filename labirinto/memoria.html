@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Jogo da memória</title>
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="memoria.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>🃏 Memória</h1>
+        <a class="btn pequeno" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="mensagem" id="msg" aria-live="polite">Encontre os pares!</p>
+        <div class="m-grade" id="grade" role="grid" aria-label="Cartas"></div>
+        <div class="acoes">
+            <button class="btn principal" id="btnNovo">✨ Jogar de novo</button>
+        </div>
+
+        <details class="painel">
+            <summary>⚙️ Escolher cartas</summary>
+            <h3>Quantos pares?</h3>
+            <div class="grupo" id="grupoPares" role="radiogroup" aria-label="Quantos pares"></div>
+            <h3>O que aparece nas cartas</h3>
+            <div class="grupo" id="grupoTema" role="radiogroup" aria-label="Cartas"></div>
+            <p class="dica">Comece com 2 ou 3 pares. Diga o nome do que aparece quando ele virar a carta (“Achou o trem vermelho!”). Não há tempo nem erro: as cartas que não combinam só voltam devagar. As fotos e vozes da família vêm de “Passageiros da família”, no jogo de labirintos.</p>
+        </details>
+    </main>
+
+    <div class="sobreposicao" id="fim" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tFim">
+            <div class="grande" aria-hidden="true">🎉</div>
+            <h2 id="tFim">Achou todos os pares!</h2>
+            <p id="fimTexto"></p>
+            <div class="acoes"><button class="btn principal" id="btnDeNovo">✨ Jogar de novo</button></div>
+        </div>
+    </div>
+
+    <script src="nucleo.js"></script>
+    <script src="memoria.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>
