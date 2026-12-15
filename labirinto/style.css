@@ -117,3 +117,9 @@ body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-are
 .foto-prev { max-width: 160px; max-height: 160px; border-radius: 12px; margin-top: 8px; }
 label.btn { display:inline-flex; align-items:center; cursor:pointer; }
 .dias { padding-left: 18px; margin: 6px 0; font-size: .95rem; }
+
+/* voz dos pais */
+.voz-linha { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.voz-txt { flex: 1 1 180px; font-size: .95rem; }
+.voz-linha .btn.pequeno { margin-left: 0; }
+.btn.gravando { background: #e74c3c; color: #fff; }
