@@ -53,6 +53,7 @@
             <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
             <button id="btnEmocao" class="btn">💬 Como eu estou?</button>
             <button id="btnAlbum" class="btn">📒 Meu álbum</button>
+            <button id="btnHoje" class="btn">📅 Labirinto de hoje</button>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
@@ -120,6 +121,8 @@
                 <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
                 <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se ele gostar de repetição.</li>
                 <li>Combine o fim antes: “mais 2 labirintos e depois lanche”. A <em>Pausa calma</em> ajuda a desacelerar.</li>
+                <li>O <em>Labirinto de hoje</em> é o mesmo o dia inteiro: bom para quem gosta de previsibilidade (“de manhã e de tarde, o mesmo caminho”).</li>
+                <li>Também dá para <a href="imprimir.html">imprimir labirintos</a> com o trenzinho, para brincar no papel.</li>
                 <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
             </ul>
             <h3>Progresso dos últimos dias</h3>
@@ -131,7 +134,7 @@
                <button class="btn pequeno" id="btnZerar">Zerar progresso</button></p>
         </details>
 
-        <p class="voltar"><a href="../index.html">← Voltar ao Portal Autismo</a></p>
+        <p class="voltar"><a href="imprimir.html">🖨️ Labirintos para imprimir</a> · <a href="../index.html">← Voltar ao Portal Autismo</a></p>
     </main>
 
     <!-- Parabéns -->
@@ -188,6 +191,7 @@
         </div>
     </div>
 
+    <script src="nucleo.js"></script>
     <script src="app.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
