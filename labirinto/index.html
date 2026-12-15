@@ -98,7 +98,7 @@
             <div id="listaVozes"></div>
             <label class="opcao"><input type="checkbox" id="optMinhaVoz" checked> Usar minha voz gravada</label>
             <h3>Tempo de jogar</h3>
-            <p class="dica">Um trenzinho anda numa barra até a 🏁. Quando o tempo acaba, nada é interrompido: ele termina o labirinto atual e aparece “Terminou! Agora é hora…”. O tempo só conta enquanto ele joga.</p>
+            <p class="dica">Um trenzinho anda numa barra até a 🏁. Quando o tempo acaba, nada é interrompido: ele termina o labirinto atual e aparece “Terminou! Agora é hora…”. O tempo só conta enquanto ele joga e vale para os três jogos juntos (labirinto, trilhos e memória): trocar de jogo não zera. Depois de 30 minutos sem jogar, começa um tempo novo.</p>
             <div class="grupo" id="grupoTempo" role="radiogroup" aria-label="Tempo de jogar"></div>
             <h3>Rotina “Primeiro… Depois…”</h3>
             <label class="opcao"><input type="checkbox" id="optRotina"> Mostrar a rotina na tela</label>
@@ -200,6 +200,7 @@
     </div>
 
     <script src="nucleo.js"></script>
+    <script src="tempo.js"></script>
     <script src="app.js"></script>
     <script src="barra.js"></script>
     <script src="atualizar.js"></script>

@@ -151,6 +151,7 @@
     }
     function vitoria() {
         var est = ganharEstrela();
+        if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
         $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você montou o trilho.' + (est ? ' Ganhou uma estrela ⭐ Já são ' + est + '.' : '');
         $('fim').hidden = false; $('btnProximo').focus(); piui(); falar('O trem chegou! ' + $('fimTexto').textContent);
     }
@@ -201,4 +202,5 @@
     }
 
     niveis(); novo(false);
+    if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return $('fim').hidden && !travado; }, aviso: function (t) { $('msg').textContent = t; } });
 })();

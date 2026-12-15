@@ -12,12 +12,7 @@
     var MENSAGENS_TREM = ['Piuí! Chegou na estação!', 'Que viagem boa!', 'Muito bem, maquinista!', 'Trem na estação!'];
     var MENSAGENS = ['Você conseguiu!', 'Muito bem!', 'Que caminho bonito!', 'Chegou! Parabéns!', 'Isso mesmo!'];
 
-    var DEPOIS = [
-        { id: 'lanche', e: '🍎', frase: 'do lanche' }, { id: 'desenho', e: '📺', frase: 'do desenho' },
-        { id: 'parque', e: '🛝', frase: 'do parque' }, { id: 'banho', e: '🛁', frase: 'do banho' },
-        { id: 'jantar', e: '🍽️', frase: 'do jantar' }, { id: 'soneca', e: '😴', frase: 'da soneca' },
-        { id: 'descanso', e: '🛋️', frase: 'de descansar' }
-    ];
+    var DEPOIS = window.LabTempo.DEPOIS;   // o que vem depois (mesma lista para todos os jogos)
     var FIGURINHAS = [
         ['🦁', 'Leão'], ['🌉', 'Ponte'], ['🐘', 'Elefante'], ['🏔️', 'Montanha'], ['🦖', 'Dinossauro'], ['🌳', 'Árvore'],
         ['🐧', 'Pinguim'], ['🏖️', 'Praia'], ['🚁', 'Helicóptero'], ['🦒', 'Girafa'], ['🏰', 'Castelo'], ['🐬', 'Golfinho'],
@@ -155,7 +150,7 @@
     }
     function depoisAtual() { return DEPOIS.filter(function (d) { return d.id === salvo.rotina.depois; })[0] || DEPOIS[0]; }
     var rotinaFim = false, feitosSessao = 0;
-    var sessaoAtiva = false, tempoUsado = 0, tempoAcabou = false, avisouMinuto = false;
+    var sessaoAtiva = false, tempoUsado = LabTempo.usado(), tempoAcabou = LabTempo.acabou(), avisouMinuto = false;   // o tempo é o mesmo em todos os jogos
     function renderTempo() {
         var box = $('tempoBarra'), min = +salvo.tempo || 0;
         box.hidden = !min; if (!min) return;
@@ -169,8 +164,8 @@
     setInterval(function () {
         var min = +salvo.tempo || 0;
         if (!min || !sessaoAtiva || tempoAcabou || document.hidden || !$('pausa').hidden) return;
-        tempoUsado += 1000;
-        if (!avisouMinuto && min * 60000 - tempoUsado <= 60000 && min > 1) { avisouMinuto = true; msg('Falta pouquinho para acabar o tempo de jogar.'); }
+        var ts = LabTempo.somar(1000); tempoUsado = ts.usado; avisouMinuto = avisouMinuto || ts.avisou;
+        if (!avisouMinuto && min * 60000 - tempoUsado <= 60000 && min > 1) { avisouMinuto = true; LabTempo.marcarAviso(); msg('Falta pouquinho para acabar o tempo de jogar.'); }
         if (tempoUsado >= min * 60000) {
             tempoAcabou = true;
             msg(L.fim ? comNome('Acabou o tempo de jogar!') : 'Último labirinto! Termine este e depois a gente para.');
@@ -178,7 +173,7 @@
         }
         renderTempo();
     }, 1000);
-    function reiniciarSessao() { feitosSessao = 0; tempoUsado = 0; tempoAcabou = false; avisouMinuto = false; sessaoAtiva = false; renderRotina(); renderTempo(); }
+    function reiniciarSessao() { LabTempo.zerar(); feitosSessao = 0; tempoUsado = 0; tempoAcabou = false; avisouMinuto = false; sessaoAtiva = false; renderRotina(); renderTempo(); }
     function mostrarFimSessao() {
         var dp = depoisAtual();
         $('vitEmoji').textContent = dp.e;
