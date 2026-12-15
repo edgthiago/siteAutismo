@@ -86,3 +86,4 @@ body.menos-mov * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 @media (max-width: 420px) { body { font-size: 17px; } .direcoes { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); } }
+.direcoes[hidden] { display: none; }

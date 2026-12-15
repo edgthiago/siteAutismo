@@ -3,11 +3,12 @@
 
     /* ---------- Configurações ---------- */
     var NIVEIS = [
+        { id: 'mini', nome: 'Mini', n: 3 },
         { id: 'bem-facil', nome: 'Bem fácil', n: 4 },
-        { id: 'facil', nome: 'Fácil', n: 6 },
-        { id: 'medio', nome: 'Médio', n: 9 },
-        { id: 'dificil', nome: 'Difícil', n: 13 },
-        { id: 'muito-dificil', nome: 'Muito difícil', n: 18 }
+        { id: 'facil', nome: 'Fácil', n: 5 },
+        { id: 'medio', nome: 'Médio', n: 7 },
+        { id: 'dificil', nome: 'Difícil', n: 10 },
+        { id: 'muito-dificil', nome: 'Muito difícil', n: 14 }
     ];
     var AVATARES = ['🐢', '🚀', '🐱', '🐶', '🚂', '🦊', '🤖', '🐸'];
     var METAS = ['⭐', '🏠', '🍎', '🏁', '🌈', '🎈'];
@@ -30,7 +31,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'facil', avatar: '🐢', meta: '⭐', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, avatar: '🐢', meta: '⭐', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -83,44 +84,54 @@
     }
 
     /* ---------- Jogo ---------- */
-    var L = { n: 6, g: [], seed: 1, pos: 0, meta: 0, visitados: {}, ajuda: false, fim: false, nivel: NIVEIS[1] };
-    var anim = null, px = 0, py = 0;        // posição desenhada (em células, fracionária)
+    var L = { n: 3, g: [], seed: 1, pos: 0, meta: 0, visitados: {}, ajuda: true, fim: false, nivel: NIVEIS[1] };
+    var anim = null, px = 0, py = 0, fila = [];        // posição desenhada (em células, fracionária)
 
-    function nivelAtual() { return NIVEIS.filter(function (x) { return x.id === salvo.nivel; })[0] || NIVEIS[1]; }
+    function nivelAtual() { return NIVEIS.filter(function (x) { return x.id === salvo.nivel; })[0] || NIVEIS[0]; }
 
     function iniciar(seed) {
         var nv = nivelAtual();
         L.nivel = nv; L.n = nv.n; L.seed = seed; salvo.seed = seed;
         L.g = gerar(L.n, seed); L.pos = 0; L.meta = L.n * L.n - 1;
-        L.visitados = { 0: true }; L.fim = false; anim = null; px = 0; py = 0;
+        L.visitados = { 0: true }; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
-        msg('Leve ' + salvo.avatar + ' até ' + salvo.meta + '. Sem pressa!');
+        msg('Leve ' + salvo.avatar + ' até ' + salvo.meta + '. Siga as bolinhas!');
         salvar(); desenhar();
     }
-    function msg(t) { $('mensagem').textContent = t; }
+    function msg(t) { $('mensagem').textContent = t; falar(t); }
+    function falar(t) {
+        if (!salvo.voz || !window.speechSynthesis) return;
+        try {
+            speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?]/gu, '')); u.lang = 'pt-BR'; u.rate = 0.85;
+            speechSynthesis.speak(u);
+        } catch (e) {}
+    }
     function novoSeed() { return 1 + Math.floor(Math.random() * 9999); }
 
     function mover(nm) {
-        if (L.fim || anim) return;
+        if (L.fim || anim) return false;
         var d = DIR[nm], n = L.n;
-        if (!(L.g[L.pos] & d.bit)) return;  // parede: apenas não anda, sem aviso
+        if (!(L.g[L.pos] & d.bit)) { fila = []; return false; }  // parede: apenas não anda, sem aviso
         var x = L.pos % n, y = (L.pos / n) | 0, nx = x + d.dx, ny = y + d.dy;
         L.pos = ny * n + nx; L.visitados[L.pos] = true;
         tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
-        if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); }
+        if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); proximo(); }
         else {
             anim = { x0: x, y0: y, x1: nx, y1: ny, t0: performance.now(), dur: 110 };
             requestAnimationFrame(passo);
         }
+        return true;
     }
+    function proximo() { if (fila.length && !L.fim) mover(fila.shift()); }
     function passo(agora) {
         if (!anim) return;
         var t = Math.min(1, (agora - anim.t0) / anim.dur);
         px = anim.x0 + (anim.x1 - anim.x0) * t; py = anim.y0 + (anim.y1 - anim.y0) * t;
         desenhar();
         if (t < 1) requestAnimationFrame(passo);
-        else { anim = null; chegou(); desenhar(); }
+        else { anim = null; chegou(); desenhar(); proximo(); }
     }
     function chegou() {
         if (L.pos !== L.meta) return;
@@ -133,7 +144,7 @@
         $('vitoria').querySelector('h2').textContent = MENSAGENS[(Math.random() * MENSAGENS.length) | 0];
         $('vitTexto').textContent = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
         $('vitSubir').hidden = !podeSubir;
-        msg('Chegou! 🎉');
+        msg($('vitoria').querySelector('h2').textContent);
         melodia();
         setTimeout(function () { $('vitoria').hidden = false; $('vitProximo').focus(); }, salvo.menosMov ? 0 : 350);
     }
@@ -224,9 +235,12 @@
         if (!arrastando || L.fim) return;
         var alvo = celulaDoPonteiro(e); if (alvo < 0 || alvo === L.pos) return;
         var cam = caminho(L.pos, alvo);
-        if (cam.length < 2 || cam.length > 4) return;   // só acompanha se estiver perto
-        var n = L.n, a = cam[0], b = cam[1];
-        for (var nm in DIR) { if (((a / n | 0) + DIR[nm].dy) * n + a % n + DIR[nm].dx === b) { mover(nm); break; } }
+        if (cam.length < 2 || cam.length > 9) return;   // toque/arraste: anda sozinho até o ponto
+        var n = L.n, passos = [];
+        for (var i = 0; i < cam.length - 1; i++) {
+            for (var nm in DIR) { if (((cam[i] / n | 0) + DIR[nm].dy) * n + cam[i] % n + DIR[nm].dx === cam[i + 1]) { passos.push(nm); break; } }
+        }
+        fila = passos.slice(1); mover(passos[0]);
     }
     canvas.addEventListener('pointerdown', function (e) { arrastando = true; canvas.setPointerCapture(e.pointerId); seguir(e); });
     canvas.addEventListener('pointermove', seguir);
@@ -234,11 +248,12 @@
     canvas.addEventListener('pointercancel', function () { arrastando = false; });
 
     $('btnAjuda').addEventListener('click', function () {
-        L.ajuda = !L.ajuda;
-        this.setAttribute('aria-pressed', L.ajuda);
-        this.textContent = L.ajuda ? '💡 Esconder caminho' : '💡 Mostrar caminho';
-        desenhar();
+        L.ajuda = !L.ajuda; salvo.ajuda = L.ajuda; salvar(); botaoAjuda(); desenhar();
     });
+    function botaoAjuda() {
+        var b = $('btnAjuda'); b.setAttribute('aria-pressed', L.ajuda);
+        b.textContent = L.ajuda ? '💡 Esconder bolinhas' : '💡 Mostrar bolinhas';
+    }
     $('btnRepetir').addEventListener('click', function () { iniciar(L.seed); });
     $('btnNovo').addEventListener('click', function () { iniciar(novoSeed()); });
     $('vitProximo').addEventListener('click', function () { iniciar(novoSeed()); });
@@ -312,8 +327,12 @@
     function aplicarMov() { document.body.classList.toggle('menos-mov', !!salvo.menosMov); }
     function atualizarStats() { $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
 
+    $('optVoz').checked = !!salvo.voz; $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
     $('optSom').checked = !!salvo.som; $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
     $('optSom').addEventListener('change', function () { salvo.som = this.checked; salvar(); tom(440, 0.3, 0.06); });
+    $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
+    $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
+    function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
     $('optRastro').addEventListener('change', function () { salvo.rastro = this.checked; salvar(); desenhar(); });
     $('optMov').addEventListener('change', function () { salvo.menosMov = this.checked; aplicarMov(); salvar(); });
     $('btnZerar').addEventListener('click', function () {

@@ -20,7 +20,7 @@
     </header>
 
     <main id="jogo">
-        <p id="mensagem" class="mensagem" role="status" aria-live="polite">Use as setas, ou arraste o dedo.</p>
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite">Toque ou arraste o dedo no labirinto.</p>
 
         <div class="tabuleiro" id="tabuleiro">
             <canvas id="canvas" aria-label="Labirinto. Leve o personagem até o objetivo." tabindex="0"></canvas>
@@ -34,18 +34,13 @@
         </div>
 
         <div class="acoes">
-            <button id="btnAjuda" class="btn" aria-pressed="false">💡 Mostrar caminho</button>
+            <button id="btnAjuda" class="btn" aria-pressed="true">💡 Esconder bolinhas</button>
             <button id="btnRepetir" class="btn">🔁 Repetir este</button>
             <button id="btnNovo" class="btn principal">✨ Novo labirinto</button>
             <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
-
-        <section class="painel" aria-labelledby="tNivel">
-            <h2 id="tNivel">Tamanho</h2>
-            <div class="grupo" id="grupoNivel" role="radiogroup" aria-labelledby="tNivel"></div>
-        </section>
 
         <details class="painel">
             <summary>🎨 Escolher personagem e cores</summary>
@@ -63,11 +58,18 @@
 
         <details class="painel">
             <summary>👨‍👩‍👦 Para os pais e cuidadores</summary>
+            <h3 id="tNivel">Tamanho do labirinto</h3>
+            <div class="grupo" id="grupoNivel" role="radiogroup" aria-labelledby="tNivel"></div>
+            <h3>Opções</h3>
+            <label class="opcao"><input type="checkbox" id="optVoz"> Ler as mensagens em voz alta</label>
+            <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
+            <h3>Dicas</h3>
             <ul class="notas">
+                <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas com o dedo. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
+                <li>Sessões curtas de 5 a 10 minutos, de preferência junto com você. Comente: “Vamos pra cima! Agora pra direita!”</li>
                 <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
-                <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se seu filho gostar de repetição.</li>
-                <li>Os tamanhos crescem aos poucos. Deixe ele escolher quando subir.</li>
-                <li>Combine o fim da atividade antes: “mais 2 labirintos e depois lanche”. O botão <em>Pausa calma</em> ajuda a desacelerar.</li>
+                <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se ele gostar de repetição.</li>
+                <li>Combine o fim antes: “mais 2 labirintos e depois lanche”. A <em>Pausa calma</em> ajuda a desacelerar.</li>
                 <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
             </ul>
             <p class="info">Labirintos completados: <strong id="statTotal">0</strong>
