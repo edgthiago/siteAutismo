@@ -113,7 +113,7 @@
         var ag = $('trilho').querySelector('.agora');
         if (ag) { ag.scrollIntoView({ block: 'center', behavior: document.body.classList.contains('menos-mov') ? 'auto' : 'smooth' }); falar('Muito bem! Agora: ' + l[f + 1].n); }
         else {
-            $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'O trenzinho passou por todas as estações.';
+            $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'O trenzinho passou por todas as estações.' + N.textoPremio(N.ganharPremio());
             $('fim').hidden = false; $('btnFimOk').focus(); falar($('fimTexto').textContent);
         }
     });

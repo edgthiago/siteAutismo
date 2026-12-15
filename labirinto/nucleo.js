@@ -165,6 +165,88 @@
         { id: 'arcoiris-noite', nome: 'Trenzinho arco-íris da noite', est: { padrao: 'arcoiris', cores: ['#3949ab', '#5e35b1', '#8e24aa', '#d81b60', '#1e88e5', '#00897b'], teto: '#ffd54f', faixa: '#ffd54f', rosto: '#e8eaf6' } }
     ];
 
+    /* Ursos aventureiros: personagens originais (desenho próprio, sem marcas de outros jogos). */
+    function desenharUrso(g, cx, cy, tam, lado, est) {
+        est = est || {};
+        var pelo = est.pelo || '#8d5a3b', foc = est.foc || '#e2c29f', orelha = est.orelha || '#c98b6b', escuro = '#2b1d14';
+        g.save(); g.translate(cx, cy); g.scale(tam * (lado || 1), tam); g.lineJoin = 'round'; g.lineCap = 'round';
+        var contorno = est.contorno || null;   // ursos claros ganham uma linha suave para não sumir no fundo branco
+        function linha(cor) { if (contorno && (cor === pelo)) { g.strokeStyle = contorno; g.lineWidth = 0.02; g.stroke(); } }
+        function circ(x, y, r, cor) { g.fillStyle = cor; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); linha(cor); }
+        function elip(x, y, rx, ry, cor) { g.fillStyle = cor; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); linha(cor); }
+        function poli(pts, cor) { g.fillStyle = cor; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.fill(); }
+        function estrela(x, y, r, cor) { var pts = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } poli(pts, cor); }
+        var acc = est.acc || '';
+        // capacete de astronauta fica atrás de tudo (bolha)
+        if (acc === 'astronauta') { circ(0, -0.15, 0.39, 'rgba(180,220,255,.35)'); }
+        // corpo
+        elip(-0.27, 0.4, 0.11, 0.07, pelo); elip(0.27, 0.4, 0.11, 0.07, pelo);                       // pés
+        var roupa = acc === 'astronauta' ? '#eceff1' : pelo;
+        elip(0, 0.24, 0.27, 0.22, roupa);                                                                // barriga
+        if (acc !== 'astronauta') elip(0, 0.27, 0.16, 0.14, foc); else { circ(0, 0.24, 0.07, '#e53935'); circ(0, 0.24, 0.035, '#ffeb3b'); }
+        elip(-0.28, 0.18, 0.08, 0.12, roupa); elip(0.28, 0.18, 0.08, 0.12, roupa);                      // braços
+        if (acc === 'explorador') {                                                                      // alças da mochila
+            g.strokeStyle = '#5d4037'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(-0.16, 0.06); g.lineTo(-0.14, 0.38); g.moveTo(0.16, 0.06); g.lineTo(0.14, 0.38); g.stroke();
+        }
+        // orelhas
+        circ(-0.25, -0.36, 0.12, est.manchas ? '#222' : pelo); circ(0.25, -0.36, 0.12, est.manchas ? '#222' : pelo);
+        circ(-0.25, -0.36, 0.065, est.manchas ? '#444' : orelha); circ(0.25, -0.36, 0.065, est.manchas ? '#444' : orelha);
+        // cabeça
+        circ(0, -0.14, 0.3, pelo);
+        if (est.manchas) { elip(-0.11, -0.17, 0.075, 0.09, '#222'); elip(0.11, -0.17, 0.075, 0.09, '#222'); }
+        elip(0, -0.04, 0.14, 0.105, foc);                                                                 // focinho
+        circ(-0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro); circ(0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro);
+        circ(-0.11, -0.17, 0.02, est.manchas ? escuro : escuro); circ(0.11, -0.17, 0.02, escuro);
+        circ(-0.1, -0.185, 0.012, '#fff'); circ(0.12, -0.185, 0.012, '#fff');
+        elip(0, -0.08, 0.055, 0.038, escuro);                                                             // nariz
+        g.strokeStyle = escuro; g.lineWidth = 0.02; g.beginPath(); g.moveTo(0, -0.045); g.lineTo(0, -0.02); g.stroke();   // sorriso
+        g.beginPath(); g.arc(0, -0.05, 0.06, 0.35, Math.PI - 0.35); g.stroke();
+        circ(-0.2, -0.06, 0.04, 'rgba(255,120,140,.45)'); circ(0.2, -0.06, 0.04, 'rgba(255,120,140,.45)'); // bochechas
+        // acessórios
+        var c = est.cor || '#e53935';
+        if (acc === 'explorador') {
+            elip(0, -0.38, 0.34, 0.07, '#7c8a3c'); poli([[-0.19, -0.39], [-0.15, -0.56], [0.15, -0.56], [0.19, -0.39]], '#8f9e47');
+            g.fillStyle = '#5d4037'; g.fillRect(-0.18, -0.45, 0.36, 0.05);
+        } else if (acc === 'aviador') {
+            g.fillStyle = '#795548'; g.beginPath(); g.arc(0, -0.3, 0.27, Math.PI, 0); g.closePath(); g.fill();
+            elip(-0.28, -0.22, 0.06, 0.1, '#795548'); elip(0.28, -0.22, 0.06, 0.1, '#795548');
+            g.fillStyle = '#5d4037'; g.fillRect(-0.27, -0.34, 0.54, 0.04);
+            circ(-0.1, -0.36, 0.07, '#5d4037'); circ(0.1, -0.36, 0.07, '#5d4037'); circ(-0.1, -0.36, 0.05, '#81d4fa'); circ(0.1, -0.36, 0.05, '#81d4fa');
+        } else if (acc === 'cachecol') {
+            g.fillStyle = c; g.beginPath(); g.ellipse(0, 0.15, 0.24, 0.055, 0, 0, 7); g.fill();
+            g.fillRect(0.08, 0.15, 0.09, 0.17); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(0.08, 0.25, 0.09, 0.03);
+        } else if (acc === 'faixa') {
+            g.fillStyle = c; g.fillRect(-0.29, -0.33, 0.58, 0.07); poli([[0.26, -0.31], [0.42, -0.4], [0.4, -0.27]], c); poli([[0.26, -0.29], [0.44, -0.22], [0.36, -0.16]], c);
+        } else if (acc === 'bombeiro') {
+            g.fillStyle = '#d32f2f'; g.beginPath(); g.arc(0, -0.3, 0.28, Math.PI, 0); g.closePath(); g.fill();
+            elip(0, -0.3, 0.38, 0.05, '#b71c1c'); circ(0, -0.46, 0.07, '#ffca28'); estrela(0, -0.46, 0.045, '#d32f2f');
+        } else if (acc === 'astronauta') {
+            g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 0.035; g.beginPath(); g.arc(0, -0.15, 0.39, 0, 7); g.stroke();
+            g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 0.03; g.beginPath(); g.arc(0, -0.15, 0.31, -2.4, -1.9); g.stroke();
+        } else if (acc === 'mago') {
+            poli([[-0.3, -0.33], [0.3, -0.33], [0.06, -0.78]], '#5e35b1'); elip(0, -0.33, 0.33, 0.05, '#4527a0');
+            estrela(-0.04, -0.5, 0.05, '#ffd54f'); estrela(0.09, -0.4, 0.035, '#ffd54f'); circ(0.06, -0.78, 0.035, '#ffd54f');
+        } else if (acc === 'rei') {
+            poli([[-0.2, -0.36], [-0.2, -0.52], [-0.1, -0.43], [0, -0.56], [0.1, -0.43], [0.2, -0.52], [0.2, -0.36]], '#fbc02d');
+            circ(0, -0.42, 0.03, '#e53935'); circ(-0.12, -0.4, 0.022, '#1e88e5'); circ(0.12, -0.4, 0.022, '#43a047');
+        } else if (acc === 'marinheiro') {
+            elip(0, -0.37, 0.27, 0.07, '#ffffff'); g.fillStyle = '#1565c0'; g.fillRect(-0.24, -0.4, 0.48, 0.04);
+            poli([[-0.14, 0.04], [0.14, 0.04], [0, 0.16]], '#1565c0'); circ(0, 0.06, 0.03, '#e53935');
+        }
+        g.restore();
+    }
+    var URSOS = [
+        { id: 'explorador', nome: 'Urso Explorador', est: { acc: 'explorador' } },
+        { id: 'aviadora', nome: 'Ursa Aviadora', est: { pelo: '#c68642', foc: '#f1d9b5', orelha: '#e0a878', acc: 'aviador' } },
+        { id: 'polar', nome: 'Urso Polar', est: { pelo: '#f2f4f7', foc: '#ffffff', orelha: '#d5dbe3', acc: 'cachecol', cor: '#1e88e5', contorno: '#b8c4d2' } },
+        { id: 'panda', nome: 'Panda do Bambu', est: { pelo: '#fafafa', foc: '#ffffff', manchas: true, acc: 'faixa', cor: '#43a047', contorno: '#b8c4d2' } },
+        { id: 'bombeiro', nome: 'Urso Bombeiro', est: { pelo: '#6d4c41', foc: '#d7b899', orelha: '#a1887f', acc: 'bombeiro' } },
+        { id: 'astronauta', nome: 'Urso Astronauta', est: { pelo: '#a1785a', foc: '#ecd3b8', orelha: '#c49a7c', acc: 'astronauta' } },
+        { id: 'mago', nome: 'Urso Mago', est: { pelo: '#9c5b34', foc: '#f0cfa8', acc: 'mago' } },
+        { id: 'rei', nome: 'Urso Rei', est: { pelo: '#b07a45', foc: '#f3dcb8', acc: 'rei' } },
+        { id: 'marinheiro', nome: 'Urso Marinheiro', est: { pelo: '#7b5a44', foc: '#e8cfb0', acc: 'marinheiro' } }
+    ];
+
     var NIVEIS = [
         { id: 'mini', nome: 'Mini', n: 3 },
         { id: 'bem-facil', nome: 'Bem fácil', n: 4 },
@@ -198,6 +280,19 @@
             speechSynthesis.speak(u);
         } catch (e) {}
     }
+    /* Prêmio de qualquer atividade: 1 estrela e o próximo item do álbum (mesmo progresso dos labirintos). */
+    function ganharPremio() {
+        try {
+            var s = JSON.parse(localStorage.getItem('labirinto-v1') || '{}');
+            if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+            s.estrelas = (+s.estrelas || 0) + 1;
+            if (typeof s.inicioUrsos !== 'number') s.inicioUrsos = +s.concluidos || 0;
+            s.concluidos = (+s.concluidos || 0) + 1;
+            localStorage.setItem('labirinto-v1', JSON.stringify(s));
+            return { estrelas: s.estrelas };
+        } catch (e) { return null; }
+    }
+    function textoPremio(r) { return r ? ' Ganhou uma estrela ⭐ e figurinha nova no álbum! 🆕' : ''; }
     var raiz = typeof window !== 'undefined' ? window : globalThis;
-    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, dizer: dizer };
+    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, URSOS: URSOS, desenharUrso: desenharUrso, dizer: dizer, ganharPremio: ganharPremio, textoPremio: textoPremio };
 })();
