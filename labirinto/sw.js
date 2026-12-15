@@ -1,6 +1,6 @@
 /* Modo offline: guarda os arquivos do jogo no aparelho.
    Troque o número da VERSAO sempre que mudar algum arquivo, para atualizar. */
-var VERSAO = 'labirinto-v4';
+var VERSAO = 'labirinto-v5';
 var ARQUIVOS = [
     './', './index.html', './style.css', './app.js', './manifest.webmanifest',
     './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'

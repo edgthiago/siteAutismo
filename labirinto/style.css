@@ -95,3 +95,25 @@ html, body { overscroll-behavior: none; }
 body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .btn[hidden] { display: none; }
 .campo { font: inherit; width: 100%; max-width: 320px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--destaque); background: var(--chao); color: var(--texto); min-height: 48px; }
+
+/* rotina primeiro/depois */
+.rotina { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; background: var(--cartao); border-radius: 999px;
+          padding: 6px 18px; font-size: 1.6rem; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+.rotina[hidden] { display:none; }
+.rot-t { font-size: .85rem; font-weight: 800; opacity: .8; }
+.rot-dep { font-size: 1.9rem; }
+.seta { font-size: 1.2rem; opacity: .6; }
+/* como eu estou */
+.em-grade { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin: 12px 0; }
+.em-btn { font: inherit; border: 3px solid transparent; border-radius: 18px; padding: 10px 6px; background: var(--fundo); color: var(--texto); cursor:pointer; min-height: 88px; }
+.em-btn:hover { border-color: var(--destaque); }
+.em-btn:focus-visible { outline: 4px solid var(--destaque); outline-offset: 2px; }
+.em-btn span { display:block; font-size: 2.4rem; line-height:1.1; }
+.em-btn small { font-size: 1rem; font-weight: 700; }
+.em-texto { font-size: 1.3rem; font-weight: 800; margin: 6px 0; }
+/* fotos e listas */
+.vit-foto { max-width: 70%; max-height: 200px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.vit-foto[hidden], .foto-prev[hidden] { display:none; }
+.foto-prev { max-width: 160px; max-height: 160px; border-radius: 12px; margin-top: 8px; }
+label.btn { display:inline-flex; align-items:center; cursor:pointer; }
+.dias { padding-left: 18px; margin: 6px 0; font-size: .95rem; }
