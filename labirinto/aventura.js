@@ -38,9 +38,9 @@
     /* ---------- Cenários ---------- */
     var BIOMAS = [
         { nome: 'Floresta', e: '🌳', ceu: ['#a9dcff', '#eaf7ff'], topo: '#63b545', terra: '#8a5a3b', morro: '#9fd58a', deco: ['🌳', '🌲', '🌷', '🍄'], amigos: ['🐰', '🐿️', '🦋', '🦔'] },
-        { nome: 'Praia', e: '🏖️', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
+        { nome: 'Praia', e: '🏖️', casa: '🏡', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
         { nome: 'Neve', e: '❄️', neve: true, ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
-        { nome: 'Campo', e: '🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] },
+        { nome: 'Campo', e: '🌻', casa: '🏡', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] },
         { nome: 'Noite estrelada', e: '🌙', escuro: true, ceu: ['#1d2a5c', '#46518f'], topo: '#5b8f62', terra: '#5a4334', morro: '#33406e', deco: ['🌲', '🍄', '🌳', '🌲'], amigos: ['🦉', '🐸', '🦔', '🐌'] }
     ];
     var NOMES = { '🐰': 'Coelho', '🐇': 'Lebre', '🐿️': 'Esquilo', '🦋': 'Borboleta', '🦔': 'Ouriço', '🦀': 'Caranguejo', '🐢': 'Tartaruga', '🐦': 'Passarinho',
@@ -390,7 +390,7 @@
         });
         // casinha
         var hc = F.chao[F.casa];
-        emoji('🏠', sx(F.casa + 1), sy(hc) + T * 0.2, T * 2.3);
+        emoji(b.casa || '🏠', sx(F.casa + 1), sy(hc) + T * 0.2, T * 2.3);
         emoji('🚩', sx(F.casa - 0.2), sy(hc) + T * 0.1, T * 0.9);
         if (espera) {
             var ex = sx(F.casa + 2.6), ey = sy(hc), r = T * 0.42, acena = menosMov ? 0 : Math.abs(Math.sin(tempoJogo * 2.5)) * T * 0.08;
@@ -534,7 +534,7 @@
     });
     function emCampo(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SUMMARY' || tg.tagName === 'A' || (tg.tagName === 'BUTTON' && !tg.classList.contains('av-botao'))); }
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { if (!$('amigos').hidden) fecharAmigos(); else if (!$('mapa').hidden) fecharMapa(); else if (!$('ajuda').hidden) fecharAjuda(); return; }
+        if (e.key === 'Escape') { if (!$('pausa').hidden) fecharPausa(); else if (!$('amigos').hidden) fecharAmigos(); else if (!$('mapa').hidden) fecharMapa(); else if (!$('ajuda').hidden) fecharAjuda(); return; }
         if (emCampo(e) || janelaAberta()) return;
         if (e.key === 'ArrowRight') { segura.dir = true; e.preventDefault(); }
         else if (e.key === 'ArrowLeft') { segura.esq = true; e.preventDefault(); }
@@ -603,6 +603,50 @@
     $('btnAmigos').addEventListener('click', abrirAmigos);
     $('btnFecharAmigos').addEventListener('click', fecharAmigos);
     $('btnFecharMapa').addEventListener('click', fecharMapa);
+
+    /* ---------- Pausa calma: o urso respira junto (enche e esvazia devagar) ---------- */
+    var pausaRaf = 0, pausaT0 = 0, pausaFase = '';
+    function abrirPausa() {
+        segura.esq = segura.dir = false; ac();
+        $('pausa').hidden = false; $('btnVoltarPausa').focus(); pausaT0 = performance.now(); pausaFase = '';
+        cancelAnimationFrame(pausaRaf); respirar();
+    }
+    function respirar() {
+        if ($('pausa').hidden) return;
+        var c = $('pausaUrso'), pg = c.getContext('2d'), t = (performance.now() - pausaT0) / 1000, ciclo = t % 8, enche = ciclo < 4;
+        var k = enche ? ciclo / 4 : 1 - (ciclo - 4) / 4, suave = 0.5 - 0.5 * Math.cos(k * Math.PI), esc = 1 + (menosMov ? 0.08 : 0.18) * suave;
+        pg.clearRect(0, 0, c.width, c.height);
+        pg.globalAlpha = 0.25; pg.fillStyle = '#7cc7e8'; pg.beginPath(); pg.arc(c.width / 2, c.height / 2, c.width * (0.3 + 0.16 * suave), 0, 7); pg.fill(); pg.globalAlpha = 1;
+        N.desenharUrso(pg, c.width / 2, c.height * 0.54, c.width * 0.5 * esc, 1, ursoAtual().est, { olhos: 'fechados' });
+        var fase = enche ? 'enche' : 'solta';
+        if (fase !== pausaFase) {
+            pausaFase = fase; var n = Math.floor(t / 8) + 1;
+            $('pausaTexto').textContent = enche ? 'Puxa o ar devagar… 🌬️' : 'Solta o ar devagar… 😌';
+            $('pausaConta').textContent = n <= 3 ? 'Respiração ' + n + ' de 3' : 'Quando quiser, volte a jogar 🐻';
+            if (n <= 3) falar(enche ? 'Puxa o ar' : 'Solta o ar');
+        }
+        pausaRaf = requestAnimationFrame(respirar);
+    }
+    function fecharPausa() { $('pausa').hidden = true; cancelAnimationFrame(pausaRaf); ultimo = 0; $('btnPausa').focus(); }
+    $('btnPausa').addEventListener('click', abrirPausa);
+    $('btnVoltarPausa').addEventListener('click', fecharPausa);
+
+    /* ---------- Tela cheia (só o jogo, sem distrações) ---------- */
+    var raiz = document.documentElement, podeCheia = !!(raiz.requestFullscreen || raiz.webkitRequestFullscreen);
+    function emCheia() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    if (!podeCheia) $('btnCheia').hidden = true;
+    $('btnCheia').addEventListener('click', function () {
+        try {
+            if (emCheia()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            else { var pr = (raiz.requestFullscreen || raiz.webkitRequestFullscreen).call(raiz); if (pr && pr.catch) pr.catch(function () {}); }
+        } catch (e) {}
+    });
+    function mudouCheia() {
+        var on = emCheia(); document.body.classList.toggle('cheia', on);
+        $('btnCheia').textContent = on ? '✖ Sair da tela cheia' : '⛶ Tela cheia';
+        setTimeout(ajustar, 120);
+    }
+    document.addEventListener('fullscreenchange', mudouCheia); document.addEventListener('webkitfullscreenchange', mudouCheia);
 
     /* ---------- Opções ---------- */
     function aplicarSozinho() { document.body.classList.toggle('sozinho', st.sozinho); }

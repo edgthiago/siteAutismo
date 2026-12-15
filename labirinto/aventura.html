@@ -32,6 +32,10 @@
             <button class="av-botao pular" id="btnPular" type="button" aria-label="Pular">⬆<small>Pular</small></button>
         </div>
         </div>
+        <div class="acoes av-extras av-topo-extras">
+            <button class="btn" id="btnPausa" type="button">🌬️ Pausa calma</button>
+            <button class="btn" id="btnCheia" type="button">⛶ Tela cheia</button>
+        </div>
         <div class="acoes av-extras">
             <button class="btn" id="btnMapa" type="button">🗺️ Fases</button>
             <button class="btn" id="btnAmigos" type="button">🐾 Amigos</button>
@@ -90,6 +94,16 @@
             <p>Bichinhos que já foram juntos até a casinha: <strong id="contaAmigos"></strong></p>
             <div class="av-lista" id="listaAmigos"></div>
             <div class="acoes"><button class="btn" id="btnFecharAmigos" type="button">Fechar</button></div>
+        </div>
+    </div>
+
+    <div class="sobreposicao" id="pausa" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tPausa">
+            <h2 id="tPausa">🌬️ Pausa calma</h2>
+            <canvas id="pausaUrso" width="240" height="240" aria-hidden="true"></canvas>
+            <p class="av-pausa-txt" id="pausaTexto" aria-live="polite"></p>
+            <p id="pausaConta"></p>
+            <div class="acoes"><button class="btn principal" id="btnVoltarPausa" type="button">▶ Voltar a jogar</button></div>
         </div>
     </div>
 
