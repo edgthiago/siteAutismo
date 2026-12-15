@@ -48,13 +48,15 @@
         </div>
 
         <div class="acoes">
-            <button id="btnAjuda" class="btn" aria-pressed="true">💡 Esconder bolinhas</button>
-            <button id="btnRepetir" class="btn">🔁 Repetir este</button>
             <button id="btnNovo" class="btn principal">✨ Novo labirinto</button>
-            <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
-            <button id="btnEmocao" class="btn">💬 Como eu estou?</button>
             <button id="btnAlbum" class="btn">📒 Meu álbum</button>
-            <button id="btnHoje" class="btn">📅 Labirinto de hoje</button>
+        </div>
+        <div class="atalhos" role="group" aria-label="Mais opções">
+            <button id="btnRepetir" class="atalho" type="button"><span aria-hidden="true">🔁</span><small>Repetir</small></button>
+            <button id="btnAjuda" class="atalho" type="button" aria-pressed="true"><span aria-hidden="true">💡</span><small>Bolinhas</small></button>
+            <button id="btnHoje" class="atalho" type="button"><span aria-hidden="true">📅</span><small>De hoje</small></button>
+            <button id="btnPausa" class="atalho" type="button"><span aria-hidden="true">🌬️</span><small>Pausa</small></button>
+            <button id="btnEmocao" class="atalho" type="button"><span aria-hidden="true">💬</span><small>Como estou?</small></button>
         </div>
 
         <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
@@ -75,32 +77,17 @@
 
         <details class="painel">
             <summary>👨‍👩‍👦 Para os pais e cuidadores</summary>
+            <p class="dica">Toque num assunto para abrir.</p>
+            <details class="sub">
+                <summary>👤 Criança e tamanho do labirinto</summary>
             <h3><label for="campoNome">Nome da criança</label></h3>
             <input type="text" id="campoNome" class="campo" maxlength="30" autocomplete="off" placeholder="Digite o nome">
             <p class="dica">O nome aparece nas mensagens ("Muito bem, …!") e fica salvo só neste aparelho.</p>
             <h3 id="tNivel">Tamanho do labirinto</h3>
             <div class="grupo" id="grupoNivel" role="radiogroup" aria-labelledby="tNivel"></div>
-            <h3>Tela cheia e aplicativo</h3>
-            <div class="acoes esquerda">
-                <button class="btn" id="btnTelaCheia" hidden>⛶ Tela cheia</button>
-                <button class="btn" id="btnInstalar" hidden>📲 Instalar como aplicativo</button>
-            </div>
-            <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
-            <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
-            <p class="dica"><span id="versaoApp"></span>. Se algo parecer antigo: <button class="btn pequeno" id="btnAtualizar" type="button">🔄 Buscar atualização</button></p>
-            <h3>Cópia de segurança</h3>
-            <p class="dica">O álbum, as estrelas, a família (com fotos e vozes) e as rotinas ficam só neste aparelho. Guarde uma cópia de vez em quando (no Drive, no WhatsApp ou no e-mail) para não perder nada se trocar de celular.</p>
-            <div class="acoes esquerda">
-                <button class="btn" id="btnCopia" type="button">💾 Guardar cópia</button>
-                <button class="btn" id="btnRestaurar" type="button">📂 Restaurar cópia</button>
-                <input type="file" id="arqCopia" accept=".json,application/json" hidden>
-            </div>
-            <p class="dica" id="copiaMsg" role="status" aria-live="polite"></p>
-            <h3>Passageiros da família</h3>
-            <p class="dica">Quem espera o trem no caminho. Coloque uma foto do rosto e grave a voz de cada um (“Oi! Sou a vovó!”): quando o trem pega a pessoa, a voz toca. Fotos e vozes ficam só neste aparelho.</p>
-            <div id="listaFamilia"></div>
-            <button class="btn pequeno" id="btnMaisFam" type="button">➕ Passageiro</button>
-            <h3>Sons e volume</h3>
+            </details>
+            <details class="sub">
+                <summary>🔊 Sons, volume e sua voz</summary>
             <p class="dica">O que toca no jogo (vale para todas as atividades):</p>
             <div class="grupo" id="grupoModoSom" role="radiogroup" aria-label="O que toca"></div>
             <div class="volumes">
@@ -115,6 +102,15 @@
             <p class="dica">Grave frases curtas (até 6 segundos). O jogo toca a sua voz nesses momentos. A gravação fica só neste aparelho.</p>
             <div id="listaVozes"></div>
             <label class="opcao"><input type="checkbox" id="optMinhaVoz" checked> Usar minha voz gravada</label>
+            </details>
+            <details class="sub">
+                <summary>👪 Família no caminho</summary>
+            <p class="dica">Quem espera o trem no caminho. Coloque uma foto do rosto e grave a voz de cada um (“Oi! Sou a vovó!”): quando o trem pega a pessoa, a voz toca. Fotos e vozes ficam só neste aparelho.</p>
+            <div id="listaFamilia"></div>
+            <button class="btn pequeno" id="btnMaisFam" type="button">➕ Passageiro</button>
+            </details>
+            <details class="sub">
+                <summary>⏱️ Tempo de jogar, rotina e prêmio</summary>
             <h3>Tempo de jogar</h3>
             <p class="dica">Um trenzinho anda numa barra até a 🏁. Quando o tempo acaba, nada é interrompido: ele termina o labirinto atual e aparece “Terminou! Agora é hora…”. O tempo só conta enquanto ele joga e vale para os três jogos juntos (labirinto, trilhos e memória): trocar de jogo não zera. Depois de 30 minutos sem jogar, começa um tempo novo.</p>
             <div class="grupo" id="grupoTempo" role="radiogroup" aria-label="Tempo de jogar"></div>
@@ -132,30 +128,54 @@
                 <button class="btn" id="btnTirarFoto" hidden>Remover foto</button>
             </div>
             <img id="fotoPrev" class="foto-prev" alt="Foto de prêmio escolhida" hidden>
-            <h3>Opções</h3>
+            </details>
+            <details class="sub">
+                <summary>🖐️ Opções da tela</summary>
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
             <label class="opcao"><input type="checkbox" id="optBarra" checked> Mostrar a barra de atividades embaixo (desmarque para um modo só de labirintos)</label>
             <label class="opcao"><input type="checkbox" id="optVoltas"> Caminhos com voltas (menos becos sem saída — bom se ele se frustrar)</label>
-            <h3>Dicas</h3>
-            <ul class="notas">
-                <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
-                <li>Como jogar: tocar ao lado do trem faz ele andar até a próxima curva ou cruzamento; ali a criança escolhe o caminho. Também dá para arrastar o dedo pelo caminho.</li>
-                <li>Cada labirinto completo dá uma figurinha. São 8 álbuns (os temáticos: fundo do mar, veículos, céu e espaço, comidas e bichos) e 30 trenzinhos originais para colecionar e brincar. Quando chegam figurinhas novas, o botão do álbum mostra 🆕.</li>
-                <li>Os passageiros são a família: mamãe, papai e vovó esperam o trem no caminho. Coloque fotos e grave a voz de cada um em “Passageiros da família”. Dá para trocar os nomes e incluir mais pessoas.</li>
-                <li>Sessões curtas de 5 a 10 minutos, de preferência junto com você. Comente: “Vamos pra cima! Agora pra direita!”</li>
-                <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
-                <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se ele gostar de repetição.</li>
-                <li>Combine o fim antes: “mais 2 labirintos e depois lanche”. A <em>Pausa calma</em> ajuda a desacelerar.</li>
-                <li>O <em>Labirinto de hoje</em> é o mesmo o dia inteiro: bom para quem gosta de previsibilidade (“de manhã e de tarde, o mesmo caminho”).</li>
-                <li>Também dá para <a href="imprimir.html">imprimir labirintos</a> com o trenzinho, para brincar no papel.</li>
-                <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
-            </ul>
+            </details>
+            <details class="sub">
+                <summary>📱 Aplicativo e cópia de segurança</summary>
+            <h3>Tela cheia e aplicativo</h3>
+            <div class="acoes esquerda">
+                <button class="btn" id="btnTelaCheia" hidden>⛶ Tela cheia</button>
+                <button class="btn" id="btnInstalar" hidden>📲 Instalar como aplicativo</button>
+            </div>
+            <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
+            <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
+            <p class="dica"><span id="versaoApp"></span>. Se algo parecer antigo: <button class="btn pequeno" id="btnAtualizar" type="button">🔄 Buscar atualização</button></p>
+            <h3>Cópia de segurança</h3>
+            <p class="dica">O álbum, as estrelas, a família (com fotos e vozes) e as rotinas ficam só neste aparelho. Guarde uma cópia de vez em quando (no Drive, no WhatsApp ou no e-mail) para não perder nada se trocar de celular.</p>
+            <div class="acoes esquerda">
+                <button class="btn" id="btnCopia" type="button">💾 Guardar cópia</button>
+                <button class="btn" id="btnRestaurar" type="button">📂 Restaurar cópia</button>
+                <input type="file" id="arqCopia" accept=".json,application/json" hidden>
+            </div>
+            <p class="dica" id="copiaMsg" role="status" aria-live="polite"></p>
+            </details>
+            <details class="sub">
+                <summary>📊 Progresso e dicas</summary>
             <h3>Progresso dos últimos dias</h3>
             <ul class="dias" id="listaDias"></ul>
             <h3>Como ele disse que estava</h3>
             <ul class="dias" id="listaEmocoes"></ul>
             <p class="info">Labirintos completados: <strong id="statTotal">0</strong>
                <button class="btn pequeno" id="btnZerar">Zerar progresso</button></p>
+            <ul class="notas">
+                <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
+                <li>Como jogar: tocar ao lado do trem faz ele andar até a próxima curva ou cruzamento; ali a criança escolhe o caminho. Também dá para arrastar o dedo pelo caminho.</li>
+                <li>Cada labirinto completo dá uma figurinha. São 9 álbuns (incluindo a Aventura do Urso) com 30 trenzinhos e 9 ursos para colecionar e jogar. Trilhos, memória, histórias, rotina e relógio também dão figurinhas. Quando chegam figurinhas novas, o botão do álbum mostra 🆕.</li>
+                <li>Os passageiros são a família: mamãe, papai e vovó esperam o trem no caminho. Coloque fotos e grave a voz de cada um em “Passageiros da família”. Dá para trocar os nomes e incluir mais pessoas.</li>
+                <li>Sessões curtas de 5 a 10 minutos, de preferência junto com você. Comente: “Vamos pra cima! Agora pra direita!”</li>
+                <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
+                <li>O mesmo número gera sempre o mesmo labirinto. Use <em>🔁 Repetir</em> se ele gostar de repetição.</li>
+                <li>Combine o fim antes: “mais 2 labirintos e depois lanche”. A <em>🌬️ Pausa</em> ajuda a desacelerar.</li>
+                <li>O <em>📅 De hoje</em> é o mesmo o dia inteiro: bom para quem gosta de previsibilidade (“de manhã e de tarde, o mesmo caminho”).</li>
+                <li>Também dá para <a href="imprimir.html">imprimir labirintos</a> com o trenzinho, para brincar no papel.</li>
+                <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
+            </ul>
+            </details>
         </details>
 
         <p class="voltar"><a href="imprimir.html">🖨️ Labirintos para imprimir</a> · <a href="../index.html">← Voltar ao Portal Autismo</a></p>
@@ -183,7 +203,12 @@
     <div class="sobreposicao" id="album" hidden>
         <div class="cartao cartao-largo" role="dialog" aria-modal="true" aria-labelledby="tAlbum">
             <h2 id="tAlbum">📒 Meu álbum</h2>
-            <div class="album-abas" id="albumAbas" role="tablist"></div>
+            <div class="album-nav">
+                <button class="btn album-seta" id="albumAnt" type="button" aria-label="Álbum anterior">◀</button>
+                <div class="album-titulo"><strong id="albumNomeAlbum"></strong><span id="albumPos"></span></div>
+                <button class="btn album-seta" id="albumProx" type="button" aria-label="Próximo álbum">▶</button>
+            </div>
+            <div class="album-pontos" id="albumAbas" aria-hidden="true"></div>
             <p class="info" id="albumConta"></p>
             <div class="album-grade" id="albumGrade"></div>
             <p class="em-texto" id="albumNome" aria-live="polite"></p>

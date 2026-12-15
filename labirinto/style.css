@@ -205,3 +205,33 @@ body.com-barra .topo a.btn[href="index.html"] { display: none; }
 .vol input[type=range] { flex: 1; min-width: 0; height: 36px; accent-color: var(--destaque); }
 .vol output { font-weight: 800; min-width: 4.5em; text-align: right; }
 body[data-theme="noite"] .painel a:not(.btn) { color: #a9c3fb; }
+
+/* atalhos do labirinto: botões pequenos com ícone em cima */
+.atalhos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: min(100%, 520px); }
+.atalho { font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; padding: 6px 2px;
+    background: var(--cartao); color: var(--texto); border: 2px solid transparent; border-radius: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.atalho span { font-size: 1.45rem; line-height: 1.1; }
+.atalho small { font-size: .72rem; font-weight: 800; line-height: 1.1; text-align: center; }
+.atalho[aria-pressed="true"] { border-color: var(--destaque); }
+.atalho:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+/* álbum: um por vez, com setas */
+.album-nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.album-seta { min-width: 52px; min-height: 52px; padding: 0; font-size: 1.3rem; }
+.album-seta:disabled { opacity: .3; cursor: default; }
+.album-titulo { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; }
+.album-titulo strong { font-size: 1.2rem; }
+.album-titulo span { font-size: .8rem; opacity: .8; font-weight: 700; }
+.album-pontos { display: flex; justify-content: center; gap: 6px; margin: 4px 0; }
+.album-pontos .ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--rastro); }
+.album-pontos .ponto.completo { background: #3aa45b; }
+.album-pontos .ponto.atual { background: var(--destaque); transform: scale(1.4); }
+.fig-vazia { border: 2px dashed var(--rastro); background: transparent; }
+.fig-vazia small { font-size: .8rem; opacity: .9; }
+/* painel dos pais em seções */
+.painel details.sub { border-top: 1px solid var(--rastro); padding: 2px 0; }
+.painel details.sub > summary { font-weight: 800; padding: 12px 2px; min-height: 44px; cursor: pointer; list-style-position: outside; }
+.painel details.sub[open] > summary { color: var(--destaque); }
+body[data-theme="noite"] .painel details.sub[open] > summary { color: #a9c3fb; }
+.painel details.sub > :not(summary) { margin-left: 4px; }
+.grupo-titulo { width: 100%; margin: 8px 0 2px; font-size: .85rem; font-weight: 800; opacity: .85; }
