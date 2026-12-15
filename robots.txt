@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edgthiago.github.io/siteAutismo/sitemap.xml
