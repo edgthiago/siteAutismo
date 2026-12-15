@@ -11,15 +11,9 @@
     document.body.setAttribute('data-theme', t);
     if (jogo.menosMov) document.body.classList.add('menos-mov');
     var nome = String(jogo.nome || '').trim().split(' ')[0];
-    function estTrem() {
-        var a = jogo.avatar || 'trem-azul';
-        if (a.indexOf('trem:') !== 0) return null;
-        var id = a.slice(5), x = N.TRENS.filter(function (k) { return k.id === id; })[0];
-        return x ? x.est : null;
-    }
     (function () {
         var cv = document.createElement('canvas'); cv.width = cv.height = 152;
-        N.desenharTrem(cv.getContext('2d'), 76, 80, 130, 1, estTrem());
+        N.desenharPersonagem(cv.getContext('2d'), 76, 80, 130, 1, jogo.avatar);
         $('trem').src = cv.toDataURL();
     })();
 
@@ -111,9 +105,9 @@
         total = ms; fim = Date.now() + ms; pausado = false; meioAvisado = false; ultimoTexto = '';
         $('escolha').hidden = true; $('contando').hidden = false; $('btnPausar').textContent = '⏸️ Pausar';
         $('estacao').textContent = emojiDepois();
-        $('tAgora').textContent = st.depois ? 'Quando o trem chegar: ' + st.depois.toLowerCase() + '.' : 'Esperando o trem chegar…';
+        $('tAgora').textContent = st.depois ? 'Quando ' + N.quem(jogo.avatar) + ' chegar: ' + st.depois.toLowerCase() + '.' : 'Esperando ' + N.quem(jogo.avatar) + ' chegar…';
         clearInterval(laco); laco = setInterval(tique, 1000); tique(); manterTela(true);
-        falar(st.depois ? 'Quando o trem chegar, é ' + horaDe() + '.' : 'Vamos esperar o trem chegar.');
+        falar(st.depois ? 'Quando ' + N.quem(jogo.avatar) + ' chegar, é ' + horaDe() + '.' : 'Vamos esperar ' + N.quem(jogo.avatar) + ' chegar.');
     }
     function parar() { clearInterval(laco); laco = null; manterTela(false); $('contando').hidden = true; $('escolha').hidden = false; telaEscolha(); }
     function chegou() {
@@ -121,7 +115,7 @@
         $('chegouEmoji').textContent = emojiDepois();
         var txt = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (st.depois ? 'Agora é ' + horaDe() + '!' : 'Você esperou até o fim.');
         txt += N.textoPremio(N.ganharPremio());
-        $('chegouTexto').textContent = txt; $('chegou').hidden = false; $('btnOk').focus(); falar('O trem chegou! ' + txt);
+        $('chegouTexto').textContent = txt; $('chegou').hidden = false; $('btnOk').focus(); var q = N.quem(jogo.avatar); $('tChegou').textContent = q.charAt(0).toUpperCase() + q.slice(1) + ' chegou!'; falar($('tChegou').textContent + ' ' + txt);
     }
 
     $('btnComecar').addEventListener('click', function () { comecar(st.min * 60000); });

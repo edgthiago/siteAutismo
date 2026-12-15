@@ -13,11 +13,6 @@
         document.body.setAttribute('data-theme', t);
     })();
     var nome = String(jogo.nome || '').trim().split(' ')[0];
-    function estTrem() {
-        var a = jogo.avatar || 'trem-azul';
-        if (a.indexOf('trem:') === 0) { var id = a.slice(5); var t = N.TRENS.filter(function (x) { return x.id === id; })[0]; return t ? t.est : null; }
-        return null;
-    }
 
     // Páginas: [emojis da cena, frase]. Frases curtas, na primeira pessoa, tom calmo.
     var PRONTAS = [
@@ -115,7 +110,7 @@
         var emo = fim ? '⭐🎉' : (atual.paginas[pag][0] || '📖');
         var sp = document.createElement('span'); sp.className = 'h-e'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = emo; cena.appendChild(sp);
         var cv = document.createElement('canvas'); cv.width = cv.height = 168; cv.setAttribute('aria-hidden', 'true');
-        N.desenharTrem(cv.getContext('2d'), 84, 90, 140, 1, estTrem()); cena.appendChild(cv);
+        N.desenharPersonagem(cv.getContext('2d'), 84, 90, 140, 1, jogo.avatar); cena.appendChild(cv);
         var premio = '';
         if (fim && !premiou) { premiou = true; premio = N.textoPremio(N.ganharPremio()); }   // ler a história até o fim também vale estrela
         $('texto').textContent = fim ? 'Fim! ' + (nome ? 'Muito bem, ' + nome + '!' : 'Muito bem!') + premio : personalizar(atual.paginas[pag][1]);

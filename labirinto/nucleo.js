@@ -235,6 +235,19 @@
         }
         g.restore();
     }
+    /* Desenha o personagem que ele escolheu (urso ou trenzinho); outros personagens viram o trenzinho azul. */
+    function desenharPersonagem(g, cx, cy, tam, lado, avatar) {
+        avatar = String(avatar || 'trem-azul');
+        var id = avatar.slice(5), x;
+        if (avatar.indexOf('urso:') === 0 && (x = URSOS.filter(function (u) { return u.id === id; })[0])) return desenharUrso(g, cx, cy, tam, lado, x.est);
+        x = avatar.indexOf('trem:') === 0 ? TRENS.filter(function (t) { return t.id === id; })[0] : null;
+        desenharTrem(g, cx, cy, tam, lado, x ? x.est : null);
+    }
+    /* "o trem" / "o urso" / "a ursa", conforme o personagem escolhido (para as frases) */
+    function quem(avatar) {
+        avatar = String(avatar || ''); if (avatar.indexOf('urso:') !== 0) return 'o trem';
+        return avatar === 'urso:aviadora' ? 'a ursa' : 'o urso';
+    }
     var URSOS = [
         { id: 'explorador', nome: 'Urso Explorador', est: { acc: 'explorador' } },
         { id: 'aviadora', nome: 'Ursa Aviadora', est: { pelo: '#c68642', foc: '#f1d9b5', orelha: '#e0a878', acc: 'aviador' } },
@@ -327,5 +340,5 @@
     }
     function textoPremio(r) { return r ? ' Ganhou uma estrela ⭐ e figurinha nova no álbum! 🆕' : ''; }
     var raiz = typeof window !== 'undefined' ? window : globalThis;
-    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, URSOS: URSOS, desenharUrso: desenharUrso, dizer: dizer, ganharPremio: ganharPremio, textoPremio: textoPremio, vol: vol, atualizarVolume: atualizarVolume };
+    raiz.LabNucleo = { TRENS: TRENS, DIR: DIR, NIVEIS: NIVEIS, mulberry32: mulberry32, gerar: gerar, caminho: caminho, desenharTrem: desenharTrem, URSOS: URSOS, desenharUrso: desenharUrso, desenharPersonagem: desenharPersonagem, quem: quem, dizer: dizer, ganharPremio: ganharPremio, textoPremio: textoPremio, vol: vol, atualizarVolume: atualizarVolume };
 })();

@@ -37,12 +37,11 @@ window.LabTempo = (function () {
         box = document.createElement('div'); box.className = 'tempo'; box.setAttribute('role', 'img'); box.hidden = true;
         box.innerHTML = '<div class="tempo-trilho"><div class="tempo-cheio"></div><span class="tempo-trem" aria-hidden="true">🚂</span></div><span class="tempo-fim" aria-hidden="true">🏁</span>';
         cheio = box.querySelector('.tempo-cheio'); trem = box.querySelector('.tempo-trem');
-        var N = window.LabNucleo, a = cfg().avatar || 'trem-azul', est = null;
-        if (N && a.indexOf('trem:') === 0) { var x = N.TRENS.filter(function (k) { return k.id === a.slice(5); })[0]; est = x ? x.est : null; }
-        if (N && (est || a === 'trem-azul')) {
+        var N = window.LabNucleo, a = String(cfg().avatar || 'trem-azul');
+        if (N && (a === 'trem-azul' || /^(trem|urso):/.test(a))) {   // o mesmo personagem que ele escolheu
             var cv = document.createElement('canvas'); cv.width = cv.height = 64; cv.style.width = cv.style.height = '32px'; cv.style.display = 'block';
-            N.desenharTrem(cv.getContext('2d'), 32, 33.6, 55, 1, est); trem.textContent = ''; trem.appendChild(cv);
-        }
+            N.desenharPersonagem(cv.getContext('2d'), 32, 33.6, 55, 1, a); trem.textContent = ''; trem.appendChild(cv);
+        } else if (a) trem.textContent = a;
         antes.parentNode.insertBefore(box, antes.nextSibling);
     }
     function render() {
