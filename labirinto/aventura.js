@@ -20,28 +20,35 @@
     try { st = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
     if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
     st.fase = Math.max(1, Math.min(999, Math.floor(+st.fase) || 1));
-    st.sozinho = !!st.sozinho; st.alto = !!st.alto;
+    st.max = Math.max(0, Math.min(999, Math.floor(+st.max) || 0));
+    st.sozinho = !!st.sozinho; st.alto = !!st.alto; st.viu = !!st.viu;
+    st.contar = st.contar !== false;
     if (typeof st.urso !== 'string') st.urso = '';
+    if (!st.melhor || typeof st.melhor !== 'object' || Array.isArray(st.melhor)) st.melhor = {};
     function salvarSt() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
 
     function ursoAtual() {
         var id = st.urso || (String(jogo.avatar || '').indexOf('urso:') === 0 ? String(jogo.avatar).slice(5) : 'explorador');
-        return N.URSOS.filter(function (u) { return u.id === id; })[0] || N.URSOS[0];
+        return N.URSOS.filter(function (x) { return x.id === id; })[0] || N.URSOS[0];
     }
+    function oUrso() { return ursoAtual().nome.indexOf('Ursa') === 0 ? 'a ursa' : 'o urso'; }
 
     /* ---------- Cenários ---------- */
     var BIOMAS = [
-        { id: 'floresta', nome: 'Floresta 🌳', ceu: ['#a9dcff', '#eaf7ff'], topo: '#63b545', terra: '#8a5a3b', morro: '#9fd58a', deco: ['🌳', '🌲', '🌷', '🍄'], amigos: ['🐰', '🐿️', '🦋', '🦔'] },
-        { id: 'praia', nome: 'Praia 🏖️', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
-        { id: 'neve', nome: 'Neve ❄️', ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
-        { id: 'campo', nome: 'Campo 🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] }
+        { nome: 'Floresta', e: '🌳', ceu: ['#a9dcff', '#eaf7ff'], topo: '#63b545', terra: '#8a5a3b', morro: '#9fd58a', deco: ['🌳', '🌲', '🌷', '🍄'], amigos: ['🐰', '🐿️', '🦋', '🦔'] },
+        { nome: 'Praia', e: '🏖️', ceu: ['#8fd6ff', '#fff1cf'], topo: '#f0d27e', terra: '#cfa45c', morro: '#7cc7e8', deco: ['🌴', '🐚', '⛱️', '🌴'], amigos: ['🦀', '🐢', '🐦', '🦀'] },
+        { nome: 'Neve', e: '❄️', ceu: ['#cfe6ff', '#ffffff'], topo: '#ffffff', terra: '#8fa9c2', morro: '#e3eef8', deco: ['🌲', '⛄', '🌲', '❄️'], amigos: ['🐧', '🦊', '🐇', '🦉'] },
+        { nome: 'Campo', e: '🌻', ceu: ['#ffd9a8', '#fff6e3'], topo: '#86c94f', terra: '#a06b45', morro: '#b9de8a', deco: ['🌻', '🌼', '🌾', '🌻'], amigos: ['🐄', '🐑', '🐝', '🐓'] }
     ];
+    var NOMES = { '🐰': 'Coelho', '🐇': 'Coelho', '🐿️': 'Esquilo', '🦋': 'Borboleta', '🦔': 'Ouriço', '🦀': 'Caranguejo', '🐢': 'Tartaruga', '🐦': 'Passarinho',
+        '🐧': 'Pinguim', '🦊': 'Raposa', '🦉': 'Coruja', '🐄': 'Vaca', '🐑': 'Ovelha', '🐝': 'Abelha', '🐓': 'Galo' };
+    function bioma(n) { return BIOMAS[(n - 1) % BIOMAS.length]; }
 
     /* ---------- Fase (sempre a mesma para o mesmo número: dá para repetir) ---------- */
-    var F = null;   // { W, chao[], plats[], mel[], deco[], casa, bioma }
+    var F = null;
     function gerarFase(n) {
         var r = N.mulberry32(n * 7919 + 13), W = Math.min(34 + n * 6, 100);
-        var chao = [], h = 2, i, run = 0, plats = [], mel = [], deco = [];
+        var chao = [], h = 2, i, run = 0, plats = [], mel = [], deco = [], camas = [];
         for (i = 0; i < W; i++) {
             if (i >= 6 && i < W - 9 && run <= 0) {
                 var sobe = r() < (n === 1 ? 0.55 : 0.5) ? 1 : -1;
@@ -50,11 +57,14 @@
             }
             chao.push(h); run--;
         }
-        // trechos planos: plataformas de madeira e potes de mel
-        var ultimoMel = 3;
+        // trechos planos: plataformas de madeira, camas elásticas e potes de mel
+        var ultimoMel = 3, longe = function (i) { return !plats.some(function (p) { return i - p.x1 < 4; }) && !camas.some(function (c) { return i - c.x < 4; }); };
         for (i = 7; i < W - 7; i++) {
             var plano = chao[i - 1] === chao[i] && chao[i] === chao[i + 1] && chao[i + 1] === chao[i + 2];
-            if (n > 1 && plano && r() < 0.18 && !plats.some(function (p) { return i - p.x1 < 4; })) {
+            if (n > 2 && plano && chao[i] <= 2 && (r() < 0.14 || (!camas.length && i > 9)) && longe(i)) {
+                camas.push({ x: i + 0.5, mola: 0 }); mel.push({ x: i + 1.7, y: chao[i] + 3.2 }); ultimoMel = i + 1; i += 3; continue;
+            }
+            if (n > 1 && plano && r() < 0.18 && longe(i)) {
                 var p = { x0: i - 0.5, x1: i + 2.5, y: chao[i] + 1.6 };
                 plats.push(p); mel.push({ x: i + 1, y: p.y + 0.55 }); ultimoMel = i + 1; i += 3; continue;
             }
@@ -62,37 +72,38 @@
                 mel.push({ x: i + 0.5, y: chao[i] + (r() < 0.3 ? 1.5 : 0.55) }); ultimoMel = i;
             }
         }
-        var b = BIOMAS[(n - 1) % BIOMAS.length];
+        var b = bioma(n);
         for (i = 2; i < W - 6; i += 2 + Math.floor(r() * 3)) {
+            if (camas.some(function (c) { return Math.abs(c.x - i - 0.5) < 1; })) continue;
             var amigo = r() < 0.3;
-            deco.push({ x: i + 0.5, e: amigo ? b.amigos[Math.floor(r() * b.amigos.length)] : b.deco[Math.floor(r() * b.deco.length)], amigo: amigo, fase: r() * 6 });
+            deco.push({ x: i + 0.5, e: amigo ? b.amigos[Math.floor(r() * b.amigos.length)] : b.deco[Math.floor(r() * b.deco.length)], amigo: amigo, fase: r() * 6, salto: 0, balao: '', tBalao: 0, oi: false });
         }
         var nuvens = []; for (i = 0; i < 8; i++) nuvens.push({ x: r() * 40, y: 5.6 + r() * 1.6, s: 0.7 + r() * 0.6 });
-        return { W: W, chao: chao, plats: plats, mel: mel, deco: deco, nuvens: nuvens, casa: W - 4, bioma: b };
+        return { n: n, W: W, chao: chao, plats: plats, mel: mel, deco: deco, camas: camas, nuvens: nuvens, casa: W - 4, bioma: b };
     }
 
-    /* ---------- Estado do urso ---------- */
+    /* ---------- Estado ---------- */
     var G = 30, VEL = 4.2, MEIA = 0.32;
-    var u = { x: 2.5, y: 2, vy: 0, chao: true, lado: 1, andando: false, desde: 0 };
-    var pegos = 0, chegou = false, tCoiote = 0, tPulo = 0, parado = 0, avisouPulo = false, tempoJogo = 0, brilhos = [];
+    var u = { x: 2.5, y: 2, vy: 0, chao: true, lado: 1, andando: false };
+    var pegos = 0, chegou = false, tCoiote = 0, tPulo = 0, parado = 0, avisouPulo = false, tempoJogo = 0, brilhos = [], confete = [];
+    var tEntrada = -1, alfaUrso = 1, naCama = null, pulosCama = 0;
     var segura = { esq: false, dir: false }, passoTeclado = 0, passoLado = 1;
 
     function novo(proxima, repetir) {
         if (proxima) { st.fase++; salvarSt(); }
         F = gerarFase(st.fase);
         u = { x: 2.5, y: F.chao[2], vy: 0, chao: true, lado: 1, andando: false };
-        pegos = 0; chegou = false; parado = 0; brilhos = []; tempoJogo = 0;
-        F.mel.forEach(function (m) { m.pego = false; });
+        pegos = 0; chegou = false; parado = 0; brilhos = []; confete = []; tempoJogo = 0; tEntrada = -1; alfaUrso = 1; naCama = null; pulosCama = 0;
         $('fim').hidden = true; $('btnPular').classList.remove('chama');
-        $('hudFase').textContent = 'Fase ' + st.fase + ' · ' + F.bioma.nome;
+        $('hudFase').textContent = 'Fase ' + st.fase + ' ' + F.bioma.e;
         hud(); ajustar();
-        var t = 'Vamos levar ' + (ursoAtual().nome.indexOf('Ursa') === 0 ? 'a ursa' : 'o urso') + ' até a casinha! Pegue os potes de mel.';
-        $('msg').textContent = 'Leve o urso até a casinha 🏠 e pegue os potes de mel 🍯.';
-        falar(repetir ? 'Vamos de novo!' : t);
+        $('msg').textContent = 'Leve ' + oUrso() + ' até a casinha 🏠 e pegue os potes de mel 🍯.';
+        if ($('ajuda').hidden) falar(repetir ? 'Vamos de novo!' : 'Vamos levar ' + oUrso() + ' até a casinha! Pegue os potes de mel.');
     }
     function hud() {
         $('hudMel').textContent = '🍯 ' + pegos + ' de ' + F.mel.length;
-        $('barraCaminho').style.width = Math.max(0, Math.min(100, (u.x - 2.5) / (F.casa - 2.5) * 100)).toFixed(1) + '%';
+        var pc = Math.max(0, Math.min(100, (u.x - 2.5) / (F.casa - 2.5) * 100)).toFixed(1) + '%';
+        $('barraCaminho').style.width = pc; $('marcaUrso').style.left = pc;
     }
 
     /* ---------- Física simples em "quadradinhos" ---------- */
@@ -128,6 +139,14 @@
             if (y0 >= p.y - 0.001 && u.y <= p.y && u.x + MEIA > p.x0 && u.x - MEIA < p.x1) base = Math.max(base, p.y);
         });
         if (u.y <= base) { u.y = base; u.vy = 0; u.chao = true; } else u.chao = false;
+        // cama elástica: pula sozinho ao pisar (um pulo grande e um menor, depois para)
+        var cama = null;
+        if (u.chao) F.camas.forEach(function (c) { if (Math.abs(u.x - c.x) < 0.55 && Math.abs(u.y - F.chao[Math.floor(c.x)]) < 0.01) cama = c; });
+        if (cama && cama !== naCama && pulosCama < 2) {
+            u.vy = pulosCama ? 9 : 15; u.chao = false; pulosCama++; cama.mola = 0.3; molejo();
+        } else if (!cama && u.chao) pulosCama = 0;
+        if (u.chao) naCama = cama; else naCama = null;
+        F.camas.forEach(function (c) { c.mola = Math.max(0, c.mola - dt); });
         // ficou parado num degrau? mostra o botão de pular
         if (dir && !andou && u.chao) parado += dt; else parado = 0;
         if (parado > 1.2) {
@@ -139,27 +158,51 @@
             if (!m.pego && Math.abs(u.x - m.x) < 0.65 && Math.abs(u.y + 0.45 - m.y) < 0.8) {
                 m.pego = true; pegos++; plim();
                 if (!menosMov) brilhos.push({ x: m.x, y: m.y, t: 0 });
-                $('msg').textContent = pegos === F.mel.length ? 'Pegou todos os potes de mel! 🍯' : 'Mel! 🍯 ' + pegos + ' de ' + F.mel.length;
+                var todos = pegos === F.mel.length;
+                $('msg').textContent = todos ? 'Pegou todos os potes de mel! 🍯' : 'Mel! 🍯 ' + pegos + ' de ' + F.mel.length;
+                if (st.contar) falar(todos ? pegos + '! Todos os potes!' : String(pegos));
             }
         });
-        brilhos = brilhos.filter(function (b) { b.t += dt; return b.t < 0.7; });
+        // amigos dizem "oi" quando o urso passa
+        F.deco.forEach(function (d) {
+            if (d.amigo && !d.oi && Math.abs(u.x - d.x) < 1.1) { d.oi = true; cumprimentar(d, 'Oi!', false); }
+        });
         if (andou || !u.chao) hud();
-        if (u.x >= F.casa) terminar();
+        if (u.x >= F.casa) chegar();
+    }
+    function cumprimentar(d, txt, falarNome) {
+        d.balao = txt; d.tBalao = 1.8; d.salto = 0.5; piu();
+        if (falarNome) falar(txt);
+    }
+    function animar(dt) {
+        brilhos = brilhos.filter(function (b) { b.t += dt; return b.t < 0.7; });
+        confete = confete.filter(function (c) { c.t += dt; c.y -= c.v * dt; c.x += Math.sin(c.t * 3 + c.f) * 0.6 * dt; return c.t < 3; });
+        if (F) F.deco.forEach(function (d) { d.salto = Math.max(0, d.salto - dt); d.tBalao = Math.max(0, d.tBalao - dt); });
     }
 
-    function terminar() {
-        chegou = true; segura.esq = segura.dir = false;
-        $('btnPular').classList.remove('chama');
-        setTimeout(function () {
-            var r = N.ganharPremio();   // mesmo progresso dos labirintos (estrelas e álbum)
-            festa();
-            if (window.LabTempo && LabTempo.acabou()) { LabTempo.mostrarFim(falar); novo(true); return; }
-            var t = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Chegou na casinha. ' +
-                (pegos === F.mel.length ? 'Pegou todos os ' + pegos + ' potes de mel!' : 'Pegou ' + pegos + ' de ' + F.mel.length + ' potes de mel.');
-            $('fimTexto').textContent = t + N.textoPremio(r);
-            $('fim').hidden = false; $('btnProximo').focus();
-            falar('Chegou na casinha! ' + $('fimTexto').textContent);
-        }, 450);
+    /* ---------- Chegada: o urso entra na casinha ---------- */
+    function chegar() {
+        chegou = true; segura.esq = segura.dir = false; tEntrada = 0;
+        $('btnPular').classList.remove('chama'); festa();
+        if (!menosMov) for (var i = 0; i < 40; i++) confete.push({ x: camX + Math.random() * (cv.width / T), y: 8.5 + Math.random() * 2, v: 1.2 + Math.random() * 1.2, f: Math.random() * 6, t: 0, cor: ['#e74c3c', '#f1c40f', '#2ecc71', '#3498db', '#9b59b6'][i % 5] });
+    }
+    function entrar(dt) {
+        tEntrada += dt; u.lado = 1; u.andando = true;
+        if (u.x < F.casa + 1) u.x = Math.min(F.casa + 1, u.x + 2 * dt);
+        alfaUrso = Math.max(0, 1 - tEntrada / 0.9);
+        if (tEntrada >= 1) { tEntrada = -1; vitoria(); }
+    }
+    function vitoria() {
+        var r = N.ganharPremio();   // mesmo progresso dos labirintos (estrelas e álbum)
+        var todos = pegos === F.mel.length;
+        st.max = Math.max(st.max, st.fase); st.melhor[st.fase] = Math.max(+st.melhor[st.fase] || 0, pegos); salvarSt();
+        if (window.LabTempo && LabTempo.acabou()) { LabTempo.mostrarFim(falar); novo(true); return; }
+        $('fimIcone').textContent = todos ? '🍯' : '🏠';
+        $('tFim').textContent = todos ? 'Pegou todos os potes!' : 'Chegou na casinha!';
+        var t = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (todos ? 'Chegou na casinha com todos os ' + pegos + ' potes de mel! 🌟' : 'Chegou na casinha e pegou ' + pegos + ' de ' + F.mel.length + ' potes de mel.');
+        $('fimTexto').textContent = t + N.textoPremio(r);
+        $('fim').hidden = false; $('btnProximo').focus();
+        falar($('tFim').textContent + ' ' + $('fimTexto').textContent);
     }
 
     /* ---------- Desenho ---------- */
@@ -177,7 +220,16 @@
         });
         desenhar();
     }
-    function emoji(e, x, y, tam) { g.fillStyle = "#000"; g.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(e, x, y); }
+    function emoji(e, x, y, tam) { g.fillStyle = '#000'; g.font = Math.round(tam) + 'px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.fillText(e, x, y); }
+    function balao(txt, x, y) {
+        g.font = '800 ' + Math.round(T * 0.42) + 'px system-ui,sans-serif';
+        var w = g.measureText(txt).width + T * 0.5, h = T * 0.66, bx = x - w / 2, by = y - h;
+        g.fillStyle = '#fff'; g.strokeStyle = '#2b3a4a'; g.lineWidth = Math.max(2, T * 0.04);
+        g.beginPath(); if (g.roundRect) g.roundRect(bx, by, w, h, h / 2); else g.rect(bx, by, w, h);
+        g.moveTo(x - T * 0.12, by + h); g.lineTo(x, by + h + T * 0.18); g.lineTo(x + T * 0.12, by + h);
+        g.fill(); g.stroke();
+        g.fillStyle = '#1b2a3a'; g.textBaseline = 'middle'; g.fillText(txt, x, by + h / 2); g.textBaseline = 'alphabetic';
+    }
     function desenhar() {
         if (!F) return;
         var W = cv.width, H = cv.height, b = F.bioma, vis = W / T;
@@ -203,6 +255,7 @@
         F.deco.forEach(function (d) {
             if (d.x < c0 - 1 || d.x > c1 + 1) return;
             var pulinho = d.amigo && !menosMov ? Math.abs(Math.sin(tempoJogo * 2 + d.fase)) * T * 0.12 : 0;
+            if (d.salto > 0) pulinho += Math.sin(d.salto / 0.5 * Math.PI) * T * 0.45;
             emoji(d.e, sx(d.x), sy(F.chao[Math.floor(d.x)]) - pulinho + T * 0.08, d.amigo ? T * 0.75 : T * 1.15);
         });
         // casinha
@@ -216,6 +269,14 @@
             g.fillStyle = b.topo; g.fillRect(Math.floor(x), y, Math.ceil(T) + 1, T * 0.24);
             g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(Math.floor(x), y + T * 0.24, Math.ceil(T) + 1, T * 0.06);
         }
+        // camas elásticas (listradas, afundam um pouco quando o urso pula)
+        F.camas.forEach(function (cm) {
+            if (cm.x < c0 - 1 || cm.x > c1 + 1) return;
+            var x = sx(cm.x - 0.6), y = sy(F.chao[Math.floor(cm.x)]), w = 1.2 * T, af = cm.mola > 0 ? T * 0.12 * (cm.mola / 0.3) : 0;
+            for (var k = 0; k < 6; k++) { g.fillStyle = k % 2 ? '#ffffff' : '#e53935'; g.fillRect(x + k * w / 6, y + af, w / 6 + 0.5, T * 0.2); }
+            g.fillStyle = '#455a64'; g.fillRect(x - T * 0.06, y - T * 0.04, T * 0.1, T * 0.34); g.fillRect(x + w - T * 0.04, y - T * 0.04, T * 0.1, T * 0.34);
+            g.globalAlpha = menosMov ? 0.7 : 0.55 + 0.25 * Math.sin(tempoJogo * 3); emoji('⬆️', sx(cm.x), y - T * 0.25, T * 0.45); g.globalAlpha = 1;
+        });
         // plataformas de madeira
         F.plats.forEach(function (p) {
             var x = sx(p.x0), y = sy(p.y), w = (p.x1 - p.x0) * T;
@@ -232,19 +293,31 @@
         brilhos.forEach(function (bb) { g.globalAlpha = 1 - bb.t / 0.7; emoji('✨', sx(bb.x), sy(bb.y + bb.t * 1.2) + T * 0.3, T * 0.6); g.globalAlpha = 1; });
         // urso
         var img = ursoImg[u.lado] || ursoImg[1];
-        if (img) {
+        if (img && alfaUrso > 0) {
             var bob = (u.andando && !menosMov) ? Math.abs(Math.sin(tempoJogo * 14)) * T * 0.07 : 0;
+            g.globalAlpha = alfaUrso;
             g.drawImage(img, sx(u.x) - img.width / 2, sy(u.y) - img.height - bob + T * 0.02);
+            g.globalAlpha = 1;
         }
+        // balões dos amigos
+        F.deco.forEach(function (d) {
+            if (d.tBalao > 0 && d.x > c0 - 1 && d.x < c1 + 1) { g.globalAlpha = Math.min(1, d.tBalao / 0.3); balao(d.balao, sx(d.x), sy(F.chao[Math.floor(d.x)] + 1.05)); g.globalAlpha = 1; }
+        });
+        // confete da chegada
+        confete.forEach(function (cf) { g.fillStyle = cf.cor; g.save(); g.translate(sx(cf.x), sy(cf.y)); g.rotate(cf.t * 4 + cf.f); g.fillRect(-T * 0.08, -T * 0.04, T * 0.16, T * 0.08); g.restore(); });
         if (noite) { g.fillStyle = 'rgba(12,22,52,.32)'; g.fillRect(0, 0, W, H); }
     }
 
-    /* ---------- Laço do jogo ---------- */
+    /* ---------- Laço do jogo (para quando há uma janela aberta) ---------- */
     var ultimo = 0;
+    function janelaAberta() { return !!document.querySelector('.sobreposicao:not([hidden])'); }
     function quadro(t) {
         var dt = ultimo ? Math.min((t - ultimo) / 1000, 1 / 30) : 0; ultimo = t;
-        var tempoFim = $('tempoFim');
-        if (F && !chegou && $('fim').hidden && !(tempoFim && !tempoFim.hidden) && dt > 0) passo(dt);
+        if (F && dt > 0) {
+            if (tEntrada >= 0) { tempoJogo += dt; entrar(dt); }
+            else if (!chegou && !janelaAberta()) passo(dt);
+            animar(dt);
+        }
         desenhar();
         requestAnimationFrame(quadro);
     }
@@ -265,10 +338,18 @@
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { bp.addEventListener(ev, function () { bp.classList.remove('ativo'); }); });
     bp.addEventListener('click', function (e) { if (e.detail === 0) pedirPulo(); });
     bp.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    cv.addEventListener('pointerdown', function (e) { e.preventDefault(); pedirPulo(); });
+    // tocar num bichinho: ele pula e diz o nome; tocar em outro lugar: o urso pula
+    cv.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); ac();
+        if (!F) return;
+        var r = cv.getBoundingClientRect(), wx = (e.clientX - r.left) * dpr / T + camX, wy = (cv.height - (e.clientY - r.top) * dpr) / T;
+        var amigo = F.deco.filter(function (d) { var hy = F.chao[Math.floor(d.x)]; return d.amigo && Math.abs(wx - d.x) < 0.8 && wy > hy - 0.3 && wy < hy + 1.4; })[0];
+        if (amigo) cumprimentar(amigo, NOMES[amigo.e] || 'Oi!', true); else pedirPulo();
+    });
     function emCampo(e) { var tg = e.target; return tg && (tg.tagName === 'INPUT' || tg.tagName === 'SUMMARY' || tg.tagName === 'A' || (tg.tagName === 'BUTTON' && !tg.classList.contains('av-botao'))); }
     document.addEventListener('keydown', function (e) {
-        if (emCampo(e) || !$('fim').hidden) return;
+        if (e.key === 'Escape') { if (!$('mapa').hidden) fecharMapa(); else if (!$('ajuda').hidden) fecharAjuda(); return; }
+        if (emCampo(e) || janelaAberta()) return;
         if (e.key === 'ArrowRight') { segura.dir = true; e.preventDefault(); }
         else if (e.key === 'ArrowLeft') { segura.esq = true; e.preventDefault(); }
         else if (e.key === 'ArrowUp' || (e.key === ' ' && !(e.target && e.target.classList && e.target.classList.contains('av-botao')))) { if (!e.repeat) pedirPulo(); e.preventDefault(); }
@@ -284,11 +365,43 @@
     $('btnProximo').addEventListener('click', function () { novo(true); });
     $('btnDeNovo').addEventListener('click', function () { novo(false, true); });
 
+    /* ---------- Como jogar (aparece na primeira vez) ---------- */
+    function abrirAjuda() {
+        $('passoAndar').textContent = st.sozinho ? 'O urso anda sozinho' : 'Segure ▶ para andar';
+        $('ajuda').hidden = false; $('btnVamos').focus();
+    }
+    function fecharAjuda() {
+        ac(); $('ajuda').hidden = true; st.viu = true; salvarSt(); ultimo = 0;
+        falar('Vamos levar ' + oUrso() + ' até a casinha! Pegue os potes de mel.');
+    }
+    $('btnVamos').addEventListener('click', fecharAjuda);
+    $('btnComoJogar').addEventListener('click', abrirAjuda);
+
+    /* ---------- Mapa das fases ---------- */
+    function abrirMapa() {
+        var lista = $('listaFases'), ate = Math.max(st.max + 1, st.fase); lista.innerHTML = '';
+        for (var n = 1; n <= ate; n++) (function (n) {
+            var b = document.createElement('button'), total = gerarFase(n).mel.length, m = +st.melhor[n] || 0, feita = n <= st.max && st.melhor[n] !== undefined;
+            b.type = 'button'; b.className = 'av-fase' + (n === st.fase ? ' atual' : '') + (feita ? ' feita' : '');
+            b.innerHTML = '<span class="av-fase-e" aria-hidden="true">' + bioma(n).e + '</span><strong>' + n + '</strong><small>' +
+                (feita ? '🍯 ' + m + '/' + total + (m === total ? ' 🌟' : '') : 'Nova') + '</small>';
+            b.setAttribute('aria-label', 'Fase ' + n + ', ' + bioma(n).nome + (feita ? ', pegou ' + m + ' de ' + total + ' potes de mel' : ', nova'));
+            b.addEventListener('click', function () { st.fase = n; salvarSt(); fecharMapa(); novo(false); });
+            lista.appendChild(b);
+        })(n);
+        $('mapa').hidden = false;
+        var atual = lista.querySelector('.atual'); if (atual) { atual.focus(); atual.scrollIntoView({ block: 'nearest' }); }
+    }
+    function fecharMapa() { $('mapa').hidden = true; ultimo = 0; $('btnMapa').focus(); }
+    $('btnMapa').addEventListener('click', abrirMapa);
+    $('btnFecharMapa').addEventListener('click', fecharMapa);
+
     /* ---------- Opções ---------- */
     function aplicarSozinho() { document.body.classList.toggle('sozinho', st.sozinho); }
-    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; aplicarSozinho();
+    $('optSozinho').checked = st.sozinho; $('optAlto').checked = st.alto; $('optContar').checked = st.contar; aplicarSozinho();
     $('optSozinho').addEventListener('change', function () { st.sozinho = this.checked; salvarSt(); aplicarSozinho(); });
     $('optAlto').addEventListener('change', function () { st.alto = this.checked; salvarSt(); });
+    $('optContar').addEventListener('change', function () { st.contar = this.checked; salvarSt(); });
     function ursos() {
         var gr = $('grupoUrso'), atual = ursoAtual().id; gr.innerHTML = '';
         N.URSOS.forEach(function (x) {
@@ -297,7 +410,7 @@
             N.desenharUrso(c.getContext('2d'), 40, 43, 68, 1, x.est);
             b.appendChild(c); b.appendChild(document.createTextNode(x.nome));
             b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', x.id === atual); b.setAttribute('aria-pressed', x.id === atual);
-            b.addEventListener('click', function () { st.urso = x.id; salvarSt(); ursos(); ajustar(); });
+            b.addEventListener('click', function () { st.urso = x.id; salvarSt(); ursos(); ajustar(); $('msg').textContent = 'Leve ' + oUrso() + ' até a casinha 🏠 e pegue os potes de mel 🍯.'; });
             gr.appendChild(b);
         });
     }
@@ -311,11 +424,17 @@
         gn.gain.setValueAtTime(0, t0); gn.gain.linearRampToValueAtTime(v || 0.05, t0 + 0.02); gn.gain.linearRampToValueAtTime(0, t0 + d);
         o.connect(gn); gn.connect(ctx.destination); o.start(t0); o.stop(t0 + d + 0.02);
     }
-    function boing() { if (!jogo.som || !ac()) return; try { nota(260, ctx.currentTime, 0.14, 0.03, 430); } catch (e) {} }
-    function plim() { if (!jogo.som || !ac()) return; try { nota(880, ctx.currentTime, 0.12, 0.04); nota(1175, ctx.currentTime + 0.09, 0.16, 0.04); } catch (e) {} }
-    function festa() { if (!jogo.som || !ac()) return; try { [660, 784, 988].forEach(function (f, i) { nota(f, ctx.currentTime + i * 0.18, 0.2); }); } catch (e) {} }
+    function som(fn) { if (!jogo.som || !ac()) return; try { fn(ctx.currentTime); } catch (e) {} }
+    function boing() { som(function (t) { nota(260, t, 0.14, 0.03, 430); }); }
+    function molejo() { som(function (t) { nota(180, t, 0.25, 0.04, 520); }); }
+    function plim() { som(function (t) { nota(880, t, 0.12, 0.04); nota(1175, t + 0.09, 0.16, 0.04); }); }
+    function piu() { som(function (t) { nota(1320, t, 0.07, 0.02); nota(1560, t + 0.08, 0.07, 0.02); }); }
+    function festa() { som(function (t) { [660, 784, 988, 1320].forEach(function (f, i) { nota(f, t + i * 0.16, 0.2); }); }); }
     function falar(txt) { if (!jogo.voz || !window.speechSynthesis) return; N.dizer(txt); }
 
-    ursos(); novo(false); requestAnimationFrame(quadro);
-    if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return $('fim').hidden && !chegou; }, aviso: function (t) { $('msg').textContent = t; } });
+    if (/[?&]teste\b/.test(location.search)) window.avTeste = { fase: function () { return F; }, urso: function () { return u; }, cam: function () { return { camX: camX, T: T, dpr: dpr }; } };
+    ursos();
+    if (!st.viu) abrirAjuda();
+    novo(false); requestAnimationFrame(quadro);
+    if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return !janelaAberta() && !chegou; }, aviso: function (t) { $('msg').textContent = t; } });
 })();
