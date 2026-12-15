@@ -1,7 +1,7 @@
 /* Registra o modo offline e mantém o aplicativo atualizado. */
 (function () {
     'use strict';
-    var VERSAO_APP = 16;   // mesmo número de sw.js
+    var VERSAO_APP = 17;   // mesmo número de sw.js
     var abriu = Date.now();
     function el(id) { return document.getElementById(id); }
 
