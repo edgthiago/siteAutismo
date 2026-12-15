@@ -166,8 +166,10 @@
     ];
 
     /* Ursos aventureiros: personagens originais (desenho próprio, sem marcas de outros jogos). */
-    function desenharUrso(g, cx, cy, tam, lado, est) {
-        est = est || {};
+    /* pose (opcional, para animar): { passo: -1..1, bracos: 'cima' | 'tchau', aceno: -1..1, olhos: 'fechados', boca: 'aberta' } */
+    function desenharUrso(g, cx, cy, tam, lado, est, pose) {
+        est = est || {}; pose = pose || {};
+        var ps = +pose.passo || 0;
         var pelo = est.pelo || '#8d5a3b', foc = est.foc || '#e2c29f', orelha = est.orelha || '#c98b6b', escuro = '#2b1d14';
         g.save(); g.translate(cx, cy); g.scale(tam * (lado || 1), tam); g.lineJoin = 'round'; g.lineCap = 'round';
         var contorno = est.contorno || null;   // ursos claros ganham uma linha suave para não sumir no fundo branco
@@ -180,11 +182,14 @@
         // capacete de astronauta fica atrás de tudo (bolha)
         if (acc === 'astronauta') { circ(0, -0.15, 0.39, 'rgba(180,220,255,.35)'); }
         // corpo
-        elip(-0.27, 0.4, 0.11, 0.07, pelo); elip(0.27, 0.4, 0.11, 0.07, pelo);                       // pés
+        elip(-0.27 + 0.05 * ps, 0.4 - 0.06 * Math.max(0, ps), 0.11, 0.07, pelo); elip(0.27 + 0.05 * ps, 0.4 - 0.06 * Math.max(0, -ps), 0.11, 0.07, pelo);   // pés
         var roupa = acc === 'astronauta' ? '#eceff1' : pelo;
         elip(0, 0.24, 0.27, 0.22, roupa);                                                                // barriga
         if (acc !== 'astronauta') elip(0, 0.27, 0.16, 0.14, foc); else { circ(0, 0.24, 0.07, '#e53935'); circ(0, 0.24, 0.035, '#ffeb3b'); }
-        elip(-0.28, 0.18, 0.08, 0.12, roupa); elip(0.28, 0.18, 0.08, 0.12, roupa);                      // braços
+        function braco(x, y, ang) { g.save(); g.translate(x, y); g.rotate(ang); elip(0, 0.08, 0.08, 0.12, roupa); g.restore(); }
+        if (pose.bracos === 'cima') { braco(-0.3, 0.06, 2.4); braco(0.3, 0.06, -2.4); }                  // braços
+        else if (pose.bracos === 'tchau') { braco(-0.28, 0.1, 0.05); braco(0.3, 0.06, -2.6 + 0.35 * (+pose.aceno || 0)); }
+        else { braco(-0.28, 0.1 + 0.03 * ps, 0.12 * ps); braco(0.28, 0.1 - 0.03 * ps, 0.12 * ps); }
         if (acc === 'explorador') {                                                                      // alças da mochila
             g.strokeStyle = '#5d4037'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(-0.16, 0.06); g.lineTo(-0.14, 0.38); g.moveTo(0.16, 0.06); g.lineTo(0.14, 0.38); g.stroke();
         }
@@ -195,12 +200,18 @@
         circ(0, -0.14, 0.3, pelo);
         if (est.manchas) { elip(-0.11, -0.17, 0.075, 0.09, '#222'); elip(0.11, -0.17, 0.075, 0.09, '#222'); }
         elip(0, -0.04, 0.14, 0.105, foc);                                                                 // focinho
-        circ(-0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro); circ(0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro);
-        circ(-0.11, -0.17, 0.02, est.manchas ? escuro : escuro); circ(0.11, -0.17, 0.02, escuro);
-        circ(-0.1, -0.185, 0.012, '#fff'); circ(0.12, -0.185, 0.012, '#fff');
+        if (pose.olhos === 'fechados') {
+            g.strokeStyle = est.manchas ? '#fff' : escuro; g.lineWidth = 0.022;
+            g.beginPath(); g.arc(-0.11, -0.18, 0.035, 0.3, Math.PI - 0.3); g.stroke(); g.beginPath(); g.arc(0.11, -0.18, 0.035, 0.3, Math.PI - 0.3); g.stroke();
+        } else {
+            circ(-0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro); circ(0.11, -0.17, 0.038, est.manchas ? '#fff' : escuro);
+            circ(-0.11, -0.17, 0.02, escuro); circ(0.11, -0.17, 0.02, escuro);
+            circ(-0.1, -0.185, 0.012, '#fff'); circ(0.12, -0.185, 0.012, '#fff');
+        }
         elip(0, -0.08, 0.055, 0.038, escuro);                                                             // nariz
         g.strokeStyle = escuro; g.lineWidth = 0.02; g.beginPath(); g.moveTo(0, -0.045); g.lineTo(0, -0.02); g.stroke();   // sorriso
-        g.beginPath(); g.arc(0, -0.05, 0.06, 0.35, Math.PI - 0.35); g.stroke();
+        if (pose.boca === 'aberta') { g.fillStyle = '#8e2b2b'; g.beginPath(); g.arc(0, -0.035, 0.055, 0, Math.PI); g.closePath(); g.fill(); g.fillStyle = '#ff8a80'; g.beginPath(); g.ellipse(0, 0.0, 0.03, 0.014, 0, 0, 7); g.fill(); }
+        else { g.beginPath(); g.arc(0, -0.05, 0.06, 0.35, Math.PI - 0.35); g.stroke(); }
         circ(-0.2, -0.06, 0.04, 'rgba(255,120,140,.45)'); circ(0.2, -0.06, 0.04, 'rgba(255,120,140,.45)'); // bochechas
         // acessórios
         var c = est.cor || '#e53935';
