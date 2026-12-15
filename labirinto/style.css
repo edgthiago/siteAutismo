@@ -152,3 +152,5 @@ label.btn { display:inline-flex; align-items:center; cursor:pointer; }
 body[data-theme="noite"] .aba.ativa { color: #10192b; }
 .fig span canvas { display:block; margin: 0 auto; }
 .vit-fig canvas { vertical-align: middle; }
+.aviso-novo { display: block; margin: 0 auto 8px; }
+.aviso-novo[hidden] { display: none; }
