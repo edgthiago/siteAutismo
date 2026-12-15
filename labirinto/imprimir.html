@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labirintos para imprimir</title>
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="imprimir.css">
+</head>
+<body data-theme="mar">
+    <main class="nao-imprimir controles">
+        <h1>🖨️ Labirintos para imprimir</h1>
+        <p class="dica">Folhas A4 com o trenzinho no começo e a estação no fim. Ele desenha o caminho com o dedo, lápis ou giz de cera. Cada labirinto tem um número: o mesmo número, no mesmo tamanho, é igual ao do jogo.</p>
+
+        <section class="painel">
+            <h2>Tamanho</h2>
+            <div class="grupo" id="grupoTam" role="radiogroup" aria-label="Tamanho"></div>
+            <h2>Labirintos por folha</h2>
+            <div class="grupo" id="grupoPorFolha" role="radiogroup" aria-label="Labirintos por folha"></div>
+            <h2>Quantas folhas</h2>
+            <div class="grupo" id="grupoFolhas" role="radiogroup" aria-label="Quantas folhas"></div>
+            <h2>Opções</h2>
+            <label class="opcao"><input type="checkbox" id="optVoltas"> Caminhos com voltas (menos becos sem saída)</label>
+            <label class="opcao"><input type="checkbox" id="optResp"> Incluir folha de respostas</label>
+            <label class="opcao"><input type="checkbox" id="optCor" checked> Paredes coloridas (desmarque para economizar tinta)</label>
+            <h2><label for="campoNome">Nome na folha (opcional)</label></h2>
+            <input type="text" id="campoNome" class="campo" maxlength="30" placeholder="Deixe vazio para escrever à mão">
+        </section>
+
+        <div class="acoes">
+            <button class="btn" id="btnOutros">🔄 Outros labirintos</button>
+            <button class="btn principal" id="btnImprimir">🖨️ Imprimir</button>
+        </div>
+        <p class="voltar"><a href="index.html">← Voltar ao jogo</a></p>
+        <h2 class="previa-t">Prévia</h2>
+    </main>
+
+    <div id="folhas"></div>
+
+    <script src="nucleo.js"></script>
+    <script src="imprimir.js"></script>
+</body>
+</html>
