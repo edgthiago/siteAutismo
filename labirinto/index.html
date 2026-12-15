@@ -81,6 +81,10 @@
             </div>
             <p class="dica" id="dicaInstalar">Para abrir com um toque, sem barras do navegador e sem internet: no menu do navegador, escolha <strong>Adicionar à tela inicial</strong> (no iPhone: botão Compartilhar → <strong>Adicionar à Tela de Início</strong>).</p>
             <p class="dica" id="statusOffline" hidden>✅ Pronto para usar sem internet.</p>
+            <h3>Sua voz</h3>
+            <p class="dica">Grave frases curtas (até 6 segundos). O jogo toca a sua voz nesses momentos. A gravação fica só neste aparelho.</p>
+            <div id="listaVozes"></div>
+            <label class="opcao"><input type="checkbox" id="optMinhaVoz" checked> Usar minha voz gravada</label>
             <h3>Rotina “Primeiro… Depois…”</h3>
             <label class="opcao"><input type="checkbox" id="optRotina"> Mostrar a rotina na tela</label>
             <p class="dica">Primeiro quantos labirintos?</p>
@@ -100,7 +104,9 @@
             <label class="opcao"><input type="checkbox" id="optBotoes"> Mostrar botões de direção</label>
             <h3>Dicas</h3>
             <ul class="notas">
-                <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas com o dedo. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
+                <li>Para 4 anos, comece no <em>Mini</em>: ele só precisa seguir as bolinhas. Quando ficar fácil, tire as bolinhas ou suba o tamanho.</li>
+                <li>Como jogar: tocar ao lado do trem faz ele andar até a próxima curva ou cruzamento; ali a criança escolhe o caminho. Também dá para arrastar o dedo pelo caminho.</li>
+                <li>O trem ganha vagões coloridos com 5, 15 e 30 estrelas — um prêmio que ele vê dentro do jogo.</li>
                 <li>Sessões curtas de 5 a 10 minutos, de preferência junto com você. Comente: “Vamos pra cima! Agora pra direita!”</li>
                 <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
                 <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se ele gostar de repetição.</li>
@@ -111,6 +117,7 @@
             <ul class="dias" id="listaDias"></ul>
             <h3>Como ele disse que estava</h3>
             <ul class="dias" id="listaEmocoes"></ul>
+            <p class="info" id="vagoesInfo"></p>
             <p class="info">Labirintos completados: <strong id="statTotal">0</strong>
                <button class="btn pequeno" id="btnZerar">Zerar progresso</button></p>
         </details>

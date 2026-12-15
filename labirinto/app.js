@@ -44,7 +44,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -99,7 +99,10 @@
 
     /* ---------- Jogo ---------- */
     var L = { n: 3, g: [], seed: 1, pos: 0, meta: 0, visitados: {}, trilhos: [], ajuda: true, fim: false, nivel: NIVEIS[1] };
-    var anim = null, px = 0, py = 0, fila = [];        // posição desenhada (em células, fracionária)
+    var anim = null, animT = 1, px = 0, py = 0, fila = [];
+    var VAGOES = [5, 15, 30];   // estrelas necessárias para cada vagão
+    var CORES_VAGAO = ['#e74c3c', '#f1c40f', '#2ecc71'];
+    function numVagoes(est) { return VAGOES.filter(function (v) { return est >= v; }).length; }        // posição desenhada (em células, fracionária)
 
     function nivelAtual() { return NIVEIS.filter(function (x) { return x.id === salvo.nivel; })[0] || NIVEIS[0]; }
 
@@ -111,7 +114,7 @@
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
         colocarPassageiros(); renderRotina();
-        msg((nome() ? 'Vamos, ' + nome() + '! ' : '') + 'Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '. Siga as bolinhas!');
+        msg((nome() ? 'Vamos, ' + nome() + '! ' : '') + 'Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '.' + (L.ajuda ? ' Siga as bolinhas!' : ''), tocarVoz('inicio') ? false : undefined);
         salvar(); desenhar();
     }
     function depoisAtual() { return DEPOIS.filter(function (d) { return d.id === salvo.rotina.depois; })[0] || DEPOIS[0]; }
@@ -161,7 +164,28 @@
         g.strokeStyle = '#1b2733'; g.lineWidth = 0.022; g.beginPath(); g.arc(0.36, 0.03, 0.08, 0.25, Math.PI - 0.25); g.stroke();
         g.restore();
     }
-    function msg(t) { $('mensagem').textContent = t; falar(t); }
+    function desenharVagao(g, cx, cy, tam, cor) {
+        g.save(); g.translate(cx, cy); g.scale(tam, tam);
+        function ret(x, y, w, h, r, c) { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); }
+        function circ(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+        ret(-0.42, -0.3, 0.84, 0.52, 0.08, cor);
+        ret(-0.46, -0.36, 0.92, 0.09, 0.04, '#34495e');
+        ret(-0.32, -0.2, 0.22, 0.18, 0.04, '#e8f4ff'); ret(0.1, -0.2, 0.22, 0.18, 0.04, '#e8f4ff');
+        [-0.22, 0.22].forEach(function (x) { circ(x, 0.27, 0.11, '#2b3a4a'); circ(x, 0.27, 0.04, '#f1c40f'); });
+        g.restore();
+    }
+    function desenharVagoes(c) {
+        var nv = ehTrem() ? numVagoes(salvo.estrelas) : 0; if (!nv) return;
+        var n = L.n, agora = caminho(0, L.pos), antes = anim ? caminho(0, anim.c0) : agora, t = anim ? animT : 1;
+        for (var i = nv - 1; i >= 0; i--) {
+            var b = agora[agora.length - 2 - i]; if (b === undefined) continue;
+            var a = antes[antes.length - 2 - i]; if (a === undefined) a = b;
+            var x = ((a % n) + ((b % n) - (a % n)) * t + 0.5) * c, y = ((a / n | 0) + ((b / n | 0) - (a / n | 0)) * t + 0.5) * c;
+            if (salvo.avatar === 'trem-azul') desenharVagao(ctx, x, y, c * 0.62, CORES_VAGAO[i]);
+            else { var fs = c * 0.5; ctx.font = fs + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; ctx.fillText('🚃', x, y + fs * 0.06); }
+        }
+    }
+    function msg(t, fala) { $('mensagem').textContent = t; if (fala !== false) falar(fala || t); }
     function falar(t) {
         if (!salvo.voz || !window.speechSynthesis) return;
         try {
@@ -181,7 +205,7 @@
         tom(300 + (L.pos % 5) * 40, 0.05, 0.03);
         if (salvo.menosMov) { px = nx; py = ny; chegou(); desenhar(); proximo(); }
         else {
-            anim = { x0: x, y0: y, x1: nx, y1: ny, t0: performance.now(), dur: 110 };
+            anim = { x0: x, y0: y, x1: nx, y1: ny, c0: y * n + x, t0: performance.now(), dur: 110 };
             requestAnimationFrame(passo);
         }
         return true;
@@ -189,11 +213,11 @@
     function proximo() { if (fila.length && !L.fim) mover(fila.shift()); }
     function passo(agora) {
         if (!anim) return;
-        var t = Math.min(1, (agora - anim.t0) / anim.dur);
+        var t = Math.min(1, (agora - anim.t0) / anim.dur); animT = t;
         px = anim.x0 + (anim.x1 - anim.x0) * t; py = anim.y0 + (anim.y1 - anim.y0) * t;
         desenhar();
         if (t < 1) requestAnimationFrame(passo);
-        else { anim = null; chegou(); desenhar(); proximo(); }
+        else { anim = null; animT = 1; chegou(); desenhar(); proximo(); }
     }
     function chegou() {
         if (L.pass && L.pass[L.pos]) {
@@ -202,18 +226,22 @@
         }
         if (L.pos !== L.meta) return;
         L.fim = true;
+        var vagoesAntes = numVagoes(salvo.estrelas);
         salvo.estrelas++; salvo.concluidos++;
+        var ganhouVagao = numVagoes(salvo.estrelas) > vagoesAntes;
         salvo.porNivel[L.nivel.id] = (salvo.porNivel[L.nivel.id] || 0) + 1;
         var dia = hoje(); salvo.dias[dia] = (salvo.dias[dia] || 0) + 1;
         Object.keys(salvo.dias).sort().slice(0, -14).forEach(function (k) { delete salvo.dias[k]; });
         var ro = salvo.rotina, rotinaCompleta = false;
         if (ro.ativa) { feitosSessao++; rotinaCompleta = feitosSessao >= ro.total; renderRotina(); }
         salvar(); atualizarStats();
+        $('vagoesInfo').textContent = vagoesTexto();
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
         $('vitEmoji').textContent = salvo.meta;
         $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
         var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
-        if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + ' passageiros.';
+        if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
+        if (ganhouVagao && ehTrem()) texto += ' 🎁 O trem ganhou um vagão novo!';
         if (rotinaCompleta) {
             var dp = depoisAtual();
             $('vitEmoji').textContent = dp.e;
@@ -226,7 +254,9 @@
         var mostraFoto = salvo.foto && (rotinaCompleta || (!ro.ativa && salvo.concluidos % 3 === 0));
         $('vitFoto').hidden = !mostraFoto; if (mostraFoto) $('vitFoto').src = salvo.foto;
         rotinaFim = rotinaCompleta;
-        msg($('vitoria').querySelector('h2').textContent + ' ' + texto);
+        var titulo = $('vitoria').querySelector('h2').textContent;
+        var tocou = tocarVoz(rotinaCompleta ? 'fim' : 'vitoria');
+        msg(titulo, tocou ? false : titulo + ' ' + texto);
         melodia();
         setTimeout(function () { $('vitoria').hidden = false; (rotinaCompleta ? $('vitFim') : $('vitProximo')).focus(); }, salvo.menosMov ? 0 : 350);
     }
@@ -317,6 +347,7 @@
             var pe = c * 0.5; ctx.font = pe + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
             for (var pk in L.pass) ctx.fillText(L.pass[pk], (pk % n + 0.5) * c, ((pk / n | 0) + 0.5) * c + pe * 0.06);
         }
+        desenharVagoes(c);
         // personagem
         var ps = c * 0.68;
         if (salvo.avatar === 'trem-azul') desenharTrem(ctx, (px + 0.5) * c, (py + 0.5) * c, c * 0.85, olhando);
@@ -341,27 +372,62 @@
     });
 
     // arrastar o dedo/mouse pelo labirinto
-    var arrastando = false;
+    function pontoEmCelulas(e) {
+        var r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) / r.width * L.n, y: (e.clientY - r.top) / r.height * L.n };
+    }
     function celulaDoPonteiro(e) {
-        var r = canvas.getBoundingClientRect(), n = L.n;
-        var x = Math.floor((e.clientX - r.left) / r.width * n), y = Math.floor((e.clientY - r.top) / r.height * n);
+        var p = pontoEmCelulas(e), n = L.n, x = Math.floor(p.x), y = Math.floor(p.y);
         return (x < 0 || y < 0 || x >= n || y >= n) ? -1 : y * n + x;
     }
-    function seguir(e) {
-        if (!arrastando || L.fim) return;
-        var alvo = celulaDoPonteiro(e); if (alvo < 0 || alvo === L.pos) return;
-        var cam = caminho(L.pos, alvo);
-        if (cam.length < 2 || cam.length > 9) return;   // toque/arraste: anda sozinho até o ponto
-        var n = L.n, passos = [];
-        for (var i = 0; i < cam.length - 1; i++) {
-            for (var nm in DIR) { if (((cam[i] / n | 0) + DIR[nm].dy) * n + cam[i] % n + DIR[nm].dx === cam[i + 1]) { passos.push(nm); break; } }
-        }
+    function aberto(c, nm) { return !!(L.g[c] & DIR[nm].bit); }
+    function vizinho(c, nm) { return c + DIR[nm].dy * L.n + DIR[nm].dx; }
+    function saidas(c) { var k = 0; for (var nm in DIR) if (aberto(c, nm)) k++; return k; }
+    function andar(passos) {          // executa uma lista de passos a partir da posição atual
+        if (!passos.length) return;
+        if (anim) { fila = passos; return; }   // termina o passo atual e continua
         fila = passos.slice(1); mover(passos[0]);
     }
-    canvas.addEventListener('pointerdown', function (e) { arrastando = true; canvas.setPointerCapture(e.pointerId); seguir(e); });
-    canvas.addEventListener('pointermove', seguir);
-    canvas.addEventListener('pointerup', function () { arrastando = false; });
-    canvas.addEventListener('pointercancel', function () { arrastando = false; });
+    // Arrastar: o trem acompanha o dedo, mas só para células bem próximas (não resolve sozinho).
+    function seguirDedo(e) {
+        if (L.fim) return;
+        var alvo = celulaDoPonteiro(e); if (alvo < 0 || alvo === L.pos) return;
+        var cam = caminho(L.pos, alvo); if (cam.length < 2 || cam.length > 3) return;
+        var passos = [];
+        for (var i = 0; i < cam.length - 1; i++) for (var nm in DIR) { if (vizinho(cam[i], nm) === cam[i + 1] && aberto(cam[i], nm)) { passos.push(nm); break; } }
+        andar(passos);
+    }
+    // Toque: o trem anda na direção tocada até a próxima curva, cruzamento ou até a linha tocada.
+    function deslizar(e) {
+        if (L.fim) return;
+        var p = pontoEmCelulas(e), n = L.n, cx = L.pos % n + 0.5, cy = (L.pos / n | 0) + 0.5, dx = p.x - cx, dy = p.y - cy;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;           // tocou no próprio trem
+        var horiz = Math.abs(dx) >= Math.abs(dy);
+        var prim = horiz ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+        var sec = horiz ? (Math.abs(dy) >= 0.5 ? (dy > 0 ? 'down' : 'up') : null) : (Math.abs(dx) >= 0.5 ? (dx > 0 ? 'right' : 'left') : null);
+        var dir = aberto(L.pos, prim) ? prim : (sec && aberto(L.pos, sec) ? sec : null);
+        if (!dir) return;                                                 // parede: não anda, sem aviso
+        var tx = Math.floor(p.x), ty = Math.floor(p.y), c = L.pos, passos = [];
+        while (aberto(c, dir) && passos.length < n) {
+            c = vizinho(c, dir); passos.push(dir);
+            if ((dir === 'left' || dir === 'right') ? (c % n) === tx : (c / n | 0) === ty) break;
+            if (saidas(c) > 2 || L.pass && L.pass[c] || c === L.meta) break;   // cruzamento/passageiro: para e deixa escolher
+        }
+        andar(passos);
+    }
+    var toque = null;
+    canvas.addEventListener('pointerdown', function (e) {
+        toque = { x: e.clientX, y: e.clientY, arrasto: false };
+        try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    canvas.addEventListener('pointermove', function (e) {
+        if (!toque) return;
+        var lim = canvas.getBoundingClientRect().width / L.n * 0.35;
+        if (!toque.arrasto && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > lim) toque.arrasto = true;
+        if (toque.arrasto) seguirDedo(e);
+    });
+    canvas.addEventListener('pointerup', function (e) { if (toque && !toque.arrasto) deslizar(e); toque = null; });
+    canvas.addEventListener('pointercancel', function () { toque = null; });
 
     $('btnAjuda').addEventListener('click', function () {
         L.ajuda = !L.ajuda; salvo.ajuda = L.ajuda; salvar(); botaoAjuda(); desenhar();
@@ -461,6 +527,95 @@
     });
     $('btnTirarFoto').addEventListener('click', function () { salvo.foto = ''; salvar(); mostrarFoto(); });
 
+    /* ---------- Voz dos pais (gravada e guardada só neste aparelho) ---------- */
+    var FRASES = [
+        { id: 'inicio', rotulo: 'Começo do labirinto', ex: '“Vamos lá, filho!”' },
+        { id: 'vitoria', rotulo: 'Quando chega', ex: '“Muito bem! Chegou!”' },
+        { id: 'fim', rotulo: 'Fim da rotina', ex: '“Terminou! Agora é hora do lanche.”' }
+    ];
+    var audios = {}, gravador = null, gravandoId = null, tocando = null;
+    function banco() {
+        return new Promise(function (ok, erro) {
+            if (!window.indexedDB) return erro('sem indexedDB');
+            var r = indexedDB.open('labirinto-voz', 1);
+            r.onupgradeneeded = function () { r.result.createObjectStore('audios'); };
+            r.onsuccess = function () { ok(r.result); }; r.onerror = function () { erro(r.error); };
+        });
+    }
+    function bancoGravar(id, blob) {
+        return banco().then(function (db) {
+            return new Promise(function (ok, erro) {
+                var tx = db.transaction('audios', 'readwrite'), st = tx.objectStore('audios');
+                if (blob) st.put(blob, id); else st.delete(id);
+                tx.oncomplete = ok; tx.onerror = function () { erro(tx.error); };
+            });
+        });
+    }
+    function bancoLerTudo() {
+        return banco().then(function (db) {
+            return new Promise(function (ok) {
+                var res = {}, tx = db.transaction('audios', 'readonly'), cur = tx.objectStore('audios').openCursor();
+                cur.onsuccess = function () { var c = cur.result; if (c) { res[c.key] = c.value; c.continue(); } else ok(res); };
+                cur.onerror = function () { ok(res); };
+            });
+        });
+    }
+    function definirAudio(id, blob) {
+        if (audios[id]) URL.revokeObjectURL(audios[id]);
+        if (blob) audios[id] = URL.createObjectURL(blob); else delete audios[id];
+    }
+    function tocarVoz(id) {
+        if (!audios[id] || salvo.usarMinhaVoz === false) return false;
+        try { if (tocando) tocando.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); tocando = new Audio(audios[id]); var pr = tocando.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { return false; }
+        return true;
+    }
+    function montarVozes() {
+        var box = $('listaVozes'); if (!box) return;
+        if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            box.innerHTML = '<p class="dica">Este navegador não permite gravar áudio.</p>'; return;
+        }
+        box.innerHTML = '';
+        FRASES.forEach(function (f) {
+            var linha = document.createElement('div'); linha.className = 'voz-linha';
+            var tem = !!audios[f.id], grav = gravandoId === f.id;
+            linha.innerHTML = '<div class="voz-txt"><strong>' + f.rotulo + '</strong><br><small>Ex.: ' + f.ex + '</small></div>';
+            var bG = document.createElement('button'); bG.className = 'btn pequeno' + (grav ? ' gravando' : '');
+            bG.textContent = grav ? '⏹️ Parar' : (tem ? '🎙️ Regravar' : '🎙️ Gravar');
+            bG.addEventListener('click', function () { grav ? pararGravacao() : gravar(f.id); });
+            linha.appendChild(bG);
+            if (tem && !grav) {
+                var bO = document.createElement('button'); bO.className = 'btn pequeno'; bO.textContent = '▶️ Ouvir';
+                bO.addEventListener('click', function () { var u = salvo.usarMinhaVoz; salvo.usarMinhaVoz = true; tocarVoz(f.id); salvo.usarMinhaVoz = u; });
+                var bA = document.createElement('button'); bA.className = 'btn pequeno'; bA.textContent = '🗑️'; bA.setAttribute('aria-label', 'Apagar gravação: ' + f.rotulo);
+                bA.addEventListener('click', function () { definirAudio(f.id, null); bancoGravar(f.id, null).catch(function () {}); montarVozes(); });
+                linha.appendChild(bO); linha.appendChild(bA);
+            }
+            box.appendChild(linha);
+        });
+    }
+    function gravar(id) {
+        if (gravador) pararGravacao();
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            var pedacos = [], rec = new MediaRecorder(stream);
+            gravador = rec; gravandoId = id; montarVozes();
+            rec.ondataavailable = function (e) { if (e.data && e.data.size) pedacos.push(e.data); };
+            rec.onstop = function () {
+                stream.getTracks().forEach(function (t) { t.stop(); });
+                var blob = new Blob(pedacos, { type: rec.mimeType || 'audio/webm' });
+                gravador = null; gravandoId = null;
+                if (blob.size) { definirAudio(id, blob); bancoGravar(id, blob).catch(function () {}); }
+                montarVozes();
+            };
+            rec.start();
+            setTimeout(function () { if (gravador === rec && rec.state === 'recording') rec.stop(); }, 6000);   // no máximo 6 segundos
+        }).catch(function () {
+            gravador = null; gravandoId = null; montarVozes();
+            alert('Não foi possível usar o microfone. Verifique a permissão do navegador.');
+        });
+    }
+    function pararGravacao() { if (gravador && gravador.state === 'recording') gravador.stop(); }
+    bancoLerTudo().then(function (tudo) { for (var k in tudo) definirAudio(k, tudo[k]); montarVozes(); }).catch(function () { montarVozes(); });
+
     /* ---------- Sons suaves (desligados por padrão) ---------- */
     var audio = null;
     function tom(freq, dur, vol) {
@@ -513,7 +668,11 @@
     }
     function aplicarTema() { document.body.setAttribute('data-theme', salvo.tema); desenhar(); }
     function aplicarMov() { document.body.classList.toggle('menos-mov', !!salvo.menosMov); }
-    function atualizarStats() { $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
+    function vagoesTexto() {
+        var nv = numVagoes(salvo.estrelas), prox = VAGOES[nv];
+        return 'Vagões do trem: ' + nv + ' de ' + VAGOES.length + (prox ? ' (próximo com ' + prox + ' estrelas, faltam ' + (prox - salvo.estrelas) + ')' : ' — todos conquistados! 🎉');
+    }
+    function atualizarStats() { if ($('vagoesInfo')) $('vagoesInfo').textContent = vagoesTexto(); $('totalEstrelas').textContent = salvo.estrelas; $('statTotal').textContent = salvo.concluidos; }
 
     $('optVoz').checked = !!salvo.voz; $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
     $('optSom').checked = !!salvo.som; $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
@@ -521,6 +680,8 @@
     $('campoNome').value = nome();
     $('campoNome').addEventListener('input', function () { salvo.nome = this.value; salvar(); });
     $('campoNome').addEventListener('change', function () { msg(comNome('Olá!')); });
+    $('optMinhaVoz').checked = salvo.usarMinhaVoz !== false;
+    $('optMinhaVoz').addEventListener('change', function () { salvo.usarMinhaVoz = this.checked; salvar(); });
     $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
     $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
