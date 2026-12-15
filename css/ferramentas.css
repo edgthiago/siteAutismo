@@ -1,0 +1,44 @@
+.progresso { height: 14px; background: var(--borda); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.progresso div { height: 100%; width: 0; background: #2e9e6a; border-radius: 999px; transition: width .3s; }
+.progresso-texto { font-weight: 800; color: var(--texto) !important; font-size: 1rem !important; margin-top: 6px; }
+.grupo-passos h2 { font-size: 1.35rem; margin-top: 1.2em; }
+.checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.checklist li { display: flex; gap: 12px; align-items: flex-start; background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; box-shadow: var(--sombra); }
+.checklist input { width: 26px; height: 26px; margin: 2px 0 0; flex: none; accent-color: #2e9e6a; cursor: pointer; }
+.checklist label { cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.checklist span { color: var(--suave); font-size: .95rem; }
+.checklist input:checked + label strong { text-decoration: line-through; text-decoration-color: #2e9e6a; text-decoration-thickness: 2px; }
+
+/* cartão */
+.cartao-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+@media (max-width: 860px) { .cartao-grade { grid-template-columns: 1fr; } }
+.form-cartao { display: flex; flex-direction: column; gap: 14px; }
+.form-cartao label, .form-cartao legend { font-weight: 800; }
+.form-cartao input[type=text], .form-cartao input[type=tel], .form-cartao textarea { font: inherit; width: 100%; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--borda); background: var(--cartao); color: var(--texto); margin-top: 4px; }
+.form-cartao fieldset { border: 1px solid var(--borda); border-radius: 14px; padding: 10px 14px 14px; margin: 0; }
+.opcoes { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.opcoes label { font-weight: 600; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.opcoes input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.lado { width: 100%; max-width: 430px; aspect-ratio: 85.6 / 54; background: #fff; color: #1f3a4d; border: 2px solid #2e86c1; border-radius: 14px; padding: 12px 14px; box-sizing: border-box; overflow: hidden; font-size: 12.5px; line-height: 1.35; margin-bottom: 14px; box-shadow: var(--sombra); }
+.lado h3 { margin: 0 0 4px; font-size: 15px; color: #1f6a9c; }
+.lado ul { margin: 2px 0 0; padding-left: 16px; }
+.lado p { margin: 0 0 4px; }
+.lado .faixa { background: #2e86c1; color: #fff; margin: -12px -14px 8px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
+.lado.frente .grande-nome { font-size: 20px; font-weight: 800; margin: 2px 0 6px; }
+.lado .emerg { margin-top: 6px; font-weight: 800; }
+.dica-cartao { font-size: .92rem; color: var(--suave); }
+
+@media print {
+    .topo, .rodape, .nao-imprimir, .form-cartao, .cabeca .botoes, .pular { display: none !important; }
+    body { background: #fff; color: #000; }
+    .secao, .cabeca { padding: 0 !important; background: #fff !important; }
+    .checklist li { box-shadow: none; break-inside: avoid; }
+    .cartao-grade { display: block; }
+    .lado { width: 85.6mm; height: 54mm; max-width: none; box-shadow: none; font-size: 7.6pt; padding: 2.5mm 3mm; border-radius: 3mm; display: inline-block; vertical-align: top; margin: 0 4mm 4mm 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .lado .faixa { margin: -2.5mm -3mm 1.5mm; padding: 1.2mm 3mm; font-size: 8pt; }
+    .lado h3 { font-size: 9pt; } .lado.frente .grande-nome { font-size: 12pt; }
+    .so-impressao { display: block; }
+    .pg-cartao .cabeca { display: none; }
+}
+@media (max-width: 520px) { .pg-sub .marca > span:not(.marca-icone) { display: none; } }
+button.botao { font: inherit; font-weight: 800; cursor: pointer; }

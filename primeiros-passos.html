@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiros passos depois do diagnóstico — Portal Autismo</title>
+    <meta name="description" content="Lista prática do que fazer depois do diagnóstico de autismo: saúde, documentos e direitos, escola e família. Marque no seu ritmo; fica salvo só no seu aparelho.">
+    <meta name="theme-color" content="#2e86c1">
+    <link rel="icon" type="image/png" href="labirinto/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="labirinto/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="css/ferramentas.css">
+</head>
+<body class="pg-sub">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+        <div class="largura topo-linha">
+            <a class="marca" href="index.html" aria-label="Portal Autismo, página inicial">
+                <span class="marca-icone" aria-hidden="true">🧩</span>
+                <span><strong>Portal Autismo</strong><small>informação clara para famílias</small></span>
+            </a>
+            <a class="voltar" href="index.html#ferramentas">← Ferramentas</a>
+            <div class="ajustes" aria-label="Ajustes de leitura">
+                <button id="btnFonte" class="ajuste" aria-pressed="false" title="Aumentar o texto">A+</button>
+                <button id="btnTema" class="ajuste" aria-pressed="false" title="Modo escuro">🌙</button>
+            </div>
+        </div>
+    </header>
+    <main id="conteudo">
+        <section class="cabeca">
+            <div class="largura estreita">
+                <h1>✅ Recebi o diagnóstico. E agora?</h1>
+                <p>Respire. O diagnóstico não muda quem seu filho é. Ele abre portas para apoio e direitos. Esta lista organiza os próximos passos. Não precisa fazer tudo de uma vez: marque no seu ritmo. O que você marcar fica salvo <strong>só neste aparelho</strong>.</p>
+                <div class="progresso" aria-hidden="true"><div id="barra"></div></div>
+                <p class="progresso-texto" id="progTexto" aria-live="polite"></p>
+                <div class="botoes nao-imprimir">
+                    <button class="botao" type="button" onclick="window.print()">🖨️ Imprimir a lista</button>
+                    <button class="botao" type="button" id="btnLimpar">Desmarcar tudo</button>
+                </div>
+            </div>
+        </section>
+        <section class="secao" style="padding-top:20px">
+            <div class="largura estreita" id="listas"></div>
+            <div class="largura estreita">
+                <p class="nota">Este conteúdo é informativo e não substitui a orientação da equipe de saúde, da escola ou de um profissional do direito. As regras de benefícios e documentos podem mudar e variam por estado e cidade. Confirme sempre no órgão responsável.</p>
+                <p><a class="botao principal" href="index.html#direitos">⚖️ Ver os direitos no Brasil</a></p>
+            </div>
+        </section>
+    </main>
+    <footer class="rodape"><div class="largura"><p><strong>🧩 Portal Autismo</strong>: site informativo feito por uma família, com carinho. · <a href="index.html">Página inicial</a></p></div></footer>
+    <script src="js/portal.js"></script>
+    <script src="js/primeiros-passos.js"></script>
+</body>
+</html>

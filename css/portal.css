@@ -43,7 +43,7 @@ html.escuro .menu .menu-destaque { color: #10192b; }
 .ajuste, .menu-botao { font: inherit; font-weight: 800; border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); border-radius: 10px; min-width: 44px; min-height: 44px; cursor: pointer; }
 .ajuste[aria-pressed="true"] { background: var(--destaque); color: #fff; border-color: var(--destaque); }
 .menu-botao { display: none; padding: 0 14px; }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
     .menu-botao { display: inline-block; }
     .menu { display: none; order: 5; width: 100%; flex-direction: column; padding: 4px 0 12px; }
     .menu.aberto { display: flex; }
@@ -116,7 +116,7 @@ html.escuro .rodape { background: #0f141c; }
 .fontes { color: #b3c0d6; font-size: .88rem; }
 
 /* topo compacto no celular: marca, ajustes e menu na mesma linha */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
     .topo-linha { gap: 8px; min-height: 58px; }
     .ajustes { order: 2; }
     .menu-botao { order: 3; }
@@ -129,3 +129,31 @@ html.escuro .rodape { background: #0f141c; }
     .menu-botao span { display: none; }
     .largura { padding: 0 16px; }
 }
+
+/* crises */
+.fase { border-top: 5px solid var(--cor); } .fase .selo { background: var(--cor); }
+.fase.antes { --cor: #2e9e6a; } .fase.durante { --cor: #d9822b; } .fase.depois { --cor: #2e86c1; }
+.fase li { margin-bottom: .45em; }
+
+/* ferramentas */
+.ferramenta { display: block; text-decoration: none; color: var(--texto); transition: transform .15s, border-color .15s; }
+.ferramenta:hover { border-color: var(--destaque); color: var(--texto); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .ferramenta { transition: none; } .ferramenta:hover { transform: none; } }
+.ferramenta h3 { color: var(--destaque-escuro); }
+.ferramenta p { color: var(--suave); }
+
+/* páginas internas */
+.voltar { font-weight: 800; text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+.voltar:hover { background: var(--fundo-alt); }
+.cabeca { background: linear-gradient(180deg, var(--fundo-alt), var(--fundo)); padding: 32px 0 12px; }
+.cabeca h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.cabeca p { color: var(--suave); font-size: 1.1rem; }
+.so-impressao { display: none; }
+
+/* computador: menu numa linha só */
+@media (min-width: 1081px) and (max-width: 1240px) {
+    .marca small { display: none; }
+    .menu a { padding: 8px 7px; font-size: .9rem; }
+}
+@media (min-width: 1081px) { .topo-linha { flex-wrap: nowrap; } }
+html { scroll-padding-top: 90px; }
