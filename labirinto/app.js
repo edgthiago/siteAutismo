@@ -32,7 +32,7 @@
     /* ---------- Estado salvo ---------- */
     var KEY = 'labirinto-v1';
     var salvo = {
-        nivel: 'mini', ajuda: true, voz: false, botoes: false, avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
+        nivel: 'mini', ajuda: true, voz: false, botoes: false, nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'mar',
         som: false, rastro: true, menosMov: false,
         estrelas: 0, concluidos: 0, porNivel: {}, seed: 1
     };
@@ -98,10 +98,12 @@
         L.visitados = { 0: true }; L.trilhos = []; L.fim = false; anim = null; fila = []; px = 0; py = 0; L.ajuda = !!salvo.ajuda; botaoAjuda();
         $('numLabirinto').textContent = seed; $('nomeNivel').textContent = nv.nome;
         $('vitoria').hidden = true;
-        msg('Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '. Siga as bolinhas!');
+        msg((nome() ? 'Vamos, ' + nome() + '! ' : '') + 'Leve ' + av(salvo.avatar) + ' até ' + salvo.meta + '. Siga as bolinhas!');
         salvar(); desenhar();
     }
     function ehTrem() { return salvo.avatar === 'trem-azul' || salvo.avatar === '🚂' || salvo.avatar === '🚃'; }
+    function nome() { return String(salvo.nome || '').trim().slice(0, 30); }
+    function comNome(t) { var n = nome(); return n ? t.replace(/[!.]+$/, '') + ', ' + n + '!' : t; }
     function av(a) { return a === 'trem-azul' ? 'o trenzinho' : a; }
     var olhando = 1;   // 1 = trem virado para a direita, -1 = para a esquerda
 
@@ -168,7 +170,7 @@
         salvar(); atualizarStats();
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
         $('vitEmoji').textContent = salvo.meta;
-        $('vitoria').querySelector('h2').textContent = (ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0];
+        $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
         $('vitTexto').textContent = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
         $('vitSubir').hidden = !podeSubir;
         msg($('vitoria').querySelector('h2').textContent);
@@ -390,6 +392,9 @@
     $('optVoz').checked = !!salvo.voz; $('optBotoes').checked = !!salvo.botoes; aplicarBotoes();
     $('optSom').checked = !!salvo.som; $('optRastro').checked = !!salvo.rastro; $('optMov').checked = !!salvo.menosMov;
     $('optSom').addEventListener('change', function () { salvo.som = this.checked; salvar(); tom(440, 0.3, 0.06); });
+    $('campoNome').value = nome();
+    $('campoNome').addEventListener('input', function () { salvo.nome = this.value; salvar(); });
+    $('campoNome').addEventListener('change', function () { msg(comNome('Olá!')); });
     $('optVoz').addEventListener('change', function () { salvo.voz = this.checked; salvar(); falar('Olá! Vamos brincar?'); });
     $('optBotoes').addEventListener('change', function () { salvo.botoes = this.checked; aplicarBotoes(); salvar(); });
     function aplicarBotoes() { document.querySelector('.direcoes').hidden = !salvo.botoes; }
