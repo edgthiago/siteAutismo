@@ -123,6 +123,11 @@
     function fim() {
         if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
         $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares.';
+        // A cada 3 vitórias com o mesmo número de pares, oferece (sem obrigar) mais cartas.
+        if (!st.vit || typeof st.vit !== 'object') st.vit = {};
+        st.vit[st.pares] = (st.vit[st.pares] || 0) + 1; salvar();
+        var ix = PARES.indexOf(st.pares);
+        $('btnSubir').hidden = !(ix < PARES.length - 1 && st.vit[st.pares] % 3 === 0);
         $('fim').hidden = false; $('btnDeNovo').focus(); falar($('fimTexto').textContent); piui();
     }
 
@@ -159,6 +164,9 @@
 
     $('btnNovo').addEventListener('click', novo);
     $('btnDeNovo').addEventListener('click', novo);
+    $('btnSubir').addEventListener('click', function () {
+        var ix = PARES.indexOf(st.pares); st.pares = PARES[Math.min(ix + 1, PARES.length - 1)]; salvar(); opcoes(); novo();
+    });
     opcoes(); novo();
     if (window.LabTempo) LabTempo.ligar({ antes: $('msg'), jogando: function () { return $('fim').hidden; }, aviso: function (t) { $('msg').textContent = t; } });
 })();

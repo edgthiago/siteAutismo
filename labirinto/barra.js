@@ -8,6 +8,9 @@
     var s = {};
     try { s = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
     if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+    // Cor da barra do celular acompanha o tema (escura à noite)
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc && document.body.getAttribute('data-theme') === 'noite') tc.setAttribute('content', '#1d2433');
     if (s.barra === false) return;   // os pais podem esconder a barra (modo foco)
     var aqui = location.pathname.split('/').pop() || 'index.html';
     var nav = document.createElement('nav'); nav.className = 'barra-jogos'; nav.setAttribute('aria-label', 'Atividades');
