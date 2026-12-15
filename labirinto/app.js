@@ -981,6 +981,7 @@
     iniciar(salvo.seed || 1);
     ajustarTamanho();
     if (chegaramNovas) msg('Chegaram figurinhas novas no álbum! 🆕');
+    if (tempoAcabou) msg('O tempo de jogar acabou. Este é o último labirinto! Depois é hora ' + depoisAtual().frase + ' ' + depoisAtual().e);
 })();
 
 /* ---------- Tela cheia e instalação ---------- */

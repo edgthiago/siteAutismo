@@ -75,7 +75,8 @@
         var g = $('grade'); g.innerHTML = '';
         var cols = cartas.length <= 4 ? 2 : cartas.length <= 6 ? 3 : cartas.length <= 8 ? 4 : 4;
         g.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
-        g.style.maxWidth = (cols === 2 ? 360 : cols === 3 ? 480 : 560) + 'px';
+        g.style.setProperty('--maxw', (cols === 2 ? 360 : cols === 3 ? 480 : 560) + 'px');
+        g.style.setProperty('--cols', cols); g.style.setProperty('--linhas', Math.ceil(cartas.length / cols));
         cartas.forEach(function (c, i) {
             var b = document.createElement('button'); b.className = 'm-carta'; b.type = 'button';
             b.setAttribute('aria-label', 'Carta ' + (i + 1) + ', virada para baixo');

@@ -1,4 +1,8 @@
 .t-tabuleiro { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
+/* Celular deitado: o tabuleiro inteiro cabe na altura da tela */
+@media (orientation: landscape) and (max-height: 540px) {
+    .t-tabuleiro { max-width: min(520px, calc((100vh - 122px) * (var(--n, 3) + 2) / var(--n, 3) + 12px)); }
+}
 .t-grade { display: grid; gap: 0; background: #8fcf7a; border-radius: 18px; padding: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
 body[data-theme="noite"] .t-grade { background: #2f5d3a; }
 .t-cel { aspect-ratio: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; line-height: 1; }

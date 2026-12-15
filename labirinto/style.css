@@ -73,7 +73,7 @@ summary { cursor:pointer; font-weight:800; min-height: 40px; display:flex; align
 /* sobreposições */
 .sobreposicao { position:fixed; inset:0; background: rgba(20,40,60,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:20; }
 .sobreposicao[hidden] { display:none; }
-.cartao { background: var(--cartao); border-radius: 24px; padding: 28px 24px; max-width: 440px; width:100%; text-align:center; }
+.cartao { background: var(--cartao); border-radius: 24px; padding: 28px 24px; max-width: 440px; width:100%; text-align:center; max-height: calc(100vh - 32px); overflow:auto; }
 .cartao h2 { margin: 4px 0; }
 .grande { font-size: 4rem; line-height:1; }
 body:not(.menos-mov) .grande { animation: pulo 1.2s ease-in-out 2; }
@@ -179,4 +179,20 @@ body[data-theme="noite"] .barra-jogos a[aria-current="page"] { color: #10192b; }
 body.com-barra main { padding-bottom: 96px; }
 body.com-barra .topo a.btn[href="index.html"] { display: none; }
 @media print { .barra-jogos { display: none; } }
+/* Celular deitado: a barra vira uma coluna à direita e o topo fica mais baixo, para o jogo caber inteiro */
+@media (orientation: landscape) and (max-height: 540px) {
+    .topo { padding-top: 6px; padding-bottom: 0; }
+    .topo h1 { font-size: 1.2rem; }
+    main { gap: 8px; padding-top: 4px; }
+    .tabuleiro { width: min(94vw, calc(100vh - 100px), 640px); }
+    .barra-jogos { left: auto; top: 0; width: calc(76px + env(safe-area-inset-right)); grid-template-columns: 1fr; grid-template-rows: repeat(6, 1fr);
+                   border-radius: 18px 0 0 18px; padding: 4px 4px 4px; padding-right: calc(4px + env(safe-area-inset-right)); }
+    .barra-jogos a { min-height: 0; }
+    .barra-jogos span { font-size: 1.25rem; }
+    .barra-jogos small { font-size: .6rem; }
+    body.com-barra { padding-right: calc(80px + env(safe-area-inset-right)); }
+    body.com-barra main { padding-bottom: 24px; }
+    .cartao { padding: 14px 20px; }
+    .cartao .grande { font-size: 2.6rem; }
+}
 .barra-jogos[hidden] { display: none; }

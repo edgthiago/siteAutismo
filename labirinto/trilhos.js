@@ -81,7 +81,7 @@
 
     function montar() {
         var n = L.n, g = $('grade'); g.innerHTML = '';
-        g.style.gridTemplateColumns = 'repeat(' + (n + 2) + ', minmax(0, 1fr))';
+        g.style.gridTemplateColumns = 'repeat(' + (n + 2) + ', minmax(0, 1fr))'; $('tabuleiro').style.setProperty('--n', n);
         for (var y = 0; y < n; y++) for (var x = -1; x <= n; x++) {
             var cel = document.createElement('div'); cel.className = 't-cel';
             if (x === -1 || x === n) {
