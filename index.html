@@ -3,690 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Autismo - Informação, Apoio e Inclusão</title>
-    <meta name="description" content="Portal completo com informações sobre TEA (Transtorno do Espectro Autista), recursos, direitos, tratamentos e apoio para famílias e profissionais">
-    
-    <!-- Meta tags para SEO -->
-    <meta name="keywords" content="autismo, TEA, transtorno do espectro autista, neurodiversidade, inclusão, direitos, diagnóstico autismo">
-    <meta name="author" content="Portal Autismo Brasil">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
+    <title>Portal Autismo — informação clara para famílias</title>
+    <meta name="description" content="Informação clara e verificada sobre o Transtorno do Espectro Autista (TEA): sinais, diagnóstico no SUS, níveis de suporte, apoios, direitos no Brasil e dicas para o dia a dia. Inclui jogo de labirintos para crianças.">
+    <meta name="theme-color" content="#2e86c1">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.portalautismo.com.br/">
-    <meta property="og:title" content="Portal Autismo - Informação, Apoio e Inclusão">
-    <meta property="og:description" content="Informações completas sobre autismo, direitos, diagnóstico e recursos para famílias e profissionais">
-    <meta property="og:image" content="https://www.portalautismo.com.br/images/og-image.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.portalautismo.com.br/">
-    <meta property="twitter:title" content="Portal Autismo - Informação, Apoio e Inclusão">
-    <meta property="twitter:description" content="Informações completas sobre autismo, direitos, diagnóstico e recursos para famílias e profissionais">
-    <meta property="twitter:image" content="https://www.portalautismo.com.br/images/og-image.jpg">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    
-    <!-- CSS principal -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Font Awesome para ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Adicionando fonte Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- Preload de recursos críticos -->
-    <link rel="preload" href="images/banner.jpg" as="image">
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="js/script.js" as="script">
+    <meta property="og:url" content="https://edgthiago.github.io/siteAutismo/">
+    <meta property="og:title" content="Portal Autismo — informação clara para famílias">
+    <meta property="og:description" content="Sinais, diagnóstico, apoios, direitos no Brasil e dicas para o dia a dia. Com jogo de labirintos para crianças.">
+    <meta property="og:image" content="https://edgthiago.github.io/siteAutismo/images/compartilhar.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="labirinto/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="labirinto/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
-    <!-- Pré-carregador -->
-    <div class="preloader">
-        <div class="loader">
-            <div class="puzzle-piece"></div>
-            <p>Carregando...</p>
-        </div>
-    </div>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Botão para voltar ao topo -->
-    <button id="back-to-top" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
-
-    <header class="main-header">
-        <div class="top-bar">
-            <div class="container">
-                <div class="top-info">
-                    <div class="contact-info">
-                        <a href="tel:08006420000"><i class="fas fa-phone"></i> 0800 642 0000</a>
-                        <a href="mailto:contato@portalautismo.com.br"><i class="fas fa-envelope"></i> contato@portalautismo.com.br</a>
-                    </div>
-                    <div class="top-social">
-                        <a href="https://www.facebook.com/portalautismobrasil" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/portalautismo" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.youtube.com/c/portalautismo" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="main-nav-wrapper">
-            <div class="container">
-                <div class="logo-wrapper">
-                    <a href="index.html" class="logo">
-                        <div class="logo-icon"><i class="fas fa-puzzle-piece"></i></div>
-                        <div class="logo-text">
-                            <h1>Portal Autismo</h1>
-                            <span class="tagline">Informação, Apoio e Inclusão</span>
-                        </div>
-                    </a>
-                </div>
-                
-                <button class="menu-mobile-btn" id="menuMobileBtn" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-                
-                <nav id="mainNav" class="main-navigation">
-                    <ul class="nav-list">
-                        <li class="nav-item"><a href="#sobre" class="nav-link">O que é Autismo</a></li>
-                        <li class="nav-item"><a href="#sinais" class="nav-link">Sinais e Sintomas</a></li>
-                        <li class="nav-item"><a href="#diagnostico" class="nav-link">Diagnóstico</a></li>
-                        <li class="nav-item"><a href="#tratamentos" class="nav-link">Intervenções</a></li>
-                        <li class="nav-item"><a href="#direitos" class="nav-link">Direitos</a></li>
-                        <li class="nav-item"><a href="labirinto/index.html" class="nav-link">🧩 Labirintos</a></li>
-                        <li class="nav-item dropdown">
-                            <a href="#" class="nav-link">Mais <i class="fas fa-angle-down"></i></a>
-                            <ul class="dropdown-menu">
-                                <li><a href="#depoimentos">Depoimentos</a></li>
-                                <li><a href="#recursos">Recursos</a></li>
-                                <li><a href="#eventos">Eventos</a></li>
-                                <li><a href="#faq">Perguntas Frequentes</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item"><a href="#contato" class="nav-link">Contato</a></li>
-                        <li class="nav-item highlight"><a href="https://wa.me/5511999999999" target="_blank" class="nav-link nav-cta"><i class="fab fa-whatsapp"></i> Apoio Online</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
-        
-        <!-- Botões flutuantes -->
-        <div class="floating-buttons">
-            <button id="darkModeToggle" title="Alternar modo escuro" class="floating-btn" aria-label="Modo escuro">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button id="accessibilityToggle" title="Opções de acessibilidade" class="floating-btn" aria-label="Acessibilidade">
-                <i class="fas fa-universal-access"></i>
-            </button>
-        </div>
-        
-        <!-- Painel de acessibilidade (inicialmente escondido) -->
-        <div class="accessibility-panel" id="accessibilityPanel">
-            <div class="panel-header">
-                <h3>Acessibilidade</h3>
-                <button id="closeAccessibilityPanel" aria-label="Fechar painel"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="panel-content">
-                <div class="accessibility-controls">
-                    <div class="control-group">
-                        <span class="label">Tamanho da fonte:</span>
-                        <div class="buttons-group">
-                            <button class="accessibility-btn" id="fontSizeDefault" title="Tamanho padrão">A</button>
-                            <button class="accessibility-btn" id="fontSizeLarge" title="Tamanho grande">A+</button>
-                            <button class="accessibility-btn" id="fontSizeXLarge" title="Tamanho muito grande">A++</button>
-                        </div>
-                    </div>
-                    
-                    <div class="control-group">
-                        <span class="label">Opções de leitura:</span>
-                        <div class="buttons-group">
-                            <button class="accessibility-btn toggle-btn" id="lineHeightToggle" title="Espaçamento entre linhas">
-                                <i class="fas fa-text-height"></i>
-                                <span>Espaçamento</span>
-                            </button>
-                            <button class="accessibility-btn toggle-btn" id="readingFocusToggle" title="Modo foco de leitura">
-                                <i class="fas fa-glasses"></i>
-                                <span>Foco de leitura</span>
-                            </button>
-                            <button class="accessibility-btn toggle-btn" id="dyslexicFontToggle" title="Fonte para dislexia">
-                                <i class="fas fa-font"></i>
-                                <span>Fonte amigável</span>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="control-group">
-                        <span class="label">Contraste:</span>
-                        <div class="buttons-group">
-                            <button class="accessibility-btn" id="contrastDefault" title="Contraste normal">Normal</button>
-                            <button class="accessibility-btn" id="contrastHigh" title="Alto contraste">Alto contraste</button>
-                        </div>
-                    </div>
-                </div>
+    <header class="topo">
+        <div class="largura topo-linha">
+            <a class="marca" href="#inicio" aria-label="Portal Autismo, início">
+                <span class="marca-icone" aria-hidden="true">🧩</span>
+                <span><strong>Portal Autismo</strong><small>informação clara para famílias</small></span>
+            </a>
+            <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu">☰ <span>Menu</span></button>
+            <nav id="menu" class="menu" aria-label="Seções">
+                <a href="#o-que-e">O que é</a>
+                <a href="#sinais">Sinais</a>
+                <a href="#diagnostico">Diagnóstico</a>
+                <a href="#apoios">Apoios</a>
+                <a href="#direitos">Direitos</a>
+                <a href="#dia-a-dia">Dia a dia</a>
+                <a href="#duvidas">Dúvidas</a>
+                <a class="menu-destaque" href="labirinto/index.html">🚂 Labirintos</a>
+            </nav>
+            <div class="ajustes" aria-label="Ajustes de leitura">
+                <button id="btnFonte" class="ajuste" aria-pressed="false" title="Aumentar o texto">A+</button>
+                <button id="btnTema" class="ajuste" aria-pressed="false" title="Modo escuro">🌙</button>
             </div>
         </div>
     </header>
 
-    <!-- Indicador de localização na página -->
-    <div class="page-progress-indicator">
-        <div class="progress-bar" id="pageScrollProgress"></div>
-    </div>
-
-    <section class="banner">
-        <div class="container">
-            <div class="banner-text">
-                <h2>Compreendendo o Transtorno do Espectro Autista</h2>
-                <p>Informação, acolhimento e inclusão para pessoas autistas e suas famílias</p>
-                <a href="#sobre" class="btn">Saiba Mais</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="sobre" class="section">
-        <div class="container">
-            <h2>O que é o Transtorno do Espectro Autista (TEA)</h2>
-            <div class="content-flex">
-                <div class="content-text">
-                    <p>O Transtorno do Espectro Autista (TEA) é uma condição de neurodesenvolvimento que afeta a comunicação, interação social e comportamento. O termo "espectro" reflete a grande variação na forma e intensidade com que os sintomas se manifestam em cada pessoa.</p>
-                    <p>O autismo não é uma doença, mas uma condição de desenvolvimento que faz parte da neurodiversidade humana. Pessoas autistas têm maneiras diferentes de perceber o mundo, processar informações e interagir socialmente.</p>
-                    <p>Cada pessoa autista é única, com suas próprias habilidades, desafios, preferências e personalidade. O diagnóstico precoce e o acesso a suportes adequados são fundamentais para o desenvolvimento e qualidade de vida.</p>
-                    <a href="https://cartilha-autismo.pdf" download class="btn"><i class="fas fa-download"></i> Baixar Cartilha Informativa</a>
+    <main id="conteudo">
+        <!-- Início -->
+        <section id="inicio" class="heroi">
+            <div class="largura heroi-grade">
+                <div>
+                    <h1>Autismo: informação clara, sem complicação</h1>
+                    <p class="heroi-texto">Um guia para famílias e cuidadores sobre o Transtorno do Espectro Autista (TEA): sinais, diagnóstico pelo SUS, níveis de suporte, apoios, direitos no Brasil e ideias para o dia a dia.</p>
+                    <div class="botoes">
+                        <a class="botao principal" href="#o-que-e">Comece aqui</a>
+                        <a class="botao" href="labirinto/index.html">🚂 Jogo para crianças</a>
+                    </div>
                 </div>
-                <div class="content-image">
-                    <img src="images/autism-spectrum.jpg.jpg" alt="Ilustração do espectro autista">
+                <img src="images/familia.webp" width="960" height="543" alt="Ilustração de silhuetas de uma família de mãos dadas, com peças de quebra-cabeça coloridas.">
+            </div>
+        </section>
+
+        <!-- Números -->
+        <section class="secao numeros" aria-labelledby="t-numeros">
+            <div class="largura">
+                <h2 id="t-numeros" class="sr">Números do autismo</h2>
+                <div class="cartoes quatro">
+                    <div class="numero"><strong>2,4 milhões</strong><span>de pessoas no Brasil têm diagnóstico de autismo (1,2% da população)</span><a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43464" rel="noopener">IBGE, Censo 2022</a></div>
+                    <div class="numero"><strong>1 em 31</strong><span>crianças de 8 anos tem diagnóstico de autismo nos EUA</span><a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, dados de 2022</a></div>
+                    <div class="numero"><strong>3 a 4×</strong><span>mais meninos que meninas recebem o diagnóstico. Em meninas, o autismo costuma ser percebido mais tarde.</span><a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, dados de 2022</a></div>
+                    <div class="numero"><strong>Quanto antes</strong><span>o apoio começa, mais ele ajuda no desenvolvimento. Não é preciso esperar o laudo para estimular.</span></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="sinais" class="section blue-bg">
-        <div class="container">
-            <h2>Sinais e Sintomas</h2>
-            <p class="subtitle">Os sinais podem variar muito entre diferentes pessoas e aparecer em diferentes idades</p>
-            
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="number">1:36</div>
-                    <div class="label">Crianças diagnosticadas com TEA no mundo</div>
+        <!-- O que é -->
+        <section id="o-que-e" class="secao">
+            <div class="largura duas">
+                <div>
+                    <h2>O que é o autismo (TEA)</h2>
+                    <p>O <strong>Transtorno do Espectro Autista</strong> é uma condição do neurodesenvolvimento: o cérebro se desenvolve e funciona de um jeito diferente. Ele aparece desde a infância e acompanha a pessoa pela vida toda. <strong>Não é doença</strong>, não é culpa de ninguém e não é causado pela forma de criar a criança.</p>
+                    <p>Ele afeta principalmente a <strong>comunicação e a interação social</strong> e traz <strong>comportamentos, interesses ou rotinas repetitivos</strong>, além de diferenças sensoriais (sons, luzes, texturas, cheiros).</p>
+                    <p>Fala-se em <em>espectro</em> porque cada pessoa é única: algumas falam muito, outras pouco ou nada; algumas precisam de pouco apoio, outras de muito. Muitas têm interesses intensos, como trens, números ou dinossauros, e esses interesses podem ser uma ótima ponte para aprender.</p>
                 </div>
-                <div class="stat-item">
-                    <div class="number">4:1</div>
-                    <div class="label">Proporção entre meninos e meninas diagnosticados</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number">2</div>
-                    <div class="label">Anos é a idade ideal para início da intervenção</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number">+2M</div>
-                    <div class="label">Pessoas autistas no Brasil</div>
+                <img src="images/espectro.webp" width="960" height="543" loading="lazy" alt="Ilustração de uma roda colorida com o símbolo do infinito ao centro e ícones de comunicação, sentidos e interação ao redor.">
+            </div>
+
+            <div class="largura">
+                <h3 class="subtitulo">Níveis de suporte</h3>
+                <p>Os manuais de diagnóstico (DSM-5-TR) descrevem três níveis, conforme <strong>quanto apoio a pessoa precisa</strong> no dia a dia. O nível não mede inteligência nem valor, e pode mudar com o tempo e com os apoios certos.</p>
+                <div class="cartoes tres">
+                    <div class="cartao nivel n1"><span class="selo">Nível 1</span><h4>Precisa de apoio</h4><p>Conversa e participa, mas pode ter dificuldade para iniciar interações, entender regras sociais implícitas, lidar com mudanças e se organizar. Com apoio, muitas dessas dificuldades diminuem.</p></div>
+                    <div class="cartao nivel n2"><span class="selo">Nível 2</span><h4>Precisa de apoio substancial</h4><p>Dificuldades mais visíveis na comunicação e na flexibilidade, mesmo com apoio. Mudanças e imprevistos costumam ser bem difíceis.</p></div>
+                    <div class="cartao nivel n3"><span class="selo">Nível 3</span><h4>Precisa de apoio muito substancial</h4><p>Dificuldades graves na comunicação e grande impacto no dia a dia. Precisa de apoio constante em muitas situações.</p></div>
                 </div>
             </div>
-            
-            <div class="cards">
-                <div class="card">
-                    <i class="fas fa-comments"></i>
-                    <h3>Comunicação</h3>
-                    <ul>
-                        <li>Atraso ou ausência da fala</li>
-                        <li>Dificuldade em iniciar ou manter conversas</li>
-                        <li>Fala repetitiva ou ecolalia</li>
-                        <li>Uso literal da linguagem</li>
-                        <li>Dificuldade com linguagem não-verbal</li>
+        </section>
+
+        <!-- Sinais -->
+        <section id="sinais" class="secao alt">
+            <div class="largura">
+                <h2>Sinais que merecem atenção</h2>
+                <p>Os sinais costumam aparecer nos primeiros anos de vida. Nenhum sinal sozinho significa autismo, e só uma avaliação profissional pode dizer. Se algo chamar sua atenção, converse com o pediatra: <strong>procurar ajuda cedo nunca é exagero</strong>.</p>
+                <div class="cartoes quatro">
+                    <div class="cartao"><span class="icone" aria-hidden="true">💬</span><h3>Comunicação</h3><ul><li>Atraso ou perda da fala</li><li>Pouco uso de gestos, como apontar ou dar tchau</li><li>Repetir frases ouvidas (ecolalia)</li><li>Dificuldade em manter uma conversa</li></ul></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🤝</span><h3>Interação</h3><ul><li>Pouco contato visual</li><li>Não atender quando é chamado pelo nome</li><li>Pouco interesse em brincar junto</li><li>Dificuldade em entender o que o outro sente</li></ul></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🔁</span><h3>Rotinas e interesses</h3><ul><li>Movimentos repetidos (balançar, bater as mãos)</li><li>Enfileirar ou girar objetos</li><li>Interesses muito intensos</li><li>Grande dificuldade com mudanças</li></ul></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">👂</span><h3>Sentidos</h3><ul><li>Incômodo forte com barulhos, luzes ou roupas</li><li>Seletividade alimentar por textura</li><li>Busca por girar, pular, apertar</li><li>Pouca reação à dor ou ao frio</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagnóstico -->
+        <section id="diagnostico" class="secao">
+            <div class="largura duas">
+                <img src="images/diagnostico.webp" width="960" height="543" loading="lazy" alt="Ilustração de uma médica conversando com uma mãe e uma criança que brinca com blocos coloridos num consultório.">
+                <div>
+                    <h2>Como é o diagnóstico</h2>
+                    <p>O diagnóstico é <strong>clínico</strong>: não existe exame de sangue ou de imagem que identifique o autismo. Ele é feito por médico (neuropediatra, psiquiatra da infância ou pediatra com experiência), de preferência junto com uma equipe (psicologia, fonoaudiologia, terapia ocupacional), observando a criança e ouvindo a família.</p>
+                    <h3 class="subtitulo">Pelo SUS, o caminho costuma ser</h3>
+                    <ol class="passos">
+                        <li><strong>Unidade Básica de Saúde (UBS):</strong> leve suas observações ao pediatra ou médico de família. Anotar exemplos e gravar vídeos curtos ajuda muito.</li>
+                        <li><strong>Encaminhamento:</strong> a UBS pode encaminhar para um <strong>CER</strong> (Centro Especializado em Reabilitação) ou um <strong>CAPSi</strong> (Centro de Atenção Psicossocial Infantojuvenil), conforme a sua cidade.</li>
+                        <li><strong>Avaliação e plano:</strong> a equipe avalia e monta um plano de cuidado com as terapias indicadas.</li>
+                    </ol>
+                    <p class="nota">Desde a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13438.htm" rel="noopener">Lei 13.438/2017</a>, as consultas pediátricas do SUS devem usar um protocolo para avaliar riscos ao desenvolvimento nos primeiros 18 meses de vida. Adolescentes e adultos também podem ser diagnosticados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apoios -->
+        <section id="apoios" class="secao alt">
+            <div class="largura">
+                <h2>Apoios e intervenções</h2>
+                <p>Não existe um único tratamento nem “cura”, porque o autismo não é doença. O objetivo é <strong>desenvolver habilidades, reduzir sofrimento e dar autonomia</strong>, com um plano feito para cada pessoa.</p>
+                <div class="cartoes tres">
+                    <div class="cartao"><span class="icone" aria-hidden="true">🗣️</span><h3>Fonoaudiologia</h3><p>Fala, linguagem e comunicação, inclusive alternativa (figuras, pranchas, aplicativos).</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🧸</span><h3>Terapia ocupacional</h3><p>Autonomia no dia a dia (comer, vestir, brincar) e regulação sensorial.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🧠</span><h3>Psicologia</h3><p>Habilidades sociais, emoções e comportamento, com abordagens baseadas em evidências, como as que usam a análise do comportamento.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🏫</span><h3>Escola inclusiva</h3><p>Matrícula na escola comum, adaptações e Atendimento Educacional Especializado (AEE) quando necessário.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">👨‍👩‍👦</span><h3>Apoio à família</h3><p>Orientação para pais e cuidadores, que passam a maior parte do tempo com a criança. Cuidar de quem cuida também importa.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🩺</span><h3>Saúde geral</h3><p>Acompanhamento do sono, alimentação e outras condições que podem vir junto, como TDAH ou ansiedade.</p></div>
+                </div>
+                <p class="alerta">⚠️ Desconfie de quem promete “cura” do autismo, dietas milagrosas ou tratamentos caros sem comprovação científica. Na dúvida, pergunte à equipe que acompanha a criança.</p>
+            </div>
+        </section>
+
+        <!-- Direitos -->
+        <section id="direitos" class="secao">
+            <div class="largura">
+                <h2>Direitos no Brasil</h2>
+                <p>Pela <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012 (Lei Berenice Piana)</a>, a pessoa autista é considerada <strong>pessoa com deficiência para todos os efeitos legais</strong>. Isso garante os direitos abaixo, entre outros.</p>
+                <div class="cartoes tres">
+                    <div class="cartao"><h3>🏫 Escola</h3><p>A escola não pode recusar matrícula, e o gestor que recusar está sujeito a multa. Se for comprovada a necessidade, há direito a acompanhante especializado na sala comum.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012</a></div>
+                    <div class="cartao"><h3>🪪 Carteira CIPTEA</h3><p>A Carteira de Identificação da Pessoa com TEA facilita o atendimento prioritário. É emitida por órgãos estaduais ou municipais.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13977.htm" rel="noopener">Lei 13.977/2020 (Lei Romeo Mion)</a></div>
+                    <div class="cartao"><h3>⚖️ Inclusão e acessibilidade</h3><p>Igualdade de oportunidades, acessibilidade, atendimento prioritário e proteção contra discriminação.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" rel="noopener">Lei 13.146/2015 (Lei Brasileira de Inclusão)</a></div>
+                    <div class="cartao"><h3>💰 BPC/LOAS</h3><p>Benefício de um salário mínimo por mês para pessoas com deficiência de famílias de baixa renda, conforme os critérios do INSS. É preciso estar no CadÚnico, feito no CRAS.</p><a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS: BPC</a></div>
+                    <div class="cartao"><h3>🩺 Plano de saúde</h3><p>Desde 2022, as normas da ANS não permitem limitar o número de sessões com psicólogo, fonoaudiólogo, terapeuta ocupacional e fisioterapeuta quando há indicação médica.</p><a href="https://www.gov.br/ans/pt-br" rel="noopener">ANS (RN 541/2022)</a></div>
+                    <div class="cartao"><h3>🚗 Compra de carro</h3><p>Isenção de IPI na compra de veículo, também para quem conduz a pessoa autista, respeitando as regras e limites da lei.</p><a href="https://www.planalto.gov.br/ccivil_03/leis/l8989cons.htm" rel="noopener">Lei 8.989/1995</a></div>
+                </div>
+                <p class="nota">Este resumo é informativo e não substitui orientação jurídica. Se um direito for negado, procure a <strong>Defensoria Pública</strong> do seu estado (atendimento gratuito) ou o Ministério Público.</p>
+            </div>
+        </section>
+
+        <!-- Dia a dia -->
+        <section id="dia-a-dia" class="secao alt">
+            <div class="largura">
+                <h2>Ideias para o dia a dia</h2>
+                <p>Pequenas mudanças em casa ajudam muito, principalmente para crianças que precisam de previsibilidade.</p>
+                <div class="cartoes tres">
+                    <div class="cartao"><span class="icone" aria-hidden="true">🗓️</span><h3>Rotina visual</h3><p>Mostre o dia com figuras: “primeiro banho, depois desenho”. Saber o que vem a seguir acalma.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">⏳</span><h3>Avise antes das mudanças</h3><p>“Mais 5 minutos e vamos guardar.” Um timer visual ajuda a encerrar atividades sem crise.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🎧</span><h3>Pausas sensoriais</h3><p>Um cantinho calmo, abafadores de ruído e respiração lenta ajudam quando tudo fica “demais”.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">🚂</span><h3>Use os interesses</h3><p>Se ele ama trens, conte, leia e aprenda com trens. O interesse é uma porta, não um problema.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">💡</span><h3>Fale de forma clara</h3><p>Frases curtas e diretas, uma instrução por vez. Ironias e duplos sentidos podem confundir.</p></div>
+                    <div class="cartao"><span class="icone" aria-hidden="true">⭐</span><h3>Celebre conquistas</h3><p>Elogie o esforço e os pequenos avanços. Cada passo conta.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Para crianças -->
+        <section id="criancas" class="secao">
+            <div class="largura jogo">
+                <img src="labirinto/icons/icon-512.png" width="512" height="512" loading="lazy" alt="Ícone do jogo: um trenzinho azul sorridente sobre trilhos.">
+                <div>
+                    <h2>🚂 Para as crianças: Meus Labirintos</h2>
+                    <p>Um jogo calmo de labirintos com um trenzinho azul: <strong>sem tempo, sem erro e sem sons altos</strong>. Tem rotina “primeiro… depois…”, tempo de jogo com aviso suave, pausa para respirar, quadro de emoções, álbum de figurinhas e trenzinhos para colecionar.</p>
+                    <p>Funciona no celular e pode ser instalado na tela inicial para jogar sem internet.</p>
+                    <div class="botoes">
+                        <a class="botao principal" href="labirinto/index.html">Jogar agora</a>
+                        <a class="botao" href="labirinto/imprimir.html">🖨️ Labirintos para imprimir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Onde buscar apoio -->
+        <section id="apoio" class="secao alt">
+            <div class="largura duas">
+                <div>
+                    <h2>Onde buscar apoio</h2>
+                    <ul class="lista-links">
+                        <li><strong>UBS do seu bairro:</strong> porta de entrada do SUS para avaliação e encaminhamentos.</li>
+                        <li><strong>CRAS:</strong> cadastro no CadÚnico e orientação sobre benefícios sociais.</li>
+                        <li><strong>INSS:</strong> aplicativo/site Meu INSS ou telefone 135 para pedir o BPC.</li>
+                        <li><strong>Defensoria Pública:</strong> orientação jurídica gratuita quando um direito é negado.</li>
+                        <li><a href="https://www.ama.org.br/" rel="noopener">AMA, Associação de Amigos do Autista</a>: informação e apoio a famílias.</li>
+                        <li><a href="https://www.abraca.org.br/" rel="noopener">ABRAÇA, Associação Brasileira para Ação por Direitos das Pessoas Autistas</a>: organização de pessoas autistas e famílias.</li>
+                    </ul>
+                    <h3 class="subtitulo">Datas importantes</h3>
+                    <ul class="datas">
+                        <li><strong>2 de abril:</strong> Dia Mundial de Conscientização do Autismo (abril é o mês da conscientização, o “Abril Azul”).</li>
+                        <li><strong>18 de junho:</strong> Dia do Orgulho Autista.</li>
                     </ul>
                 </div>
-                
-                <div class="card">
-                    <i class="fas fa-users"></i>
-                    <h3>Interação Social</h3>
-                    <ul>
-                        <li>Dificuldade em estabelecer contato visual</li>
-                        <li>Dificuldade em entender expressões faciais</li>
-                        <li>Preferência por brincar sozinho</li>
-                        <li>Desafios para compreender regras sociais</li>
-                        <li>Dificuldade em compartilhar interesses</li>
-                    </ul>
-                </div>
-                
-                <div class="card">
-                    <i class="fas fa-sync-alt"></i>
-                    <h3>Comportamento</h3>
-                    <ul>
-                        <li>Movimentos repetitivos (estereotipias)</li>
-                        <li>Interesses intensos e específicos</li>
-                        <li>Resistência a mudanças na rotina</li>
-                        <li>Hiper ou hipossensibilidade sensorial</li>
-                        <li>Necessidade de rotinas e previsibilidade</li>
-                    </ul>
-                </div>
+                <img src="images/comunidade.webp" width="960" height="543" loading="lazy" alt="Ilustração de pessoas diversas, incluindo uma em cadeira de rodas, conectadas em roda em torno da palavra comunidade.">
             </div>
-            
-            <div class="callout">
-                <p><strong>É importante lembrar:</strong> A presença de alguns desses sinais não indica necessariamente autismo. Um diagnóstico deve ser feito por profissionais especializados.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="diagnostico" class="section">
-        <div class="container">
-            <h2>Diagnóstico</h2>
-            <div class="content-flex">
-                <div class="content-text">
-                    <p>O diagnóstico do TEA é clínico, realizado por uma equipe multiprofissional que pode incluir neurologistas, psiquiatras, psicólogos, fonoaudiólogos e terapeutas ocupacionais, entre outros.</p>
-                    <p>O processo diagnóstico geralmente envolve:</p>
-                    <ul>
-                        <li>Observação clínica</li>
-                        <li>Entrevistas com pais/cuidadores</li>
-                        <li>Avaliação do desenvolvimento</li>
-                        <li>Instrumentos específicos de avaliação para autismo</li>
-                        <li>Exames complementares para descartar outras condições</li>
-                    </ul>
-                    <p>O diagnóstico precoce é fundamental para iniciar intervenções o quanto antes, o que pode fazer grande diferença no desenvolvimento da criança.</p>
-                </div>
-                <div class="content-image">
-                    <img src="images/diagnostic.jpg.jpg" alt="Profissionais realizando avaliação diagnóstica">
-                </div>
+        <!-- Dúvidas -->
+        <section id="duvidas" class="secao">
+            <div class="largura estreita">
+                <h2>Dúvidas frequentes</h2>
+                <details><summary>Autismo tem cura?</summary><p>Autismo não é doença, é uma forma diferente de o cérebro funcionar, então não se fala em cura. Com apoio adequado, a pessoa desenvolve habilidades, ganha autonomia e qualidade de vida.</p></details>
+                <details><summary>Vacinas causam autismo?</summary><p>Não. Grandes estudos com milhões de crianças, em vários países, não encontraram relação entre vacinas e autismo. Manter a vacinação em dia protege seu filho e as outras crianças.</p></details>
+                <details><summary>O nível de suporte pode mudar?</summary><p>Sim. O nível descreve o apoio necessário naquele momento. Com o desenvolvimento e as intervenções, ele pode mudar.</p></details>
+                <details><summary>Meninas também são autistas?</summary><p>Sim. Em meninas, os sinais costumam ser mais discretos e o diagnóstico vem, em média, mais tarde. Por isso elas são subdiagnosticadas.</p></details>
+                <details><summary>Adultos podem receber o diagnóstico?</summary><p>Sim. Muitas pessoas só são diagnosticadas na adolescência ou na vida adulta, principalmente as que precisam de menos apoio. O diagnóstico tardio pode trazer autoconhecimento e acesso a direitos.</p></details>
+                <details><summary>Telas fazem mal para crianças autistas?</summary><p>Telas não causam autismo. O importante é o equilíbrio: tempo combinado, conteúdo calmo e de preferência com um adulto junto, deixando espaço para brincar, conversar e se movimentar.</p></details>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <section id="tratamentos" class="section green-bg">
-        <div class="container">
-            <h2>Intervenções e Apoios</h2>
-            <p class="subtitle">Não existe um único tratamento para o autismo, mas diversas abordagens que podem apoiar o desenvolvimento</p>
-            
-            <div class="content-flex">
-                <div class="content-text">
-                    <p>Cada abordagem atende a necessidades específicas, buscando proporcionar melhor qualidade de vida e desenvolvimento pleno.</p>
-                </div>
-                <div class="content-image">
-                    <img src="images/terapia_intervenção.jpg" alt="Terapia e intervenção para pessoas autistas">
-                </div>
-            </div>
-            
-            <div class="interventions">
-                <div class="intervention">
-                    <h3>Terapias Comportamentais</h3>
-                    <p>ABA, TEACCH, Denver, entre outras abordagens que trabalham habilidades específicas e comportamentos.</p>
-                </div>
-                
-                <div class="intervention">
-                    <h3>Fonoaudiologia</h3>
-                    <p>Fundamental para o desenvolvimento da comunicação, linguagem e habilidades sociais.</p>
-                </div>
-                
-                <div class="intervention">
-                    <h3>Terapia Ocupacional</h3>
-                    <p>Ajuda a desenvolver habilidades para vida diária e trabalha questões sensoriais.</p>
-                </div>
-                
-                <div class="intervention">
-                    <h3>Psicoterapia</h3>
-                    <p>Apoio emocional e desenvolvimento de habilidades sociais e autoconhecimento.</p>
-                </div>
-                
-                <div class="intervention">
-                    <h3>Intervenção Educacional</h3>
-                    <p>Adaptações no ambiente escolar e estratégias pedagógicas inclusivas.</p>
-                </div>
-                
-                <div class="intervention">
-                    <h3>Apoio Familiar</h3>
-                    <p>Orientação para famílias sobre como apoiar a pessoa autista no dia a dia.</p>
-                </div>
-            </div>
-            
-            <div class="callout">
-                <p>Cada pessoa autista é única e responde de forma diferente às intervenções. O ideal é um plano personalizado que considere as necessidades, desafios e potencialidades específicas de cada indivíduo.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="direitos" class="section">
-        <div class="container">
-            <h2>Direitos das Pessoas Autistas no Brasil</h2>
-            
-            <div class="content-flex">
-                <div class="content-text">
-                    <p>Conhecer seus direitos é fundamental para garantir acesso a serviços, benefícios e oportunidades garantidos por lei.</p>
-                </div>
-                <div class="content-text">
-                    <p>A <strong>Lei Berenice Piana</strong> (Lei 12.764/2012) foi um marco importante na garantia de direitos para pessoas autistas no Brasil, equiparando legalmente o TEA a uma deficiência para todos os efeitos legais.</p>
-                    <p>Conhecer e reivindicar esses direitos é essencial para garantir inclusão, acesso a serviços e qualidade de vida.</p>
-                </div>
-            </div>
-            
-            <div class="rights-cards">
-                <div class="rights-card">
-                    <h3>Lei Berenice Piana (12.764/2012)</h3>
-                    <p>Institui a Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista, garantindo direitos como diagnóstico precoce, tratamentos multidisciplinares e inclusão escolar.</p>
-                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" target="_blank" class="btn-pequeno">Ver lei completa</a>
-                </div>
-                
-                <div class="rights-card">
-                    <h3>Carteira de Identificação da Pessoa com TEA</h3>
-                    <p>Documento que garante prioridade em atendimentos públicos e privados (Lei 13.977/2020).</p>
-                    <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13977.htm" target="_blank" class="btn-pequeno">Saiba como obter</a>
-                </div>
-                
-                <div class="rights-card">
-                    <h3>Benefício de Prestação Continuada (BPC)</h3>
-                    <p>Benefício no valor de um salário mínimo para pessoas com deficiência em situação de vulnerabilidade social.</p>
-                    <a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" target="_blank" class="btn-pequeno">Como solicitar</a>
-                </div>
-                
-                <div class="rights-card">
-                    <h3>Educação Inclusiva</h3>
-                    <p>Direito a matricular-se em escolas regulares com suportes necessários, sem custo adicional.</p>
-                    <a href="https://www.gov.br/mec/pt-br/assuntos/news/educacao-inclusiva-1" target="_blank" class="btn-pequeno">Mais informações</a>
-                </div>
-                
-                <div class="rights-card">
-                    <h3>Isenções Fiscais</h3>
-                    <p>Possibilidade de isenção de IPI, ICMS, IPVA e IOF na compra de veículos adaptados, entre outros benefícios.</p>
-                    <a href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/isencoes/ipi-iof-pessoas-com-deficiencia" target="_blank" class="btn-pequeno">Verificar isenções</a>
-                </div>
-            </div>
-            
-            <a href="#recursos" class="btn">Saiba mais sobre recursos e direitos</a>
-        </div>
-    </section>
-
-    <section id="depoimentos" class="section">
-        <div class="container">
-            <h2>Histórias e Depoimentos</h2>
-            <p class="subtitle">Experiências reais de famílias e pessoas autistas</p>
-            
-            <div class="testimonials">
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">"Quando soubemos do diagnóstico do nosso filho, ficamos perdidos. Graças às informações e ao apoio de outras famílias, conseguimos entender melhor como ajudá-lo. Hoje ele está se desenvolvendo de uma forma que não imaginávamos possível. Cada conquista é celebrada como uma grande vitória."</p>
-                        <p class="testimonial-author">Marta Silva <span>- Mãe do Pedro, 7 anos</span></p>
-                    </div>
-                </div>
-                
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">"Fui diagnosticado com autismo apenas aos 25 anos. Finalmente pude entender porque me sentia tão diferente durante toda a minha vida. Conhecer outras pessoas no espectro e ter acesso aos recursos certos mudou completamente minha forma de enxergar o mundo e a mim mesmo."</p>
-                        <p class="testimonial-author">Carlos Mendes <span>- Adulto autista, 32 anos</span></p>
-                    </div>
-                </div>
-                
-                <div class="testimonial-item">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">"Na escola, minha filha enfrentava grandes dificuldades até implementarmos as adaptações necessárias. O conhecimento dos direitos garantidos por lei e uma parceria com os educadores fez toda a diferença. Hoje ela adora ir à escola e tem feito amizades pela primeira vez."</p>
-                        <p class="testimonial-author">Ana Paula Rodrigues <span>- Mãe da Luiza, 9 anos</span></p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center">
-                <a href="#contato" class="btn">Compartilhe sua história</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="recursos" class="section purple-bg">
-        <div class="container">
-            <h2>Recursos e Apoio</h2>
-            
-            <div class="content-flex">
-                <div class="content-text">
-                    <p>Contar com uma rede de apoio e recursos adequados faz toda a diferença na jornada de famílias e pessoas autistas.</p>
-                </div>
-                <div class="content-image">
-                    <img src="images/resources-community.jpg.jpg" alt="Comunidade e recursos de apoio para pessoas autistas">
-                </div>
-            </div>
-            
-            <div class="resources">
-                <div class="resource">
-                    <h3>Associações e ONGs</h3>
-                    <ul>
-                        <li><a href="https://www.abraca.org.br/" target="_blank">Associação Brasileira de Autismo (ABRA)</a></li>
-                        <li><a href="https://www.ama.org.br/" target="_blank">Associação de Amigos do Autista (AMA)</a></li>
-                        <li><a href="https://www.moab.org.br/" target="_blank">Movimento Orgulho Autista Brasil</a></li>
-                        <li><a href="https://institutoneurosaber.com.br/" target="_blank">Instituto Neurosaber</a></li>
-                        <li><a href="https://www.reviravoltaautismo.org.br/" target="_blank">ReviravoltA</a></li>
-                    </ul>
-                </div>
-                
-                <div class="resource">
-                    <h3>Material de Apoio</h3>
-                    <ul>
-                        <li><a href="https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-com-deficiencia/publicacoes-1" target="_blank">Cartilhas informativas</a></li>
-                        <li><a href="https://www.facebook.com/groups/autismobrasil/" target="_blank">Grupos de apoio online</a></li>
-                        <li><a href="https://www.youtube.com/c/InstitutoNeurosaber" target="_blank">Canais no YouTube</a></li>
-                        <li><a href="https://www.amazon.com.br/s?k=livros+sobre+autismo" target="_blank">Livros especializados</a></li>
-                        <li><a href="https://play.google.com/store/apps/details?id=com.auticiel.ablascoolpt" target="_blank">Aplicativos de comunicação alternativa</a></li>
-                    </ul>
-                </div>
-                
-                <div class="resource">
-                    <h3>CAPs e Serviços Públicos</h3>
-                    <ul>
-                        <li><a href="https://www.gov.br/saude/pt-br/acesso-a-informacao/acoes-e-programas/centro-de-atencao-psicossocial-caps" target="_blank">Centros de Atenção Psicossocial (CAPS)</a></li>
-                        <li><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/atendimento-a-pessoa-com-deficiencia-no-sus" target="_blank">Atendimento pelo SUS</a></li>
-                        <li><a href="https://aps.saude.gov.br/ape/nasf" target="_blank">Núcleos de Apoio à Saúde da Família (NASF)</a></li>
-                        <li><a href="https://www.gov.br/saude/pt-br/acesso-a-informacao/acoes-e-programas/centro-especializado-em-reabilitacao-cer" target="_blank">Centros Especializados em Reabilitação (CER)</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="eventos" class="section green-bg">
-        <div class="container">
-            <h2>Eventos e Capacitação</h2>
-            <p class="subtitle">Fique por dentro dos próximos eventos sobre autismo no Brasil</p>
-            
-            <div class="eventos-grid">
-                <div class="evento-card">
-                    <div class="evento-data">
-                        <span class="evento-dia">18</span>
-                        <span class="evento-mes">Maio</span>
-                    </div>
-                    <div class="evento-info">
-                        <h3>Simpósio Brasileiro de Autismo</h3>
-                        <p class="evento-local"><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
-                        <p>Evento científico com palestras de especialistas nacionais e internacionais sobre os avanços nas pesquisas e intervenções em TEA.</p>
-                        <a href="https://simposioautismo.com.br" target="_blank" class="btn-pequeno">Inscreva-se</a>
-                    </div>
-                </div>
-                
-                <div class="evento-card">
-                    <div class="evento-data">
-                        <span class="evento-dia">05</span>
-                        <span class="evento-mes">Jun</span>
-                    </div>
-                    <div class="evento-info">
-                        <h3>Workshop para Famílias</h3>
-                        <p class="evento-local"><i class="fas fa-map-marker-alt"></i> Online</p>
-                        <p>Capacitação para pais e familiares sobre estratégias práticas para lidar com os desafios do dia a dia e promover o desenvolvimento.</p>
-                        <a href="https://workshop-tea-familias.com.br" target="_blank" class="btn-pequeno">Saiba Mais</a>
-                    </div>
-                </div>
-                
-                <div class="evento-card">
-                    <div class="evento-data">
-                        <span class="evento-dia">22</span>
-                        <span class="evento-mes">Jul</span>
-                    </div>
-                    <div class="evento-info">
-                        <h3>Formação em ABA</h3>
-                        <p class="evento-local"><i class="fas fa-map-marker-alt"></i> Rio de Janeiro, RJ</p>
-                        <p>Curso intensivo sobre Análise do Comportamento Aplicada para profissionais da saúde e educação que trabalham com pessoas autistas.</p>
-                        <a href="https://formacao-aba.com.br" target="_blank" class="btn-pequeno">Inscreva-se</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="calendario-wrapper">
-                <div class="calendario-header">
-                    <h3><i class="far fa-calendar-alt"></i> Calendário de Eventos</h3>
-                    <div class="calendario-nav">
-                        <button class="calendario-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
-                        <span id="currentMonth">Maio 2025</span>
-                        <button class="calendario-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-                <div class="calendario" id="calendario">
-                    <!-- Cabeçalho do calendário -->
-                    <div class="dia-da-semana">Domingo</div>
-                    <div class="dia-da-semana">Segunda</div>
-                    <div class="dia-da-semana">Terça</div>
-                    <div class="dia-da-semana">Quarta</div>
-                    <div class="dia-da-semana">Quinta</div>
-                    <div class="dia-da-semana">Sexta</div>
-                    <div class="dia-da-semana">Sábado</div>
-                    
-                    <!-- Dias serão populados via JavaScript -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="faq" class="section blue-bg">
-        <div class="container">
-            <h2>Perguntas Frequentes</h2>
-            <p class="subtitle">Respostas para as dúvidas mais comuns sobre o Transtorno do Espectro Autista</p>
-            
-            <div class="faq-container">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>O autismo tem cura?</h3>
-                        <span class="toggle-icon"><i class="fas fa-plus"></i></span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>O autismo não é uma doença, mas uma condição de neurodesenvolvimento, portanto não falamos em cura. Com diagnóstico precoce e intervenções adequadas, muitas pessoas autistas podem desenvolver habilidades, superar desafios e viver de forma plena e independente, de acordo com seu perfil e necessidades.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Vacinas causam autismo?</h3>
-                        <span class="toggle-icon"><i class="fas fa-plus"></i></span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Não. Diversos estudos científicos rigorosos comprovaram que não existe relação entre vacinas e o desenvolvimento do autismo. Esta informação equivocada surgiu a partir de um estudo fraudulento que já foi desmentido pela comunidade científica.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Como é feito o diagnóstico de autismo?</h3>
-                        <span class="toggle-icon"><i class="fas fa-plus"></i></span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>O diagnóstico é clínico, realizado por equipe multidisciplinar que pode incluir neurologista, psiquiatra, psicólogo e outros especialistas. São utilizados critérios estabelecidos internacionalmente (como o DSM-5), entrevistas com familiares, observação clínica e instrumentos específicos de avaliação.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Autismo afeta apenas crianças?</h3>
-                        <span class="toggle-icon"><i class="fas fa-plus"></i></span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Não, o autismo é uma condição que acompanha a pessoa por toda a vida. Muitos adultos recebem diagnóstico tardio. As manifestações podem mudar ao longo da vida, assim como as necessidades de apoio, mas a condição em si permanece.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Pessoas autistas conseguem trabalhar e estudar?</h3>
-                        <span class="toggle-icon"><i class="fas fa-plus"></i></span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Sim! Com os apoios adequados, pessoas autistas podem estudar, trabalhar e ter vida independente. Muitas têm habilidades especiais em áreas específicas que podem ser valorizadas no mercado de trabalho. Existem empresas com programas específicos de inclusão para neurodiversos.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contato" class="section">
-        <div class="container">
-            <h2>Entre em Contato</h2>
-            <p class="subtitle">Tire suas dúvidas ou compartilhe sua experiência conosco</p>
-            
-            <div class="contact-form">
-                <form id="formContato">
-                    <div class="form-group">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" name="nome" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="assunto">Assunto</label>
-                        <select id="assunto" name="assunto">
-                            <option value="duvida">Dúvida</option>
-                            <option value="depoimento">Compartilhar experiência</option>
-                            <option value="sugestao">Sugestão</option>
-                            <option value="outro">Outro</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="mensagem">Mensagem</label>
-                        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
-                    </div>
-                    
-                    <button type="submit" class="btn">Enviar</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <h2>Portal Autismo</h2>
-                    <p>Informação, acolhimento e inclusão</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h3>Menu Rápido</h3>
-                    <ul>
-                        <li><a href="#sobre">O que é Autismo</a></li>
-                        <li><a href="#sinais">Sinais e Sintomas</a></li>
-                        <li><a href="#diagnostico">Diagnóstico</a></li>
-                        <li><a href="#tratamentos">Intervenções</a></li>
-                        <li><a href="#direitos">Direitos</a></li>
-                        <li><a href="#depoimentos">Depoimentos</a></li>
-                        <li><a href="#eventos">Eventos</a></li>
-                        <li><a href="#faq">Perguntas Frequentes</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-social">
-                    <h3>Siga-nos</h3>
-                    <div class="social-icons">
-                        <a href="https://www.facebook.com/portalautismobrasil" target="_blank"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/portalautismo" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.youtube.com/c/portalautismo" target="_blank"><i class="fab fa-youtube"></i></a>
-                        <a href="https://twitter.com/portalautismo" target="_blank"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2025 Portal Autismo - Todos os direitos reservados</p>
-                <p>Este site tem caráter informativo e não substitui o aconselhamento médico profissional.</p>
-            </div>
+    <footer class="rodape">
+        <div class="largura">
+            <p><strong>🧩 Portal Autismo</strong>: site informativo feito por uma família, com carinho. O conteúdo não substitui a avaliação de profissionais de saúde.</p>
+            <p class="fontes">Fontes: <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43464" rel="noopener">IBGE, Censo 2022</a> · <a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, MMWR 2025</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012</a> · <a href="https://www.gov.br/ans/pt-br" rel="noopener">ANS</a> · <a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS</a></p>
+            <p><a href="#inicio">↑ Voltar ao topo</a> · <a href="labirinto/index.html">🚂 Meus Labirintos</a> · Atualizado em dezembro de 2026</p>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="js/portal.js"></script>
 </body>
 </html>
