@@ -6,6 +6,7 @@
     // Usa as preferências do jogo: tema, nome, trem escolhido e voz.
     var jogo = {};
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
+    if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     (function tema() {
         var t = jogo.tema || 'auto';
         if (t === 'auto') { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'noite' : 'mar'; }
@@ -77,7 +78,11 @@
     ];
 
     var CHAVE = 'historias-pais';
-    function minhas() { try { return JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (e) { return []; } }
+    function minhas() {
+        var l = []; try { l = JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (e) {}
+        if (!Array.isArray(l)) return [];
+        return l.filter(function (h) { return h && typeof h === 'object' && Array.isArray(h.paginas) && h.paginas.length; });
+    }
     function salvarMinhas(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch (e) { alert('Não foi possível salvar neste aparelho.'); } }
 
     function personalizar(t) { return nome ? t.replace(/^Hoje eu /, 'Hoje eu, ' + nome + ', ') : t; }

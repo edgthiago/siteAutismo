@@ -5,6 +5,7 @@
 
     var jogo = {};
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
+    if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var hora = new Date().getHours();
     var t = jogo.tema || 'auto';
     if (t === 'auto') t = (hora >= 19 || hora < 6) ? 'noite' : 'mar';
@@ -35,8 +36,9 @@
     var CHAVE = 'rotina-v1';
     var st = {};
     try { st = JSON.parse(localStorage.getItem(CHAVE) || '{}'); } catch (e) {}
-    st.listas = st.listas || {};
-    st.feitos = st.feitos || {};
+    if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
+    st.listas = (st.listas && typeof st.listas === 'object') ? st.listas : {};
+    st.feitos = (st.feitos && typeof st.feitos === 'object') ? st.feitos : {};
     PERIODOS.forEach(function (p) { if (!Array.isArray(st.listas[p.id])) st.listas[p.id] = p.padrao.map(doCatalogo); });
     var hoje = (function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
     if (st.dia !== hoje) { st.dia = hoje; st.feitos = {}; }

@@ -34,6 +34,7 @@
     var CH = 'portal-passos';
     var feitos = {};
     try { feitos = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
+    if (!feitos || typeof feitos !== 'object' || Array.isArray(feitos)) feitos = {};
     function salvar() { try { localStorage.setItem(CH, JSON.stringify(feitos)); } catch (e) {} }
     var total = 0, box = document.getElementById('listas');
     GRUPOS.forEach(function (g) {

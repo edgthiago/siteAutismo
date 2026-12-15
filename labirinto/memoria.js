@@ -5,6 +5,7 @@
 
     var jogo = {};
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
+    if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var h = new Date().getHours(), t = jogo.tema || 'auto';
     if (t === 'auto') t = (h >= 19 || h < 6) ? 'noite' : 'mar';
     document.body.setAttribute('data-theme', t);
@@ -23,6 +24,7 @@
     var PARES = [2, 3, 4, 6];
     var CH = 'memoria-v1', st = {};
     try { st = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
+    if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
     st.pares = PARES.indexOf(st.pares) >= 0 ? st.pares : 3; st.tema = st.tema || 'misturado';
     function salvar() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
 

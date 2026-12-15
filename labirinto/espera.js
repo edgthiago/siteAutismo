@@ -5,6 +5,7 @@
 
     var jogo = {};
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
+    if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var h = new Date().getHours(), t = jogo.tema || 'auto';
     if (t === 'auto') t = (h >= 19 || h < 6) ? 'noite' : 'mar';
     document.body.setAttribute('data-theme', t);
@@ -29,7 +30,8 @@
     var CH = 'espera-v1';
     var st = {};
     try { st = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
-    st.min = st.min || 5; if (st.depois == null) st.depois = '';
+    if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
+    st.min = TEMPOS.indexOf(+st.min) >= 0 ? +st.min : 5; if (st.depois == null) st.depois = '';
     function salvar() { try { localStorage.setItem(CH, JSON.stringify(st)); } catch (e) {} }
 
     function grupo(el, itens, atual, cb) {
@@ -48,6 +50,9 @@
         grupo($('depois'), DEPOIS.map(function (d) { return { v: d[0], html: '<span aria-hidden="true">' + d[1] + '</span>' + (d[2] || d[0]), label: d[2] || d[0] }; }), st.depois,
             function (v) { st.depois = v; salvar(); telaEscolha(); });
     }
+    var FRASE = { 'Lanche': 'do lanche', 'Almoço': 'do almoço', 'Jantar': 'do jantar', 'Banho': 'do banho', 'Dormir': 'de dormir', 'Sair de casa': 'de sair de casa',
+        'Escola': 'da escola', 'Guardar brinquedos': 'de guardar os brinquedos', 'Escovar os dentes': 'de escovar os dentes', 'Parque': 'do parque', 'Labirintos': 'dos labirintos' };
+    function horaDe() { return 'hora ' + (FRASE[st.depois] || 'de: ' + String(st.depois).toLowerCase()); }   // "hora do lanche"
     function emojiDepois() { var d = DEPOIS.filter(function (x) { return x[0] === st.depois; })[0]; return d && d[0] ? d[1] : '🚉'; }
 
     /* ---------- Contagem (baseada no relógio, segue certa com a tela apagada) ---------- */
@@ -108,13 +113,13 @@
         $('estacao').textContent = emojiDepois();
         $('tAgora').textContent = st.depois ? 'Quando o trem chegar: ' + st.depois.toLowerCase() + '.' : 'Esperando o trem chegar…';
         clearInterval(laco); laco = setInterval(tique, 1000); tique(); manterTela(true);
-        falar(st.depois ? 'Quando o trem chegar, é hora de: ' + st.depois : 'Vamos esperar o trem chegar.');
+        falar(st.depois ? 'Quando o trem chegar, é ' + horaDe() + '.' : 'Vamos esperar o trem chegar.');
     }
     function parar() { clearInterval(laco); laco = null; manterTela(false); $('contando').hidden = true; $('escolha').hidden = false; telaEscolha(); }
     function chegou() {
         clearInterval(laco); laco = null; manterTela(false); piui();
         $('chegouEmoji').textContent = emojiDepois();
-        var txt = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (st.depois ? 'Agora é hora de: ' + st.depois.toLowerCase() + '.' : 'Você esperou até o fim.');
+        var txt = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + (st.depois ? 'Agora é ' + horaDe() + '!' : 'Você esperou até o fim.');
         $('chegouTexto').textContent = txt; $('chegou').hidden = false; $('btnOk').focus(); falar('O trem chegou! ' + txt);
     }
 

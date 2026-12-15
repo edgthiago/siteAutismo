@@ -104,7 +104,14 @@
     };
     try {
         var lido = JSON.parse(localStorage.getItem(KEY) || '{}');
-        for (var k in lido) { if (k in salvo) salvo[k] = lido[k]; }
+        for (var k in lido) {   // só aceita valores do tipo certo (protege contra dados velhos ou cópia estragada)
+            if (!(k in salvo)) continue;
+            var d = salvo[k], v = lido[k];
+            var ok = d === null ? (v === null || typeof v === 'number') : Array.isArray(d) ? Array.isArray(v) : (v !== null && typeof v === typeof d && !Array.isArray(v));
+            if (!ok) continue;
+            salvo[k] = (typeof d === 'object' && d && !Array.isArray(d) && k === 'rotina') ? Object.assign({}, d, v) : v;
+        }
+        salvo.familia = salvo.familia.filter(function (f) { return f && typeof f === 'object' && f.id; });
         if (salvo.avatar === '🚂' && !lido.avatarEscolhido) salvo.avatar = 'trem-azul';
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
@@ -313,7 +320,7 @@
         var ix = NIVEIS.indexOf(L.nivel), podeSubir = ix < NIVEIS.length - 1 && salvo.porNivel[L.nivel.id] % 3 === 0;
         $('vitEmoji').textContent = salvo.meta;
         $('vitoria').querySelector('h2').textContent = comNome((ehTrem() ? MENSAGENS_TREM : MENSAGENS)[(Math.random() * 4) | 0]);
-        var texto = 'Você ganhou uma estrela ⭐ Já são ' + salvo.estrelas + '.';
+        var texto = 'Você ganhou uma estrela ⭐ ' + (salvo.estrelas === 1 ? 'É a sua primeira!' : 'Já são ' + salvo.estrelas + '.');
         if (L.passTotal && L.passLevados.length === L.passTotal) texto += ' Levou ' + listaNomes(L.passLevados) + ' até a estação!';
         else if (L.passTotal) texto += ' Levou ' + L.passPegos + ' de ' + L.passTotal + (L.passTotal === 1 ? ' passageiro.' : ' passageiros.');
         var novos = SEQ.filter(function (it, i) { return limite(i) === salvo.concluidos; });
