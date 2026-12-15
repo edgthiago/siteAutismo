@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Labirintos</title>
+    <meta name="description" content="Labirintos calmos e sem pressa: sem tempo, sem erro, sem sons altos.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="mar">
+    <a class="skip" href="#jogo">Ir para o jogo</a>
+
+    <header class="topo">
+        <h1>🧩 Meus Labirintos</h1>
+        <div class="estrelas" aria-live="polite">
+            <span aria-hidden="true">⭐</span>
+            <span id="totalEstrelas">0</span>
+            <span class="sr">estrelas ganhas</span>
+        </div>
+    </header>
+
+    <main id="jogo">
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite">Use as setas, ou arraste o dedo.</p>
+
+        <div class="tabuleiro" id="tabuleiro">
+            <canvas id="canvas" aria-label="Labirinto. Leve o personagem até o objetivo." tabindex="0"></canvas>
+        </div>
+
+        <div class="direcoes" aria-label="Botões de direção">
+            <button class="dir cima" data-dir="up" aria-label="Para cima">▲</button>
+            <button class="dir esq" data-dir="left" aria-label="Para a esquerda">◀</button>
+            <button class="dir baixo" data-dir="down" aria-label="Para baixo">▼</button>
+            <button class="dir dir-d" data-dir="right" aria-label="Para a direita">▶</button>
+        </div>
+
+        <div class="acoes">
+            <button id="btnAjuda" class="btn" aria-pressed="false">💡 Mostrar caminho</button>
+            <button id="btnRepetir" class="btn">🔁 Repetir este</button>
+            <button id="btnNovo" class="btn principal">✨ Novo labirinto</button>
+            <button id="btnPausa" class="btn">🌬️ Pausa calma</button>
+        </div>
+
+        <p class="info">Labirinto nº <strong id="numLabirinto">1</strong> · tamanho <strong id="nomeNivel">Fácil</strong></p>
+
+        <section class="painel" aria-labelledby="tNivel">
+            <h2 id="tNivel">Tamanho</h2>
+            <div class="grupo" id="grupoNivel" role="radiogroup" aria-labelledby="tNivel"></div>
+        </section>
+
+        <details class="painel">
+            <summary>🎨 Escolher personagem e cores</summary>
+            <h3>Personagem</h3>
+            <div class="grupo" id="grupoAvatar" role="radiogroup" aria-label="Personagem"></div>
+            <h3>Objetivo</h3>
+            <div class="grupo" id="grupoMeta" role="radiogroup" aria-label="Objetivo"></div>
+            <h3>Cores</h3>
+            <div class="grupo" id="grupoTema" role="radiogroup" aria-label="Cores"></div>
+            <h3>Conforto</h3>
+            <label class="opcao"><input type="checkbox" id="optSom"> Sons suaves</label>
+            <label class="opcao"><input type="checkbox" id="optRastro" checked> Mostrar por onde passei</label>
+            <label class="opcao"><input type="checkbox" id="optMov"> Menos movimento (sem animações)</label>
+        </details>
+
+        <details class="painel">
+            <summary>👨‍👩‍👦 Para os pais e cuidadores</summary>
+            <ul class="notas">
+                <li>Não há tempo, pontuação negativa nem “errar”. Parede só bloqueia, sem som ou aviso.</li>
+                <li>O mesmo número gera sempre o mesmo labirinto. Use <em>Repetir este</em> se seu filho gostar de repetição.</li>
+                <li>Os tamanhos crescem aos poucos. Deixe ele escolher quando subir.</li>
+                <li>Combine o fim da atividade antes: “mais 2 labirintos e depois lanche”. O botão <em>Pausa calma</em> ajuda a desacelerar.</li>
+                <li>Tudo fica salvo apenas neste aparelho. Nada é enviado para a internet.</li>
+            </ul>
+            <p class="info">Labirintos completados: <strong id="statTotal">0</strong>
+               <button class="btn pequeno" id="btnZerar">Zerar progresso</button></p>
+        </details>
+
+        <p class="voltar"><a href="../index.html">← Voltar ao Portal Autismo</a></p>
+    </main>
+
+    <!-- Parabéns -->
+    <div class="sobreposicao" id="vitoria" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tVit">
+            <div class="grande" id="vitEmoji" aria-hidden="true">🎉</div>
+            <h2 id="tVit">Você conseguiu!</h2>
+            <p id="vitTexto">Muito bem!</p>
+            <div class="acoes centro">
+                <button class="btn principal" id="vitProximo">✨ Próximo labirinto</button>
+                <button class="btn" id="vitSubir" hidden>🚀 Tentar um maior</button>
+                <button class="btn" id="vitRepetir">🔁 Fazer de novo</button>
+                <button class="btn" id="vitPausa">🌬️ Pausa calma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pausa calma -->
+    <div class="sobreposicao" id="pausa" hidden>
+        <div class="cartao" role="dialog" aria-modal="true" aria-labelledby="tPausa">
+            <h2 id="tPausa">Pausa calma</h2>
+            <div class="respiracao" id="respiracao" aria-hidden="true"></div>
+            <p id="pausaTexto" aria-live="polite">Respire fundo…</p>
+            <button class="btn principal" id="pausaFechar">Voltar ao labirinto</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
