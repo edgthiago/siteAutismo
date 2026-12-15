@@ -143,3 +143,11 @@ label.btn { display:inline-flex; align-items:center; cursor:pointer; }
 .vit-fig { font-size: 1.05rem; margin: 8px 0; }
 .vit-fig[hidden] { display:none; }
 .fig-nova { font-size: 2rem; vertical-align: middle; }
+
+/* abas do álbum */
+.album-abas { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin: 8px 0 4px; }
+.aba { font: inherit; font-weight: 800; font-size: .95rem; border: 2px solid var(--destaque); border-radius: 999px; padding: 6px 12px; min-height: 40px; background: var(--cartao); color: var(--texto); cursor: pointer; }
+.aba.ativa { background: var(--destaque); color: #fff; }
+body[data-theme="noite"] .aba.ativa { color: #10192b; }
+.fig span canvas { display:block; margin: 0 auto; }
+.vit-fig canvas { vertical-align: middle; }
