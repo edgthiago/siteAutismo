@@ -21,3 +21,8 @@ body.menos-mov .m-dentro { transition: none; }
 body:not(.menos-mov) .m-carta.par .m-frente { animation: m-pula .5s ease; }
 @keyframes m-pula { 50% { transform: rotateY(180deg) scale(1.08); } }
 .m-grade, .m-carta { touch-action: manipulation; }
+
+.m-carta.dica .m-verso { animation: m-brilha .8s ease-in-out 3; }
+@keyframes m-brilha { 50% { filter: brightness(1.5); transform: scale(1.06); } }
+body.menos-mov .m-carta.dica .m-verso { animation: none; outline: 4px solid #f1c40f; }
+@media (prefers-reduced-motion: reduce) { .m-dentro { transition: none; } .m-carta.par .m-frente, .m-carta.dica .m-verso { animation: none; } .m-carta.dica .m-verso { outline: 4px solid #f1c40f; } }

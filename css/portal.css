@@ -158,3 +158,16 @@ html.escuro .rodape { background: #0f141c; }
 }
 @media (min-width: 1081px) { .topo-linha { flex-wrap: nowrap; } }
 html { scroll-padding-top: 90px; }
+
+/* Impressão: só o conteúdo, em preto no branco, com o endereço dos links */
+@media print {
+    .topo, .pular, .voltar, .heroi .botoes, .rodape nav, #voltarTopo { display: none !important; }
+    html, body, .secao, .secao.alt, .heroi, .rodape { background: #fff !important; color: #000 !important; }
+    .secao, .heroi { padding: 10px 0 !important; }
+    .rodape { padding: 8px 0 !important; }
+    .rodape a, a { color: #000 !important; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .78em; word-break: break-all; font-weight: 400; }
+    h2, h3, summary { break-after: avoid; }
+    details, li, .cartao, .card { break-inside: avoid; }
+    * { box-shadow: none !important; }
+}

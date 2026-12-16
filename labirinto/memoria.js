@@ -21,7 +21,7 @@
         { id: 'misturado', nome: '🎲 Misturado' }, { id: 'familia', nome: '👨‍👩‍👦 Família' }, { id: 'trens', nome: '🚂 Trenzinhos' },
         { id: 'bichos', nome: '🐾 Bichos' }, { id: 'veiculos', nome: '🚗 Veículos' }, { id: 'ursos', nome: '🐻 Ursos' }
     ];
-    var PARES = [2, 3, 4, 6];
+    var PARES = [2, 3, 4, 6, 8];
     var CH = 'memoria-v1', st = {};
     try { st = JSON.parse(localStorage.getItem(CH) || '{}'); } catch (e) {}
     if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
@@ -66,8 +66,16 @@
         N.desenharTrem(cv.getContext('2d'), 80, 86, 136, 1, est); cv.setAttribute('aria-hidden', 'true'); return cv;
     }
 
-    var cartas = [], abertas = [], pares = 0, travado = false, jogadas = 0;
+    var cartas = [], abertas = [], pares = 0, travado = false, jogadas = 0, volta = null, fimT = null, dicaT = null;
+    function texto() { return pares + ' de ' + st.pares + ' pares'; }
+    function desvirar() {          // devolve as duas cartas erradas ao verso (na hora ou quando o tempo acaba)
+        if (!volta) return;
+        clearTimeout(volta.t); var v = volta; volta = null;
+        v.cartas.forEach(function (x) { x.virada = false; x.el.classList.remove('virada'); x.el.setAttribute('aria-label', 'Carta virada para baixo'); });
+        abertas = []; travado = false; $('msg').textContent = 'Encontre os pares! ' + texto() + '.';
+    }
     function novo() {
+        clearTimeout(volta && volta.t); volta = null; clearTimeout(fimT); clearTimeout(dicaT);   // nada do jogo anterior pode mexer neste
         $('fim').hidden = true;
         var pool = embaralhar(itensDoTema(st.tema).slice());
         var n = st.pares;
@@ -92,7 +100,7 @@
             else if (c.it.urso) { var cu = document.createElement('canvas'); cu.width = cu.height = 160; cu.setAttribute('aria-hidden', 'true'); N.desenharUrso(cu.getContext('2d'), 80, 86, 136, 1, c.it.urso); frente.appendChild(cu); }
             else { var e = document.createElement('span'); e.className = 'm-e'; e.setAttribute('aria-hidden', 'true'); e.textContent = c.it.e; frente.appendChild(e); }
             var nm = document.createElement('span'); nm.className = 'm-nome'; nm.textContent = c.it.nome.replace(/^Trenzinho (de |do |da |dos |das )?/, ''); frente.appendChild(nm);
-            dentro.appendChild(verso); dentro.appendChild(frente); b.appendChild(dentro);
+            dentro.setAttribute('aria-hidden', 'true'); dentro.appendChild(verso); dentro.appendChild(frente); b.appendChild(dentro);   // o nome da carta só é lido quando ela vira (aria-label do botão)
             b.addEventListener('click', function () { virar(i); });
             c.el = b; g.appendChild(b);
         });
@@ -100,7 +108,9 @@
     }
     function virar(i) {
         var c = cartas[i];
-        if (travado || c.virada || c.par) return;
+        if (c.virada || c.par) return;
+        if (travado) { desvirar(); }          // tocou numa carta nova enquanto as erradas voltavam: não faz esperar
+        cartas.forEach(function (x) { x.el.classList.remove('dica'); });
         c.virada = true; c.el.classList.add('virada'); c.el.setAttribute('aria-label', c.it.nome);
         abertas.push(i);
         if (abertas.length < 2) { $('msg').textContent = c.it.nome + '… onde está o outro?'; return; }
@@ -113,19 +123,17 @@
             $('msg').textContent = 'Achou! ' + a.it.nome + ' ' + (a.it.e && !a.it.foto ? a.it.e : '⭐');
             if (!(a.it.voz && tocarVoz(a.it.voz))) falar('Achou! ' + a.it.nome);
             plim();
-            if (pares === st.pares) setTimeout(fim, document.body.classList.contains('menos-mov') ? 300 : 900);
+            if (pares < st.pares) setTimeout(function () { if (pares < st.pares && !abertas.length) $('msg').textContent = 'Faltam ' + (st.pares - pares) + '. ' + texto() + '.'; }, 1800);
+            if (pares === st.pares) fimT = setTimeout(fim, document.body.classList.contains('menos-mov') ? 300 : 900);
         } else {
             travado = true; $('msg').textContent = 'Não é igual. Vamos tentar de novo!';
-            setTimeout(function () {
-                [a, b].forEach(function (x) { x.virada = false; x.el.classList.remove('virada'); x.el.setAttribute('aria-label', 'Carta virada para baixo'); });
-                abertas = []; travado = false; $('msg').textContent = 'Encontre os pares!';
-            }, 1300);
+            volta = { cartas: [a, b], t: setTimeout(desvirar, 1300) };
         }
     }
     function fim() {
         var r = N.ganharPremio();
         if (window.LabTempo && LabTempo.acabou()) { piui(); LabTempo.mostrarFim(falar); return; }
-        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares.' + N.textoPremio(r);
+        $('fimTexto').textContent = (nome ? 'Muito bem, ' + nome + '! ' : 'Muito bem! ') + 'Você achou ' + st.pares + ' pares em ' + jogadas + (jogadas === 1 ? ' jogada.' : ' jogadas.') + N.textoPremio(r);
         // A cada 3 vitórias com o mesmo número de pares, oferece (sem obrigar) mais cartas.
         if (!st.vit || typeof st.vit !== 'object') st.vit = {};
         st.vit[st.pares] = (st.vit[st.pares] || 0) + 1; salvar();
@@ -166,6 +174,20 @@
         try { var a = new Audio(vozes[id]); a.volume = N.vol('gravada'); var p = a.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; }
     }
 
+    // Dica suave: a carta aberta pisca junto com a irmã; sem carta aberta, pisca um par qualquer.
+    $('btnDica').addEventListener('click', function () {
+        if (travado || !$('fim').hidden) return;
+        var cand = cartas.filter(function (c) { return !c.par; }), alvo;
+        if (abertas.length === 1) alvo = cartas[abertas[0]];
+        else alvo = cand[Math.floor(Math.random() * cand.length)];
+        if (!alvo) return;
+        var par = cand.filter(function (c) { return c !== alvo && c.it.k === alvo.it.k; })[0];
+        clearTimeout(dicaT);
+        cartas.forEach(function (c) { c.el.classList.remove('dica'); });
+        [alvo, par].forEach(function (c) { if (c) c.el.classList.add('dica'); });
+        $('msg').textContent = 'Olhe as cartas que estão brilhando ✨';
+        dicaT = setTimeout(function () { cartas.forEach(function (c) { c.el.classList.remove('dica'); }); }, 2500);
+    });
     $('btnNovo').addEventListener('click', novo);
     $('btnDeNovo').addEventListener('click', novo);
     $('btnSubir').addEventListener('click', function () {

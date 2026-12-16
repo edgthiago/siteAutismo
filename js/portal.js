@@ -33,4 +33,12 @@
     function aplicarFonte() { raiz.classList.toggle('grande', grande); btnFonte.setAttribute('aria-pressed', grande); btnFonte.title = grande ? 'Texto normal' : 'Aumentar o texto'; }
     btnFonte.addEventListener('click', function () { grande = !grande; gravar('portal-fonte', grande ? 'grande' : 'normal'); aplicarFonte(); });
     aplicarFonte();
+
+    // Ao imprimir, abre todas as dúvidas frequentes; depois fecha só as que estavam fechadas.
+    var abertasAntes = [];
+    window.addEventListener('beforeprint', function () {
+        abertasAntes = [];
+        document.querySelectorAll('details').forEach(function (d) { if (!d.open) { abertasAntes.push(d); d.open = true; } });
+    });
+    window.addEventListener('afterprint', function () { abertasAntes.forEach(function (d) { d.open = false; }); abertasAntes = []; });
 })();

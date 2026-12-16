@@ -54,8 +54,9 @@
         return '<svg viewBox="0 0 100 100" aria-hidden="true">' + dorm + trilhos + '</svg>';
     }
 
-    var L = null, travado = false;
+    var L = null, travado = false, rodada = 0;   // rodada: invalida os temporizadores do trilho anterior
     function novo(proximo) {
+        rodada++;
         if (proximo) { st.seed++; salvarSt(); }
         $('fim').hidden = true; travado = false;
         var nv = nivel(), n = nv.n, rnd = N.mulberry32(st.seed * 31 + n);
@@ -136,10 +137,11 @@
         }
     }
     function chegou(passos) {
-        travado = true;
+        travado = true; var minha = rodada;
         $('msg').textContent = 'Trilho pronto! Lá vai o trem… 🚂';
         var i = 0, ux = -1, uy = L.r0, ang = 0, dur = menosMov ? 0 : 340;
         (function anda() {
+            if (minha !== rodada) return;
             if (i < passos.length) {
                 var px = passos[i][0], py = passos[i][1];
                 if (px < ux) ang = 180; else if (px > ux) ang = 0;
@@ -147,7 +149,7 @@
                 setTimeout(anda, dur);
             } else {
                 posicionarTrem(L.n, L.r1, 0);
-                setTimeout(vitoria, dur + 150);
+                setTimeout(function () { if (minha === rodada) vitoria(); }, dur + 150);
             }
         })();
     }
