@@ -5,16 +5,16 @@
         { t: '🩺 Saúde e terapias', itens: [
             ['laudo', 'Guardar o laudo e os relatórios numa pasta', 'Tenha cópias (em papel e foto no celular). Muitos pedidos vão exigir esses documentos.'],
             ['plano', 'Pedir à equipe um plano de cuidado por escrito', 'Quais terapias, quantas vezes por semana e quais objetivos. Isso ajuda a cobrar e a acompanhar.'],
-            ['terapias', 'Começar as terapias indicadas', 'Pelo SUS, a UBS encaminha para um CER ou CAPSi. No plano de saúde, faça o pedido por escrito. As normas da ANS não permitem limitar o número de sessões quando há indicação médica.'],
+            ['terapias', 'Começar as terapias indicadas', 'Pelo SUS, a UBS encaminha para um CER ou CAPSi. No plano de saúde, faça o pedido por escrito. As normas da ANS não permitem limitar o número de sessões quando há indicação médica. Se negarem, peça o protocolo e reclame na ANS (0800 701 9656).'],
             ['pediatra', 'Manter o acompanhamento com o pediatra', 'Sono, alimentação, intestino, visão e audição também importam, e às vezes explicam comportamentos.'],
             ['diario', 'Começar um caderno de observações', 'Anote avanços, crises e o que veio antes delas. Vídeos curtos ajudam muito nas consultas.']
         ] },
         { t: '🪪 Documentos e direitos', itens: [
             ['ciptea', 'Tirar a Carteira de Identificação da Pessoa com TEA (CIPTEA)', 'Facilita o atendimento prioritário. É emitida por órgãos do estado ou da cidade (procure “CIPTEA” e o nome do seu estado).'],
             ['cadunico', 'Fazer ou atualizar o CadÚnico no CRAS', 'Se a família tem baixa renda. É a porta de entrada para benefícios sociais, inclusive o BPC.'],
-            ['bpc', 'Ver se tem direito ao BPC/LOAS', 'Um salário mínimo por mês para pessoas com deficiência de famílias de baixa renda. O pedido é feito pelo Meu INSS ou pelo telefone 135.'],
+            ['bpc', 'Ver se tem direito ao BPC/LOAS', 'Um salário mínimo por mês para pessoas com deficiência de famílias de baixa renda. O pedido é feito pelo Meu INSS ou pelo telefone 135. Mantenha o CadÚnico atualizado (a cada 2 anos) e a biometria em dia.'],
             ['transporte', 'Pesquisar o passe livre no transporte', 'O interestadual é federal, para pessoas com deficiência de baixa renda. O municipal e o intermunicipal dependem da sua cidade e do seu estado.'],
-            ['prioridade', 'Conhecer os direitos do dia a dia', 'Atendimento prioritário, meia-entrada em eventos para a pessoa e o acompanhante quando necessário, e isenções na compra de carro conforme as regras.']
+            ['prioridade', 'Conhecer os direitos do dia a dia', 'Atendimento prioritário e assento reservado no transporte coletivo, meia-entrada em eventos para a pessoa e o acompanhante quando necessário, cordão de girassol (opcional) e benefícios na compra de carro conforme as regras, que mudaram com a reforma tributária.']
         ] },
         { t: '🏫 Escola', itens: [
             ['conversa', 'Conversar com a escola', 'Conte o que ajuda e o que atrapalha seu filho. Entregar relatórios da equipe ajuda a escola a planejar.'],
