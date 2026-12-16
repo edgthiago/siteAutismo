@@ -55,6 +55,39 @@
             ['🐺', 'Lobo'], ['🐴', 'Cavalo'], ['🦄', 'Unicórnio'], ['🐑', 'Ovelha'], ['🐐', 'Cabra'], ['🦌', 'Veado'],
             ['🦘', 'Canguru'], ['🦛', 'Hipopótamo'], ['🦏', 'Rinoceronte'], ['🐌', 'Caracol'], ['🐜', 'Formiga'], ['🦥', 'Bicho-preguiça'] ] }
     ];
+    // Mais temas (para quem já completou tudo): contam a partir de salvo.inicioTemas, uma figurinha por atividade.
+    var TEMAS_NOVOS = [
+        { id: 17, nome: '🏠 Minha casa', figs: [
+            ['🛏️', 'Cama'], ['🛋️', 'Sofá'], ['🚪', 'Porta'], ['🪑', 'Cadeira'], ['🚿', 'Chuveiro'], ['🛁', 'Banheira'],
+            ['🚽', 'Vaso sanitário'], ['🪞', 'Espelho'], ['🪟', 'Janela'], ['💡', 'Lâmpada'], ['📺', 'Televisão'], ['🧺', 'Cesto de roupa'],
+            ['🍳', 'Frigideira'], ['🥄', 'Colher'], ['🍴', 'Garfo e faca'], ['🥛', 'Copo de leite'], ['☕', 'Xícara'], ['🧹', 'Vassoura'],
+            ['🧽', 'Esponja'], ['🔑', 'Chave'], ['⏰', 'Despertador'], ['🕯️', 'Vela'], ['🌡️', 'Termômetro'], ['📚', 'Livros'] ] },
+        { id: 18, nome: '🧼 Minha rotina', figs: [
+            ['🪥', 'Escova de dentes'], ['🧼', 'Sabonete'], ['🧴', 'Hidratante'], ['🚿', 'Hora do banho'], ['👕', 'Camiseta'], ['👖', 'Calça'],
+            ['🧦', 'Meias'], ['👟', 'Tênis'], ['🧥', 'Casaco'], ['🧢', 'Boné'], ['🧤', 'Luvas'], ['🧣', 'Cachecol'],
+            ['👗', 'Vestido'], ['🩳', 'Bermuda'], ['🥾', 'Bota'], ['🎒', 'Mochila da escola'], ['✏️', 'Lápis'], ['📒', 'Caderno'],
+            ['🍎', 'Lanche'], ['🌙', 'Hora de dormir'], ['😴', 'Sono'], ['🛏️', 'Cama quentinha'], ['🌞', 'Bom dia'], ['🤗', 'Abraço'] ] },
+        { id: 19, nome: '🦖 Dinossauros e répteis', figs: [
+            ['🦖', 'Tiranossauro'], ['🦕', 'Pescoçudo'], ['🐊', 'Crocodilo'], ['🐢', 'Tartaruga'], ['🦎', 'Lagarto'], ['🐍', 'Cobra'],
+            ['🥚', 'Ovo de dinossauro'], ['🦴', 'Osso'], ['🌋', 'Vulcão antigo'], ['🌴', 'Palmeira grande'], ['🐉', 'Dragão'], ['🐲', 'Cara de dragão'],
+            ['🦷', 'Dente'], ['🐾', 'Pegada'], ['🪨', 'Rocha'], ['🌿', 'Samambaia'], ['🌫️', 'Neblina'], ['🦂', 'Escorpião'],
+            ['🕷️', 'Aranha'], ['🦟', 'Mosquito'], ['🪰', 'Mosca'], ['🐸', 'Perereca'], ['🦜', 'Ave colorida'], ['🦇', 'Morcego'] ] },
+        { id: 20, nome: '🎉 Festa e doces', figs: [
+            ['🎂', 'Bolo de aniversário'], ['🎈', 'Balão de festa'], ['🎁', 'Presente'], ['🎉', 'Confete'], ['🎊', 'Bola de confete'], ['🍭', 'Pirulito'],
+            ['🍬', 'Bala'], ['🍫', 'Chocolate'], ['🍩', 'Rosquinha'], ['🍰', 'Fatia de bolo'], ['🍿', 'Pipoca'], ['🥤', 'Suco com canudo'],
+            ['🧃', 'Caixinha de suco'], ['🍯', 'Mel'], ['🥧', 'Torta'], ['🍮', 'Pudim'], ['🧇', 'Waffle'], ['🥞', 'Panquecas'],
+            ['🎀', 'Laço'], ['🪩', 'Globo de festa'], ['🎵', 'Música da festa'], ['🕯️', 'Velinha'], ['📸', 'Foto'], ['🥳', 'Cara de festa'] ] },
+        { id: 21, nome: '🌎 Lugares do mundo', figs: [
+            ['🗽', 'Estátua da Liberdade'], ['🗼', 'Torre'], ['🏰', 'Castelo grande'], ['🕌', 'Mesquita'], ['⛪', 'Igreja'], ['🏯', 'Castelo japonês'],
+            ['🗿', 'Estátua da Ilha de Páscoa'], ['🎡', 'Roda-gigante grande'], ['🌉', 'Ponte à noite'], ['🏝️', 'Ilha deserta'], ['🏞️', 'Parque nacional'], ['🌄', 'Nascer do sol na montanha'],
+            ['🌇', 'Cidade ao entardecer'], ['🌆', 'Cidade'], ['🏙️', 'Prédios'], ['🏡', 'Casa com jardim'], ['🏫', 'Escola'], ['🏥', 'Hospital'],
+            ['🏪', 'Mercadinho'], ['⛲', 'Fonte'], ['🛕', 'Templo'], ['🗻', 'Monte Fuji'], ['🧭', 'Bússola do viajante'], ['🧳', 'Mala de viagem'] ] },
+        { id: 22, nome: '🔧 Ferramentas e obras', figs: [
+            ['🔧', 'Chave inglesa'], ['🔨', 'Martelo'], ['🪛', 'Chave de fenda'], ['🪚', 'Serra'], ['🧰', 'Caixa de ferramentas'], ['⚙️', 'Engrenagem'],
+            ['🔩', 'Parafuso'], ['🧱', 'Tijolo'], ['🪜', 'Escada'], ['🚜', 'Trator'], ['🏗️', 'Guindaste alto'], ['🚧', 'Cone de obra'],
+            ['⛏️', 'Picareta'], ['🪓', 'Machado'], ['📏', 'Régua'], ['📐', 'Esquadro'], ['🧲', 'Ímã'], ['🔌', 'Tomada'],
+            ['🔋', 'Pilha'], ['💡', 'Ideia'], ['🔦', 'Lanterna forte'], ['🪝', 'Gancho'], ['⛓️', 'Corrente'], ['🛠️', 'Conserto'] ] }
+    ];
     var TRENS_TODOS = LabNucleo.TRENS, TRENS = TRENS_TODOS.slice(0, 30), TRENS_MAIS = TRENS_TODOS.slice(30, 46), TRENS_T3 = TRENS_TODOS.slice(46, 62), TRENS_T4 = TRENS_TODOS.slice(62), TRENS_INICIAIS = 20, URSOS = LabNucleo.URSOS;
     // Álbum dos ursos aventureiros: anda junto com os outros (cada atividade concluída libera um item aqui também).
     var FIG_URSO = [['🗺️', 'Mapa do tesouro'], ['🧭', 'Bússola'], ['🎒', 'Mochila'], ['🔦', 'Lanterna'], ['🍯', 'Pote de mel'], ['🌲', 'Pinheiro'],
@@ -88,7 +121,8 @@
         .concat(TEMAS.map(function (t) { return { id: t.id, nome: t.nome }; }))
         .concat([{ id: ALBUM_URSOS, nome: '🐻 Aventura do Urso' }, { id: ALBUM_TRENS2, nome: '🚂 Trenzinhos 2' }])
         .concat(TEMAS_MAIS.map(function (t) { return { id: t.id, nome: t.nome }; }))
-        .concat([{ id: ALBUM_TRENS3, nome: '🚂 Trenzinhos 3' }, { id: ALBUM_TRENS4, nome: '🚂 Trenzinhos 4' }]);
+        .concat([{ id: ALBUM_TRENS3, nome: '🚂 Trenzinhos 3' }, { id: ALBUM_TRENS4, nome: '🚂 Trenzinhos 4' }])
+        .concat(TEMAS_NOVOS.map(function (t) { return { id: t.id, nome: t.nome }; }));
     // Ordem de liberação: álbum 1; depois o trenzinho arco-íris de presente; depois alternando figurinhas do álbum 3 e trenzinhos.
     var SEQ = (function () {
         var q = [], a = 0, t = 1;
@@ -129,6 +163,8 @@
         var kt = 0;
         TRENS_T3.forEach(function (t) { q.push({ album: ALBUM_TRENS3, trem: t, kTrem: kt++ }); });
         TRENS_T4.forEach(function (t) { q.push({ album: ALBUM_TRENS4, trem: t, kTrem: kt++ }); });
+        var ktm = 0;   // temas novos: um por vez, da primeira figurinha (que vem de presente) à última
+        TEMAS_NOVOS.forEach(function (tm) { tm.figs.forEach(function (f) { q.push({ album: tm.id, e: f[0], nome: f[1], kTema: ktm++ }); }); });
         return q;
     })();
     var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];   // usados se a família estiver vazia
@@ -154,7 +190,7 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null,
+        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null, inicioTemas: null,
         volSom: 5, volVoz: 10, volGravada: 10, velVoz: 0.85, silencio: false
     };
     try {
@@ -171,6 +207,7 @@
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
     if (salvo.inicioUrsos == null) { salvo.inicioUrsos = salvo.concluidos; salvar(); }   // os ursos começam agora; o 1º chega de presente
+    if (salvo.inicioTemas == null) { salvo.inicioTemas = salvo.concluidos; salvar(); }   // idem para os temas novos
     if (salvo.inicioTrens == null) { salvo.inicioTrens = salvo.concluidos; salvar(); }   // idem para os trenzinhos 3 e 4
     if (salvo.inicioNovos == null) { salvo.inicioNovos = salvo.concluidos; salvar(); }   // idem para os álbuns novos
 
@@ -299,6 +336,7 @@
     }
     function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function limite(i) {
+        if (SEQ[i].kTema != null) return (salvo.inicioTemas || 0) + SEQ[i].kTema;   // temas novos: uma figurinha por atividade
         if (SEQ[i].kTrem != null) return (salvo.inicioTrens || 0) + SEQ[i].kTrem * 2;   // trenzinhos 3 e 4: um a cada 2 atividades
         if (SEQ[i].kNovo != null) return (salvo.inicioNovos || 0) + SEQ[i].kNovo;   // álbuns novos: idem
         if (SEQ[i].kUrso != null) return (salvo.inicioUrsos || 0) + SEQ[i].kUrso;   // ursos: contam a partir de quando chegaram
