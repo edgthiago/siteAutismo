@@ -12,8 +12,9 @@
     <meta property="og:description" content="Sinais, diagnóstico, apoios, direitos no Brasil e dicas para o dia a dia. Com jogo de labirintos para crianças.">
     <meta property="og:image" content="https://edgthiago.github.io/siteAutismo/images/compartilhar.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="labirinto/icons/icon-192.png">
-    <link rel="apple-touch-icon" href="labirinto/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+    <link rel="icon" type="image/svg+xml" href="images/icone.svg">
+    <link rel="apple-touch-icon" href="images/icone-180.png">
     <link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
@@ -22,7 +23,7 @@
     <header class="topo">
         <div class="largura topo-linha">
             <a class="marca" href="#inicio" aria-label="Portal Autismo, início">
-                <span class="marca-icone" aria-hidden="true">🧩</span>
+                <img class="marca-icone" src="images/infinito.svg" width="44" height="22" alt="">
                 <span><strong>Portal Autismo</strong><small>informação clara para famílias</small></span>
             </a>
             <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu">☰ <span>Menu</span></button>
@@ -44,7 +45,7 @@
         </div>
     </header>
 
-    <main id="conteudo">
+    <main id="conteudo" data-ouvir>
         <!-- Início -->
         <section id="inicio" class="heroi">
             <div class="largura heroi-grade">
@@ -56,7 +57,7 @@
                         <a class="botao" href="primeiros-passos.html">✅ Recebi o diagnóstico. E agora?</a>
                     </div>
                 </div>
-                <img src="images/familia.webp" width="960" height="543" alt="Ilustração de silhuetas de uma família de mãos dadas, com peças de quebra-cabeça coloridas.">
+                <img src="images/familia.webp" width="960" height="543" alt="Ilustração de silhuetas de uma família de mãos dadas, com o símbolo do infinito colorido.">
             </div>
         </section>
 
@@ -65,11 +66,12 @@
             <div class="largura">
                 <h2 id="t-numeros" class="sr">Números do autismo</h2>
                 <div class="cartoes quatro">
-                    <div class="numero"><strong>2,4 milhões</strong><span>de pessoas no Brasil têm diagnóstico de autismo (1,2% da população)</span><a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43464" rel="noopener">IBGE, Censo 2022</a></div>
+                    <div class="numero"><strong>2,4 milhões</strong><span>de pessoas no Brasil têm diagnóstico de autismo (1,2% da população)</span><a href="https://educa.ibge.gov.br/jovens/materias-especiais/22700-censo-2022-contou-2-4-milhoes-de-pessoas-diagnosticadas-com-autismo-no-brasil.html" rel="noopener">IBGE, Censo 2022</a></div>
+                    <div class="numero"><strong>1 em 127</strong><span>pessoas no mundo é autista, pela estimativa mais recente (2021)</span><a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders" rel="noopener">OMS, 2025</a></div>
                     <div class="numero"><strong>1 em 31</strong><span>crianças de 8 anos tem diagnóstico de autismo nos EUA</span><a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, dados de 2022</a></div>
-                    <div class="numero"><strong>3 a 4×</strong><span>mais meninos que meninas recebem o diagnóstico. Em meninas, o autismo costuma ser percebido mais tarde.</span><a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, dados de 2022</a></div>
-                    <div class="numero"><strong>Quanto antes</strong><span>o apoio começa, mais ele ajuda no desenvolvimento. Não é preciso esperar o laudo para estimular.</span></div>
+                    <div class="numero"><strong>16 a 30 meses</strong><span>é a idade em que o SUS orienta fazer o teste de sinais de autismo (M-CHAT) em toda criança. O apoio começa sem esperar o laudo.</span><a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2025/setembro/ministerio-da-saude-orienta-teste-a-todas-as-criancas-para-identificar-possiveis-sinais-de-autismo-com-foco-na-intervencao-precoce" rel="noopener">Ministério da Saúde, 2025</a></div>
                 </div>
+                <p class="nota">Os números são diferentes porque medem coisas diferentes: diagnósticos informados no Censo, registros de crianças de 8 anos nos EUA e uma estimativa mundial. A alta dos últimos anos acompanha mais informação e mais acesso ao diagnóstico.</p>
             </div>
         </section>
 
@@ -119,12 +121,13 @@
                     <p>O diagnóstico é <strong>clínico</strong>: não existe exame de sangue ou de imagem que identifique o autismo. Ele é feito por médico (neuropediatra, psiquiatra da infância ou pediatra com experiência), de preferência junto com uma equipe (psicologia, fonoaudiologia, terapia ocupacional), observando a criança e ouvindo a família.</p>
                     <h3 class="subtitulo">Pelo SUS, o caminho costuma ser</h3>
                     <ol class="passos">
-                        <li><strong>Unidade Básica de Saúde (UBS):</strong> leve suas observações ao pediatra ou médico de família. Anotar exemplos e gravar vídeos curtos ajuda muito.</li>
+                        <li><strong>Unidade Básica de Saúde (UBS):</strong> leve suas observações ao pediatra ou médico de família. Anotar exemplos e gravar vídeos curtos ajuda muito. Entre 16 e 30 meses, a equipe deve aplicar o questionário <strong>M-CHAT</strong>, que está na Caderneta da Criança.</li>
                         <li><strong>Encaminhamento:</strong> a UBS pode encaminhar para um <strong>CER</strong> (Centro Especializado em Reabilitação) ou um <strong>CAPSi</strong> (Centro de Atenção Psicossocial Infantojuvenil), conforme a sua cidade.</li>
                         <li><strong>Avaliação e plano:</strong> a equipe avalia e monta um plano de cuidado com as terapias indicadas.</li>
                     </ol>
                     <p><a class="botao" href="primeiros-passos.html">✅ Primeiros passos depois do diagnóstico</a></p>
-                    <p class="nota">Desde a <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13438.htm" rel="noopener">Lei 13.438/2017</a>, as consultas pediátricas do SUS devem usar um protocolo para avaliar riscos ao desenvolvimento nos primeiros 18 meses de vida. Adolescentes e adultos também podem ser diagnosticados.</p>
+                    <p class="nota">Pela <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13438.htm" rel="noopener">Lei 13.438/2017</a>, toda criança deve passar, nos primeiros 18 meses, por um protocolo que ajuda a perceber riscos ao desenvolvimento. Desde 2025, a <a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2025/setembro/ministerio-da-saude-orienta-teste-a-todas-as-criancas-para-identificar-possiveis-sinais-de-autismo-com-foco-na-intervencao-precoce" rel="noopener">linha de cuidado do Ministério da Saúde</a> orienta aplicar o M-CHAT em todas as crianças de 16 a 30 meses e começar os estímulos sem esperar o diagnóstico fechado. Um resultado de risco no teste não é diagnóstico: ele mostra que vale avaliar melhor.</p>
+                    <p class="nota">Adolescentes, adultos e idosos também podem ser diagnosticados. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15256.htm" rel="noopener">Lei 15.256/2025</a> incluiu o incentivo a esse diagnóstico na política nacional para pessoas autistas.</p>
                 </div>
             </div>
         </section>
@@ -142,7 +145,7 @@
                     <div class="cartao"><span class="icone" aria-hidden="true">👨‍👩‍👦</span><h3>Apoio à família</h3><p>Orientação para pais e cuidadores, que passam a maior parte do tempo com a criança. Cuidar de quem cuida também importa.</p></div>
                     <div class="cartao"><span class="icone" aria-hidden="true">🩺</span><h3>Saúde geral</h3><p>Acompanhamento do sono, alimentação e outras condições que podem vir junto, como TDAH ou ansiedade.</p></div>
                 </div>
-                <p class="alerta">⚠️ Desconfie de quem promete “cura” do autismo, dietas milagrosas ou tratamentos caros sem comprovação científica. Na dúvida, pergunte à equipe que acompanha a criança.</p>
+                <p class="alerta">⚠️ Desconfie de quem promete “cura” do autismo, dietas milagrosas ou tratamentos caros sem comprovação científica. Na dúvida, pergunte à equipe que acompanha a criança. <strong>Nunca dê dióxido de cloro (vendido como “MMS”)</strong>: é um produto químico usado em alvejantes e no tratamento de água, proibido pela Anvisa e vendido ilegalmente como “cura” (<a href="https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/noticias/2024/abril/ministerio-da-justica-notifica-sites-que-vendem-dioxido-de-cloro-como-solucao-para-201cinativar201d-vacinas-e-201ccurar201d-autismo" rel="noopener">alerta do Ministério da Saúde</a>).</p>
             </div>
         </section>
 
@@ -155,9 +158,12 @@
                     <div class="cartao"><h3>🏫 Escola</h3><p>A escola não pode recusar matrícula, e o gestor que recusar está sujeito a multa. Se for comprovada a necessidade, há direito a acompanhante especializado na sala comum.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012</a></div>
                     <div class="cartao"><h3>🪪 Carteira CIPTEA</h3><p>A Carteira de Identificação da Pessoa com TEA facilita o atendimento prioritário. É emitida por órgãos estaduais ou municipais.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13977.htm" rel="noopener">Lei 13.977/2020 (Lei Romeo Mion)</a></div>
                     <div class="cartao"><h3>⚖️ Inclusão e acessibilidade</h3><p>Igualdade de oportunidades, acessibilidade, atendimento prioritário e proteção contra discriminação.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" rel="noopener">Lei 13.146/2015 (Lei Brasileira de Inclusão)</a></div>
-                    <div class="cartao"><h3>💰 BPC/LOAS</h3><p>Benefício de um salário mínimo por mês para pessoas com deficiência de famílias de baixa renda, conforme os critérios do INSS. É preciso estar no CadÚnico, feito no CRAS.</p><a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS: BPC</a></div>
-                    <div class="cartao"><h3>🩺 Plano de saúde</h3><p>Desde 2022, as normas da ANS não permitem limitar o número de sessões com psicólogo, fonoaudiólogo, terapeuta ocupacional e fisioterapeuta quando há indicação médica.</p><a href="https://www.gov.br/ans/pt-br" rel="noopener">ANS (RN 541/2022)</a></div>
-                    <div class="cartao"><h3>🚗 Compra de carro</h3><p>Isenção de IPI na compra de veículo, também para quem conduz a pessoa autista, respeitando as regras e limites da lei.</p><a href="https://www.planalto.gov.br/ccivil_03/leis/l8989cons.htm" rel="noopener">Lei 8.989/1995</a></div>
+                    <div class="cartao"><h3>🙋 Atendimento prioritário</h3><p>Pessoas autistas têm prioridade em repartições e serviços públicos e em bancos, e assento reservado no transporte coletivo. Os locais podem usar a fita quebra-cabeça nas placas de prioridade.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14626.htm" rel="noopener">Lei 14.626/2023</a></div>
+                    <div class="cartao"><h3>🌻 Cordão de girassol</h3><p>Símbolo nacional das deficiências ocultas, como o autismo. O uso é opcional e quem não usa não perde nenhum direito. Pode ser pedido um documento que comprove a deficiência.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14624.htm" rel="noopener">Lei 14.624/2023</a></div>
+                    <div class="cartao"><h3>🍽️ Nutrição</h3><p>A pessoa autista tem direito a nutrição adequada e terapia nutricional, feitas por profissional habilitado. Isso ajuda, por exemplo, quando há seletividade alimentar.</p><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15131.htm" rel="noopener">Lei 15.131/2025</a></div>
+                    <div class="cartao"><h3>💰 BPC/LOAS</h3><p>Benefício de um salário mínimo por mês para pessoas com deficiência de famílias de baixa renda (em regra, até 1/4 do salário mínimo por pessoa), conforme os critérios do INSS. É preciso ter o CadÚnico atualizado nos últimos 2 anos, feito no CRAS, e cadastro biométrico.</p><a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS: BPC</a></div>
+                    <div class="cartao"><h3>🩺 Plano de saúde</h3><p>Desde 2022, o plano deve cobrir o método ou a técnica que o médico indicar para o autismo e não pode limitar o número de sessões com psicólogo, fonoaudiólogo, terapeuta ocupacional e fisioterapeuta. Se negar, peça o número de protocolo e reclame na ANS: 0800 701 9656.</p><a href="https://www.gov.br/ans/pt-br/arquivos/acesso-a-informacao/transparencia-institucional/pareceres-tecnicos-da-ans/2022/PARECER_TCNICO_N_39_2022_TERAPIAS_E_MTODOS__TRANSTORNO_DO_ESPECTRO_AUTISTA_RN_539.2022_RN_541.2022.pdf" rel="noopener">ANS (RN 539 e 541/2022)</a></div>
+                    <div class="cartao"><h3>🚗 Compra de carro</h3><p>A isenção de IPI vale até <strong>31/12/2026</strong>. Com a reforma tributária, a compra passa a ter alíquota zero de IBS e CBS, e em 2026 o STF garantiu esse direito a pessoas autistas de todos os níveis de suporte. O pedido sai em nome da pessoa autista (pelo responsável, se for criança) e outra pessoa pode dirigir. Há regras, como 3 anos entre uma compra e outra, e o ICMS depende do estado: confira antes de comprar.</p><a href="https://www.gov.br/pt-br/servicos/obter-isencao-de-impostos-para-comprar-carro" rel="noopener">gov.br: isenção para comprar carro</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/l8989compilado.htm" rel="noopener">Lei 8.989/1995</a> · <a href="https://noticias.stf.jus.br/postsnoticias/stf-afasta-restricao-para-aliquota-zero-na-compra-de-veiculos-por-pessoas-autistas-e-com-deficiencia-intelectual/" rel="noopener">STF, 2026</a></div>
                 </div>
                 <p class="nota">Este resumo é informativo e não substitui orientação jurídica. Se um direito for negado, procure a <strong>Defensoria Pública</strong> do seu estado (atendimento gratuito) ou o Ministério Público.</p>
             </div>
@@ -221,7 +227,7 @@
                     <a class="cartao ferramenta" href="labirinto/aventura.html"><span class="icone" aria-hidden="true">🐻</span><h3>Aventura do urso</h3><p>Jogo de plataforma calmo: o urso anda, pula e pega potes de mel até a casinha. Sem inimigos, sem buracos e sem perder. Pode andar sozinho, e a criança só toca para pular.</p></a>
                     <a class="cartao ferramenta" href="labirinto/espera.html"><span class="icone" aria-hidden="true">⏳</span><h3>Relógio de espera</h3><p>Temporizador visual: o trenzinho anda até a estação. Ajuda a esperar e a trocar de atividade sem surpresa.</p></a>
                     <a class="cartao ferramenta" href="labirinto/trilhos.html"><span class="icone" aria-hidden="true">🛤️</span><h3>Monte os trilhos</h3><p>Quebra-cabeça de girar peças de trilho até ligar o trem à estação. Três tamanhos, com dica que acerta uma peça por vez.</p></a>
-                    <a class="cartao ferramenta" href="labirinto/memoria.html"><span class="icone" aria-hidden="true">🃏</span><h3>Jogo da memória</h3><p>Pares com a família (com fotos e vozes gravadas), trenzinhos, bichos e veículos. De 2 a 6 pares, sem tempo e sem erro.</p></a>
+                    <a class="cartao ferramenta" href="labirinto/memoria.html"><span class="icone" aria-hidden="true">🃏</span><h3>Jogo da memória</h3><p>Pares com a família (com fotos e vozes gravadas), trenzinhos, bichos e veículos. De 2 a 8 pares, com dica, sem tempo e sem erro.</p></a>
                     <a class="cartao ferramenta" href="labirinto/historias.html"><span class="icone" aria-hidden="true">📖</span><h3>Histórias sociais</h3><p>Histórias curtas para situações novas: médico, dentista, cabelo, escola, mudanças de plano. Você também pode criar as suas.</p></a>
                     <a class="cartao ferramenta" href="cartao.html"><span class="icone" aria-hidden="true">🪪</span><h3>Cartão de apresentação</h3><p>Monte e imprima um cartão que explica como a criança se comunica, o que ajuda e quem chamar numa emergência.</p></a>
                     <a class="cartao ferramenta" href="primeiros-passos.html"><span class="icone" aria-hidden="true">✅</span><h3>Primeiros passos</h3><p>Lista do que fazer depois do diagnóstico, nas áreas de saúde, documentos, escola e família, para ir marcando no seu ritmo.</p></a>
@@ -240,6 +246,9 @@
                         <li><strong>CRAS:</strong> cadastro no CadÚnico e orientação sobre benefícios sociais.</li>
                         <li><strong>INSS:</strong> aplicativo/site Meu INSS ou telefone 135 para pedir o BPC.</li>
                         <li><strong>Defensoria Pública:</strong> orientação jurídica gratuita quando um direito é negado.</li>
+                        <li><strong>Plano de saúde negou?</strong> Peça o número de protocolo à operadora e reclame na <a href="https://www.gov.br/ans/pt-br/canais_atendimento" rel="noopener">ANS</a>: 0800 701 9656.</li>
+                        <li><strong>Discriminação ou violação de direitos:</strong> <a href="https://www.gov.br/mdh/pt-br/disque100" rel="noopener">Disque 100</a>, gratuito.</li>
+                        <li><strong>SUS:</strong> dúvidas e reclamações pelo Disque Saúde 136.</li>
                         <li><a href="https://www.ama.org.br/" rel="noopener">AMA, Associação de Amigos do Autista</a>: informação e apoio a famílias.</li>
                         <li><a href="https://www.abraca.org.br/" rel="noopener">ABRAÇA, Associação Brasileira para Ação por Direitos das Pessoas Autistas</a>: organização de pessoas autistas e famílias.</li>
                     </ul>
@@ -258,23 +267,26 @@
             <div class="largura estreita">
                 <h2>Dúvidas frequentes</h2>
                 <details><summary>Autismo tem cura?</summary><p>Autismo não é doença, é uma forma diferente de o cérebro funcionar, então não se fala em cura. Com apoio adequado, a pessoa desenvolve habilidades, ganha autonomia e qualidade de vida.</p></details>
-                <details><summary>Vacinas causam autismo?</summary><p>Não. Grandes estudos com milhões de crianças, em vários países, não encontraram relação entre vacinas e autismo. Manter a vacinação em dia protege seu filho e as outras crianças.</p></details>
+                <details><summary>Vacinas causam autismo?</summary><p>Não. Em dezembro de 2025, um comitê de especialistas da OMS analisou 31 estudos publicados de 2010 a 2025, com dados de vários países, e <a href="https://www.who.int/news/item/11-12-2025-who-expert-group-s-new-analysis-reaffirms-there-is-no-link-between-vaccines-and-autism" rel="noopener">reafirmou que vacinas não causam autismo</a>. Em novembro de 2025, o governo dos EUA mudou o texto do site do CDC sobre o tema sem apresentar estudos novos que mostrassem relação; a OMS e sociedades médicas mantêm a conclusão. Manter a vacinação em dia protege seu filho e as outras crianças.</p></details>
+                <details><summary>Paracetamol na gravidez causa autismo?</summary><p>Não há evidência de que cause. Em setembro de 2025, depois de declarações do governo dos EUA, a <a href="https://www.who.int/news/item/24-09-2025-who-statement-on-autism-related-issues" rel="noopener">OMS</a>, a <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/nota-a-populacao-2013-paracetamol-e-autismo" rel="noopener">Anvisa</a> e o <a href="https://www.gov.br/saude/pt-br/canais-de-atendimento/sala-de-imprensa/notas-a-imprensa/2025/em-defesa-da-ciencia-o-ministerio-da-saude-reforca-paracetamol-nao-causa-autismo" rel="noopener">Ministério da Saúde</a> reforçaram que não existe essa ligação comprovada. Na gravidez, use qualquer remédio só com orientação médica e não deixe de tratar febre e dor.</p></details>
                 <details><summary>O nível de suporte pode mudar?</summary><p>Sim. O nível descreve o apoio necessário naquele momento. Com o desenvolvimento e as intervenções, ele pode mudar.</p></details>
-                <details><summary>Meninas também são autistas?</summary><p>Sim. Em meninas, os sinais costumam ser mais discretos e o diagnóstico vem, em média, mais tarde. Por isso elas são subdiagnosticadas.</p></details>
-                <details><summary>Adultos podem receber o diagnóstico?</summary><p>Sim. Muitas pessoas só são diagnosticadas na adolescência ou na vida adulta, principalmente as que precisam de menos apoio. O diagnóstico tardio pode trazer autoconhecimento e acesso a direitos.</p></details>
+                <details><summary>Meninas também são autistas?</summary><p>Sim. Em meninas, os sinais costumam ser mais discretos e o diagnóstico vem, em média, mais tarde. Nos EUA, são cerca de 3,4 meninos com diagnóstico para cada menina; no Brasil, o Censo 2022 encontrou diagnóstico em 1,5% dos homens e 0,9% das mulheres. Parte dessa diferença vem de meninas que não foram diagnosticadas.</p></details>
+                <details><summary>Adultos podem receber o diagnóstico?</summary><p>Sim. Muitas pessoas só são diagnosticadas na adolescência, na vida adulta ou até na velhice, principalmente as que precisam de menos apoio. O diagnóstico tardio pode trazer autoconhecimento e acesso a direitos. A <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15256.htm" rel="noopener">Lei 15.256/2025</a> incluiu o incentivo ao diagnóstico de adultos e idosos na política nacional para pessoas autistas.</p></details>
+                <details><summary>Quais símbolos representam o autismo?</summary><p>A <strong>fita quebra-cabeça</strong> é citada na lei brasileira como símbolo mundial da conscientização e aparece em placas de atendimento prioritário. O <strong>cordão de girassol</strong> identifica deficiências ocultas, como o autismo. Muitas pessoas autistas preferem o <strong>símbolo do infinito</strong> (colorido ou dourado), ligado à ideia de neurodiversidade: para elas, o quebra-cabeça passa a ideia de que falta uma peça ou de que a pessoa é um enigma. Por isso, este portal usa o infinito colorido. Use o que fizer sentido para sua família.</p></details>
                 <details><summary>Meu filho fala bem. Ele pode ser autista?</summary><p>Sim. Muitas crianças autistas falam cedo e bastante, às vezes com vocabulário “de adulto”. A dificuldade pode estar em usar a fala para conversar, em entender regras sociais, em lidar com mudanças ou em questões sensoriais. Isso é comum no nível 1 de suporte.</p></details>
                 <details><summary>A escola pode exigir laudo para dar apoio?</summary><p>A matrícula não pode ser recusada. E, segundo o Ministério da Educação, o Atendimento Educacional Especializado (AEE) é pedagógico, então não depende de laudo médico (Nota Técnica nº 04/2014 do MEC/SECADI). Mesmo assim, entregar relatórios da equipe ajuda a escola a planejar.</p></details>
-                <details><summary>Que outros direitos existem?</summary><p>Entre outros: <strong>atendimento prioritário</strong> (Lei 10.048/2000), <strong>meia-entrada</strong> em eventos culturais e esportivos para a pessoa com deficiência e o acompanhante, quando necessário (Lei 12.933/2013), e <strong>passe livre</strong> no transporte interestadual para pessoas com deficiência de baixa renda (Lei 8.899/1994). Transporte municipal e IPVA dependem das regras da sua cidade e do seu estado.</p></details>
+                <details><summary>Que outros direitos existem?</summary><p>Entre outros: <strong>meia-entrada</strong> em eventos culturais e esportivos para a pessoa com deficiência e o acompanhante, quando necessário (<a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12933.htm" rel="noopener">Lei 12.933/2013</a>), e <strong>passe livre</strong> no transporte interestadual para pessoas com deficiência de baixa renda (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8899.htm" rel="noopener">Lei 8.899/1994</a>). Transporte municipal, IPVA e ICMS dependem das regras da sua cidade e do seu estado.</p></details>
                 <details><summary>Telas fazem mal para crianças autistas?</summary><p>Telas não causam autismo. O importante é o equilíbrio: tempo combinado, conteúdo calmo e de preferência com um adulto junto, deixando espaço para brincar, conversar e se movimentar.</p></details>
+                <p class="mais-fontes"><a class="botao" href="referencias.html">📚 Ver todas as fontes e materiais confiáveis</a></p>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
         <div class="largura">
-            <p><strong>🧩 Portal Autismo</strong>: site informativo feito por uma família, com carinho. O conteúdo não substitui a avaliação de profissionais de saúde.</p>
-            <p class="fontes">Fontes: <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/43464" rel="noopener">IBGE, Censo 2022</a> · <a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, MMWR 2025</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012</a> · <a href="https://www.gov.br/ans/pt-br" rel="noopener">ANS</a> · <a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS</a></p>
-            <p><a href="#inicio">↑ Voltar ao topo</a> · <a href="#ferramentas">🧰 Ferramentas</a> · <a href="primeiros-passos.html">✅ Primeiros passos</a> · <a href="cartao.html">🪪 Cartão</a> · Atualizado em dezembro de 2026</p>
+            <p><strong><img class="logo-rodape" src="images/infinito.svg" width="30" height="15" alt=""> Portal Autismo</strong>: site informativo feito por uma família, com carinho. O conteúdo não substitui a avaliação de profissionais de saúde.</p>
+            <p class="fontes">Fontes principais: <a href="https://educa.ibge.gov.br/jovens/materias-especiais/22700-censo-2022-contou-2-4-milhoes-de-pessoas-diagnosticadas-com-autismo-no-brasil.html" rel="noopener">IBGE, Censo 2022</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders" rel="noopener">OMS</a> · <a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" rel="noopener">CDC, MMWR 2025</a> · <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/autismo" rel="noopener">Ministério da Saúde</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" rel="noopener">Lei 12.764/2012</a> · <a href="https://www.gov.br/ans/pt-br" rel="noopener">ANS</a> · <a href="https://www.gov.br/inss/pt-br/saiba-mais/beneficios-assistenciais/beneficio-assistencial-a-pessoa-com-deficiencia-bpc" rel="noopener">INSS</a> · <a href="referencias.html">todas as referências</a></p>
+            <p><a href="#inicio">↑ Voltar ao topo</a> · <a href="#ferramentas">🧰 Ferramentas</a> · <a href="primeiros-passos.html">✅ Primeiros passos</a> · <a href="cartao.html">🪪 Cartão</a> · <a href="referencias.html">📚 Referências</a> · Atualizado em dezembro de 2026</p>
         </div>
     </footer>
 
