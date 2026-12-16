@@ -179,7 +179,40 @@
         { id: 'neve', nome: 'Trenzinho da neve', est: { cab: '#455a64', cald: '#eceff1', teto: '#1e88e5', faixa: '#1e88e5', rosto: '#ffffff', padrao: 'estrelas', pc: '#90caf9' } },
         { id: 'cereja', nome: 'Trenzinho cereja', est: { cab: '#880e4f', cald: '#d81b60', teto: '#2e7d32', faixa: '#2e7d32', rosto: '#fce4ec', padrao: 'coracoes', pc: '#f8bbd0' } },
         { id: 'tigre', nome: 'Trenzinho tigre', est: { cab: '#e65100', cald: '#ff9800', teto: '#212121', faixa: '#212121', rosto: '#fff3e0', padrao: 'zigue', pc: '#212121' } },
-        { id: 'festa', nome: 'Trenzinho de festa', est: { padrao: 'arcoiris', cores: ['#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#ab47bc', '#ec407a', '#26c6da'], teto: '#ffffff', faixa: '#ffeb3b', rosto: '#ffffff' } }
+        { id: 'festa', nome: 'Trenzinho de festa', est: { padrao: 'arcoiris', cores: ['#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#ab47bc', '#ec407a', '#26c6da'], teto: '#ffffff', faixa: '#ffeb3b', rosto: '#ffffff' } },
+        /* Terceira e quarta coleções (álbuns Trenzinhos 3 e 4): doces, tempo e lugares. */
+        { id: 'n-morango', nome: 'Trenzinho morango', est: { cab: '#b71c1c', cald: '#ef5350', teto: '#2e7d32', faixa: '#2e7d32', rosto: '#ffebee', padrao: 'pintas', pc: '#fff59d' } },
+        { id: 'n-baunilha', nome: 'Trenzinho baunilha', est: { cab: '#d7a86e', cald: '#fff8e1', teto: '#8d6e63', faixa: '#8d6e63', rosto: '#fffde7' } },
+        { id: 'n-mirtilo', nome: 'Trenzinho mirtilo', est: { cab: '#1a237e', cald: '#3f51b5', teto: '#c5cae9', faixa: '#c5cae9', rosto: '#e8eaf6', padrao: 'bolinhas', pc: '#7986cb' } },
+        { id: 'n-pessego', nome: 'Trenzinho pêssego', est: { cab: '#e64a19', cald: '#ffab91', teto: '#2e7d32', faixa: '#fff3e0', rosto: '#fbe9e7' } },
+        { id: 'n-lavanda', nome: 'Trenzinho lavanda', est: { cab: '#6a1b9a', cald: '#ce93d8', teto: '#fff176', faixa: '#fff176', rosto: '#f3e5f5', padrao: 'listras', pc: '#e1bee7' } },
+        { id: 'n-hortela', nome: 'Trenzinho hortelã', est: { cab: '#00695c', cald: '#80cbc4', teto: '#fafafa', faixa: '#fafafa', rosto: '#e0f2f1', padrao: 'ondas', pc: '#e0f2f1' } },
+        { id: 'n-caramelo', nome: 'Trenzinho caramelo', est: { cab: '#795548', cald: '#ffb74d', teto: '#4e342e', faixa: '#4e342e', rosto: '#fff3e0', padrao: 'zigue', pc: '#a1887f' } },
+        { id: 'n-framboesa', nome: 'Trenzinho framboesa', est: { cab: '#ad1457', cald: '#ec407a', teto: '#fce4ec', faixa: '#fce4ec', rosto: '#fce4ec', padrao: 'pintas', pc: '#880e4f' } },
+        { id: 'n-banana', nome: 'Trenzinho banana', est: { cab: '#fbc02d', cald: '#fff176', teto: '#6d4c41', faixa: '#6d4c41', rosto: '#fffde7', padrao: 'listras', pc: '#ffe082' } },
+        { id: 'n-coco', nome: 'Trenzinho coco', est: { cab: '#5d4037', cald: '#fafafa', teto: '#8d6e63', faixa: '#8d6e63', rosto: '#efebe9', padrao: 'bolinhas', pc: '#d7ccc8' } },
+        { id: 'n-abobora', nome: 'Trenzinho abóbora', est: { cab: '#e65100', cald: '#ff9800', teto: '#33691e', faixa: '#33691e', rosto: '#fff3e0', padrao: 'estrelas', pc: '#fff3e0' } },
+        { id: 'n-amora', nome: 'Trenzinho amora', est: { cab: '#311b92', cald: '#512da8', teto: '#e040fb', faixa: '#e040fb', rosto: '#ede7f6', padrao: 'pintas', pc: '#b388ff' } },
+        { id: 'n-limonada', nome: 'Trenzinho limonada', est: { cab: '#9e9d24', cald: '#f0f4c3', teto: '#fdd835', faixa: '#fdd835', rosto: '#fffde7', padrao: 'ondas', pc: '#dce775' } },
+        { id: 'n-gelatina', nome: 'Trenzinho gelatina', est: { cab: '#c2185b', cald: '#f48fb1', teto: '#ffffff', faixa: '#ffffff', rosto: '#fce4ec', padrao: 'bolinhas', pc: '#ffffff' } },
+        { id: 'n-canela', nome: 'Trenzinho canela', est: { cab: '#6d4c41', cald: '#bcaaa4', teto: '#3e2723', faixa: '#3e2723', rosto: '#efebe9', padrao: 'listras', pc: '#8d6e63' } },
+        { id: 'n-picole', nome: 'Trenzinho picolé', est: { cab: '#00acc1', cald: '#f06292', teto: '#fff59d', faixa: '#fff59d', rosto: '#ffffff', padrao: 'listras', pc: '#ffffff' } },
+        { id: 'n-lua', nome: 'Trenzinho lua', est: { cab: '#263238', cald: '#cfd8dc', teto: '#fff176', faixa: '#fff176', rosto: '#eceff1', padrao: 'estrelas', pc: '#fff176' } },
+        { id: 'n-sol', nome: 'Trenzinho sol', est: { cab: '#ef6c00', cald: '#ffd54f', teto: '#d84315', faixa: '#d84315', rosto: '#fff8e1', padrao: 'zigue', pc: '#ff8f00' } },
+        { id: 'n-chuva', nome: 'Trenzinho chuva', est: { cab: '#37474f', cald: '#78909c', teto: '#4fc3f7', faixa: '#4fc3f7', rosto: '#eceff1', padrao: 'listras', pc: '#b0bec5' } },
+        { id: 'n-nuvem', nome: 'Trenzinho nuvem', est: { cab: '#546e7a', cald: '#ffffff', teto: '#90caf9', faixa: '#90caf9', rosto: '#ffffff', padrao: 'bolinhas', pc: '#e3f2fd' } },
+        { id: 'n-vento', nome: 'Trenzinho vento', est: { cab: '#0277bd', cald: '#b3e5fc', teto: '#ffffff', faixa: '#ffffff', rosto: '#e1f5fe', padrao: 'ondas', pc: '#ffffff' } },
+        { id: 'n-trovao', nome: 'Trenzinho trovão', est: { cab: '#4a148c', cald: '#7e57c2', teto: '#ffee58', faixa: '#ffee58', rosto: '#ede7f6', padrao: 'zigue', pc: '#ffee58' } },
+        { id: 'n-aurora', nome: 'Trenzinho aurora', est: { cab: '#004d40', cald: '#1de9b6', teto: '#7c4dff', faixa: '#7c4dff', rosto: '#e0f2f1', padrao: 'ondas', pc: '#b388ff' } },
+        { id: 'n-deserto', nome: 'Trenzinho deserto', est: { cab: '#bf360c', cald: '#ffcc80', teto: '#795548', faixa: '#795548', rosto: '#fff3e0', padrao: 'pintas', pc: '#e65100' } },
+        { id: 'n-montanha', nome: 'Trenzinho montanha', est: { cab: '#37474f', cald: '#90a4ae', teto: '#fafafa', faixa: '#fafafa', rosto: '#eceff1', padrao: 'zigue', pc: '#eceff1' } },
+        { id: 'n-praia', nome: 'Trenzinho praia', est: { cab: '#0288d1', cald: '#ffe082', teto: '#ff7043', faixa: '#ff7043', rosto: '#fff8e1', padrao: 'ondas', pc: '#4fc3f7' } },
+        { id: 'n-campo', nome: 'Trenzinho campo', est: { cab: '#2e7d32', cald: '#aed581', teto: '#fdd835', faixa: '#fdd835', rosto: '#f1f8e9', padrao: 'pintas', pc: '#fdd835' } },
+        { id: 'n-cidade', nome: 'Trenzinho cidade', est: { cab: '#37474f', cald: '#546e7a', teto: '#ffca28', faixa: '#ffca28', rosto: '#eceff1', padrao: 'xadrez', pc: '#ffca28' } },
+        { id: 'n-circo', nome: 'Trenzinho circo', est: { cab: '#c62828', cald: '#ffffff', teto: '#1565c0', faixa: '#fdd835', rosto: '#ffebee', padrao: 'listras', pc: '#c62828' } },
+        { id: 'n-fogos', nome: 'Trenzinho fogos', est: { cab: '#1a237e', cald: '#283593', teto: '#ff4081', faixa: '#ffea00', rosto: '#e8eaf6', padrao: 'estrelas', pc: '#ff4081' } },
+        { id: 'n-rainha', nome: 'Trenzinho rainha', est: { cab: '#6a1b9a', cald: '#e1bee7', teto: '#ffd54f', faixa: '#ffd54f', rosto: '#f3e5f5', padrao: 'coracoes', pc: '#ab47bc' } },
+        { id: 'n-pirata', nome: 'Trenzinho pirata', est: { cab: '#212121', cald: '#5d4037', teto: '#e53935', faixa: '#fdd835', rosto: '#efebe9', padrao: 'xadrez', pc: '#fafafa' } }
     ];
 
     /* Ursos aventureiros: personagens originais (desenho próprio, sem marcas de outros jogos). */
@@ -362,6 +395,7 @@
             s.estrelas = (+s.estrelas || 0) + 1;
             if (typeof s.inicioUrsos !== 'number') s.inicioUrsos = +s.concluidos || 0;
             if (typeof s.inicioNovos !== 'number') s.inicioNovos = +s.concluidos || 0;
+            if (typeof s.inicioTrens !== 'number') s.inicioTrens = +s.concluidos || 0;
             s.concluidos = (+s.concluidos || 0) + 1;
             localStorage.setItem('labirinto-v1', JSON.stringify(s));
             return { estrelas: s.estrelas };
