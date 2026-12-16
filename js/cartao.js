@@ -29,9 +29,13 @@
         if (extra) ul.appendChild(el('li', extra));
         return ul.children.length ? ul : null;
     }
+    // Faixa da frente com o infinito colorido (símbolo do orgulho autista)
+    var faixa = el('div', '', 'faixa'), logo = el('img', '', 'faixa-logo');
+    logo.src = 'images/infinito-contorno.svg'; logo.alt = ''; logo.width = 30; logo.height = 15;
+    faixa.appendChild(logo); faixa.appendChild(document.createTextNode('Eu sou autista'));
     function desenhar() {
         var f = $('frente'), v = $('verso'); f.innerHTML = ''; v.innerHTML = '';
-        f.appendChild(el('div', '🧩 Eu sou autista', 'faixa'));
+        f.appendChild(faixa);
         f.appendChild(el('div', $('nome').value.trim() || 'Nome', 'grande-nome'));
         var lc = lista('opComunico');
         if (lc) { f.appendChild(el('h3', 'Como me comunico')); f.appendChild(lc); }

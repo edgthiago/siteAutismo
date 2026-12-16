@@ -9,6 +9,7 @@ Site publicado em https://edgthiago.github.io/siteAutismo/
 - **Meus Labirintos** (`labirinto/`): jogo calmo de labirintos com trenzinhos, sem tempo e sem erro, que funciona sem internet. Inclui rotina “primeiro… depois…”, tempo de jogo com aviso suave, pausa calma, quadro de emoções, álbuns de figurinhas uma página de labirintos para imprimir (`labirinto/imprimir.html`), histórias sociais (`historias.html`), aventura do urso (`aventura.html`, plataforma calma sem inimigos) e relógio de espera (`espera.html`).
 
 Não precisa instalar nada: são arquivos estáticos.
+O símbolo do portal é o infinito colorido (`images/infinito.svg`), preferido por muitas pessoas autistas no lugar do quebra-cabeça. A versão com contorno branco (`images/infinito-contorno.svg`) é para fundos azuis, como a faixa do cartão. Os ícones da aba e do celular são `images/icone.svg`, `images/icone-32.png` e `images/icone-180.png`.
 Se alterar algum arquivo de `labirinto/`, aumente o número `VERSAO` em `labirinto/sw.js` e `VERSAO_APP` em `labirinto/atualizar.js` para os aparelhos receberem a atualização.
 
 Os números citados no portal vêm do IBGE (Censo 2022), da OMS (ficha de 2025) e do CDC (relatório de 2025); revise-os quando houver dados novos.

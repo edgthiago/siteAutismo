@@ -29,8 +29,9 @@ p { margin: 0 0 1em; }
 /* topo */
 .topo { position: sticky; top: 0; z-index: 50; background: var(--cartao); border-bottom: 1px solid var(--borda); box-shadow: var(--sombra); }
 .topo-linha { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; }
-.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); margin-right: auto; }
-.marca-icone { font-size: 1.8rem; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); margin-right: auto; min-height: 44px; }
+.marca-icone { width: 2.5rem; height: auto; border-radius: 0; flex: none; }
+.logo-rodape { display: inline-block; width: 1.9em; height: auto; border-radius: 0; vertical-align: -.2em; margin-right: 4px; }
 .marca strong { display: block; font-size: 1.15rem; }
 .marca small { display: block; font-size: .78rem; color: var(--suave); line-height: 1.2; }
 .menu { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -127,7 +128,7 @@ html.escuro .rodape { background: #0f141c; }
 @media (max-width: 520px) {
     .marca small { display: none; }
     .marca strong { font-size: 1.05rem; }
-    .marca-icone { font-size: 1.5rem; }
+    .marca-icone { width: 2.2rem; }
     .menu-botao span { display: none; }
     .largura { padding: 0 16px; }
 }
@@ -188,7 +189,8 @@ html.escuro .parar-leitura { color: #10192b; }
     .marca small { display: none; }
     .menu a { padding: 8px 7px; font-size: .9rem; }
 }
-@media (min-width: 1081px) { .topo-linha { flex-wrap: nowrap; } .menu a { padding: 8px 7px; } }
+@media (min-width: 1081px) { .topo-linha { flex-wrap: nowrap; } .menu a { padding: 8px 6px; } }
+@media (max-width: 360px) { .marca-icone { width: 2rem; } }
 html { scroll-padding-top: 90px; }
 
 /* Impressão: só o conteúdo, em preto no branco, com o endereço dos links */

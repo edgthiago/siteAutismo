@@ -24,6 +24,7 @@
 .lado ul { margin: 2px 0 0; padding-left: 16px; }
 .lado p { margin: 0 0 4px; }
 .lado .faixa { background: #1d6fa5; color: #fff; margin: -12px -14px 8px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
+.lado .faixa-logo { display: inline-block; width: 2.2em; height: auto; border-radius: 0; vertical-align: -.3em; margin-right: 6px; }
 .lado.frente .grande-nome { font-size: 20px; font-weight: 800; margin: 2px 0 6px; }
 .lado .emerg { margin-top: 6px; font-weight: 800; }
 .dica-cartao { font-size: .92rem; color: var(--suave); }
