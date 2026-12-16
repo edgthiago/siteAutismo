@@ -342,7 +342,7 @@
         if (SEQ[i].kUrso != null) return (salvo.inicioUrsos || 0) + SEQ[i].kUrso;   // ursos: contam a partir de quando chegaram
         return i < 30 ? i + 1 : i;
     }       // o 31º item (arco-íris) vem de presente junto com o último do álbum 1
-    function liberado(i) { return salvo.concluidos >= limite(i); }
+    function liberado(i) { return (SEQ[i].urso && SEQ[i].urso.id === 'rei') || salvo.concluidos >= limite(i); }   // o Urso Rei já vem liberado para jogar
     function nomeItem(it) { return it.trem ? it.trem.nome : it.urso ? it.urso.nome : it.nome; }
     function ursoDoAvatar(a) {
         if (!a || a.indexOf('urso:') !== 0) return null;
