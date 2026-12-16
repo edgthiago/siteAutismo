@@ -396,6 +396,7 @@
             if (typeof s.inicioUrsos !== 'number') s.inicioUrsos = +s.concluidos || 0;
             if (typeof s.inicioNovos !== 'number') s.inicioNovos = +s.concluidos || 0;
             if (typeof s.inicioTrens !== 'number') s.inicioTrens = +s.concluidos || 0;
+            if (typeof s.inicioTemas !== 'number') s.inicioTemas = +s.concluidos || 0;
             s.concluidos = (+s.concluidos || 0) + 1;
             localStorage.setItem('labirinto-v1', JSON.stringify(s));
             return { estrelas: s.estrelas };
