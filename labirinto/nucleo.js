@@ -162,7 +162,24 @@
         { id: 'pastel', nome: 'Trenzinho arco-íris pastel', est: { padrao: 'arcoiris', cores: ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#d7baff'], teto: '#b39ddb', faixa: '#ffffff', rosto: '#ffffff' } },
         { id: 'zebra', nome: 'Trenzinho zebra', est: { cab: '#212121', cald: '#fafafa', teto: '#ff7043', faixa: '#ff7043', rosto: '#eeeeee', padrao: 'listras', pc: '#212121' } },
         { id: 'vulcao', nome: 'Trenzinho vulcão', est: { cab: '#3e2723', cald: '#5d4037', teto: '#ff5722', faixa: '#ff9800', rosto: '#ffccbc', padrao: 'pintas', pc: '#ff7043' } },
-        { id: 'arcoiris-noite', nome: 'Trenzinho arco-íris da noite', est: { padrao: 'arcoiris', cores: ['#3949ab', '#5e35b1', '#8e24aa', '#d81b60', '#1e88e5', '#00897b'], teto: '#ffd54f', faixa: '#ffd54f', rosto: '#e8eaf6' } }
+        { id: 'arcoiris-noite', nome: 'Trenzinho arco-íris da noite', est: { padrao: 'arcoiris', cores: ['#3949ab', '#5e35b1', '#8e24aa', '#d81b60', '#1e88e5', '#00897b'], teto: '#ffd54f', faixa: '#ffd54f', rosto: '#e8eaf6' } },
+        /* Segunda coleção (álbum "Trenzinhos 2"): chega depois dos 30 primeiros. */
+        { id: 'sorvete', nome: 'Trenzinho sorvete', est: { cab: '#6d4c41', cald: '#f8bbd0', teto: '#8d6e63', faixa: '#fff59d', rosto: '#fff3e0', padrao: 'bolinhas', pc: '#ffffff' } },
+        { id: 'abelha', nome: 'Trenzinho abelha', est: { cab: '#212121', cald: '#fdd835', teto: '#212121', faixa: '#212121', rosto: '#fffde7', padrao: 'listras', pc: '#212121' } },
+        { id: 'oceano', nome: 'Trenzinho oceano', est: { cab: '#004d40', cald: '#00acc1', teto: '#e0f7fa', faixa: '#e0f7fa', rosto: '#e0f7fa', padrao: 'ondas', pc: '#b2ebf2' } },
+        { id: 'flores', nome: 'Trenzinho jardim', est: { cab: '#558b2f', cald: '#f48fb1', teto: '#fff176', faixa: '#fff176', rosto: '#fce4ec', padrao: 'bolinhas', pc: '#fff176' } },
+        { id: 'galaxia', nome: 'Trenzinho galáxia', est: { cab: '#12005e', cald: '#311b92', teto: '#b388ff', faixa: '#b388ff', rosto: '#d1c4e9', padrao: 'estrelas', pc: '#ffffff' } },
+        { id: 'laranjada', nome: 'Trenzinho laranjada', est: { cab: '#ef6c00', cald: '#ffb74d', teto: '#2e7d32', faixa: '#2e7d32', rosto: '#fff3e0', padrao: 'listras', pc: '#ffe0b2' } },
+        { id: 'azulejo', nome: 'Trenzinho azulejo', est: { cab: '#0d47a1', cald: '#ffffff', teto: '#1565c0', faixa: '#1565c0', rosto: '#e3f2fd', padrao: 'xadrez', pc: '#90caf9' } },
+        { id: 'menta', nome: 'Trenzinho menta', est: { cab: '#00897b', cald: '#a5d6a7', teto: '#ffffff', faixa: '#ffffff', rosto: '#e8f5e9' } },
+        { id: 'uva', nome: 'Trenzinho uva', est: { cab: '#4a148c', cald: '#7b1fa2', teto: '#c5e1a5', faixa: '#c5e1a5', rosto: '#f3e5f5', padrao: 'bolinhas', pc: '#ce93d8' } },
+        { id: 'raio-sol', nome: 'Trenzinho raio de sol', est: { cab: '#ff6f00', cald: '#ffca28', teto: '#e65100', faixa: '#ffffff', rosto: '#fffde7', padrao: 'zigue', pc: '#ffffff' } },
+        { id: 'algodao', nome: 'Trenzinho algodão-doce', est: { cab: '#ec407a', cald: '#80deea', teto: '#f8bbd0', faixa: '#f8bbd0', rosto: '#ffffff', padrao: 'listras', pc: '#f8bbd0' } },
+        { id: 'floresta', nome: 'Trenzinho da floresta', est: { cab: '#33691e', cald: '#689f38', teto: '#5d4037', faixa: '#5d4037', rosto: '#f1f8e9', padrao: 'pintas', pc: '#33691e' } },
+        { id: 'neve', nome: 'Trenzinho da neve', est: { cab: '#455a64', cald: '#eceff1', teto: '#1e88e5', faixa: '#1e88e5', rosto: '#ffffff', padrao: 'estrelas', pc: '#90caf9' } },
+        { id: 'cereja', nome: 'Trenzinho cereja', est: { cab: '#880e4f', cald: '#d81b60', teto: '#2e7d32', faixa: '#2e7d32', rosto: '#fce4ec', padrao: 'coracoes', pc: '#f8bbd0' } },
+        { id: 'tigre', nome: 'Trenzinho tigre', est: { cab: '#e65100', cald: '#ff9800', teto: '#212121', faixa: '#212121', rosto: '#fff3e0', padrao: 'zigue', pc: '#212121' } },
+        { id: 'festa', nome: 'Trenzinho de festa', est: { padrao: 'arcoiris', cores: ['#ef5350', '#ffa726', '#ffee58', '#66bb6a', '#42a5f5', '#ab47bc', '#ec407a', '#26c6da'], teto: '#ffffff', faixa: '#ffeb3b', rosto: '#ffffff' } }
     ];
 
     /* Ursos aventureiros: personagens originais (desenho próprio, sem marcas de outros jogos). */
@@ -344,6 +361,7 @@
             if (!s || typeof s !== 'object' || Array.isArray(s)) s = {};
             s.estrelas = (+s.estrelas || 0) + 1;
             if (typeof s.inicioUrsos !== 'number') s.inicioUrsos = +s.concluidos || 0;
+            if (typeof s.inicioNovos !== 'number') s.inicioNovos = +s.concluidos || 0;
             s.concluidos = (+s.concluidos || 0) + 1;
             localStorage.setItem('labirinto-v1', JSON.stringify(s));
             return { estrelas: s.estrelas };

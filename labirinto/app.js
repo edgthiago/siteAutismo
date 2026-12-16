@@ -55,15 +55,39 @@
             ['🐺', 'Lobo'], ['🐴', 'Cavalo'], ['🦄', 'Unicórnio'], ['🐑', 'Ovelha'], ['🐐', 'Cabra'], ['🦌', 'Veado'],
             ['🦘', 'Canguru'], ['🦛', 'Hipopótamo'], ['🦏', 'Rinoceronte'], ['🐌', 'Caracol'], ['🐜', 'Formiga'], ['🦥', 'Bicho-preguiça'] ] }
     ];
-    var TRENS = LabNucleo.TRENS, TRENS_INICIAIS = 20, URSOS = LabNucleo.URSOS;
+    var TRENS_TODOS = LabNucleo.TRENS, TRENS = TRENS_TODOS.slice(0, 30), TRENS_MAIS = TRENS_TODOS.slice(30), TRENS_INICIAIS = 20, URSOS = LabNucleo.URSOS;
     // Álbum dos ursos aventureiros: anda junto com os outros (cada atividade concluída libera um item aqui também).
     var FIG_URSO = [['🗺️', 'Mapa do tesouro'], ['🧭', 'Bússola'], ['🎒', 'Mochila'], ['🔦', 'Lanterna'], ['🍯', 'Pote de mel'], ['🌲', 'Pinheiro'],
         ['🔥', 'Fogueira'], ['💎', 'Tesouro brilhante'], ['🗝️', 'Chave antiga'], ['🌰', 'Castanha'], ['🏞️', 'Vale do rio'], ['⛰️', 'Morro'],
         ['🍂', 'Folhas de outono'], ['🐾', 'Pegadas'], ['🌿', 'Folhinha']];
-    var ALBUM_URSOS = 9;
+    var ALBUM_URSOS = 9, ALBUM_TRENS2 = 10;
+    // Novos álbuns (para quem já completou tudo): trenzinhos 2 e mais quatro temas, 24 figurinhas cada.
+    var TEMAS_MAIS = [
+        { id: 11, nome: '🎵 Música', figs: [
+            ['🎹', 'Piano'], ['🥁', 'Tambor'], ['🎸', 'Violão'], ['🎺', 'Trompete'], ['🎻', 'Violino'], ['🎷', 'Saxofone'],
+            ['🪕', 'Banjo'], ['🎵', 'Nota musical'], ['🔔', 'Sino'], ['🎤', 'Microfone'], ['🎧', 'Fones de ouvido'], ['📻', 'Rádio'],
+            ['🎼', 'Partitura'], ['🎶', 'Notas musicais'], ['🪘', 'Tambor comprido'], ['🎙️', 'Microfone de estúdio'], ['💃', 'Dançarina'], ['🕺', 'Dançarino'],
+            ['🎭', 'Teatro'], ['🎬', 'Cinema'], ['📯', 'Corneta'], ['📣', 'Megafone'], ['🎚️', 'Mesa de som'], ['🔊', 'Caixa de som'] ] },
+        { id: 12, nome: '🌳 Natureza', figs: [
+            ['🌳', 'Árvore'], ['🌲', 'Pinheiro grande'], ['🌴', 'Palmeira'], ['🌹', 'Rosa'], ['🌷', 'Tulipa'], ['🌼', 'Margarida'],
+            ['🌺', 'Hibisco'], ['🌸', 'Flor de cerejeira'], ['🍁', 'Folha de bordo'], ['🍀', 'Trevo'], ['🌾', 'Espiga'], ['🪨', 'Pedra'],
+            ['⛰️', 'Montanha'], ['🏔️', 'Montanha com neve'], ['🏜️', 'Deserto'], ['🌈', 'Arco-íris'], ['🪵', 'Tronco'], ['🍃', 'Folhas ao vento'],
+            ['🐛', 'Lagarta'], ['🪲', 'Besouro'], ['🦗', 'Grilo'], ['🐦', 'Passarinho'], ['🌱', 'Brotinho'], ['🏖️', 'Praia'] ] },
+        { id: 13, nome: '👩‍🚒 Profissões', figs: [
+            ['👩‍🚒', 'Bombeira'], ['👨‍🚒', 'Bombeiro'], ['👩‍⚕️', 'Médica'], ['👨‍⚕️', 'Médico'], ['👩‍🏫', 'Professora'], ['👨‍🍳', 'Cozinheiro'],
+            ['👩‍🌾', 'Agricultora'], ['👨‍✈️', 'Piloto'], ['👮', 'Policial'], ['👷', 'Construtor'], ['👩‍🔧', 'Mecânica'], ['👨‍🎨', 'Pintor'],
+            ['👩‍🔬', 'Cientista'], ['🧑‍🚀', 'Astronauta'], ['🧑‍🏫', 'Professor'], ['🧑‍🍳', 'Cozinheira'], ['🧑‍🔧', 'Mecânico'], ['🧑‍🌾', 'Fazendeiro'],
+            ['📮', 'Carteiro'], ['🛠️', 'Ferramentas'], ['🩺', 'Estetoscópio'], ['🧑‍⚕️', 'Enfermeiro'], ['🧑‍🚒', 'Bombeiro da equipe'], ['🧑‍✈️', 'Aviadora'] ] },
+        { id: 14, nome: '⚽ Brincadeiras', figs: [
+            ['⚽', 'Bola de futebol'], ['🏀', 'Basquete'], ['🎾', 'Tênis'], ['🏐', 'Vôlei'], ['🏓', 'Pingue-pongue'], ['🛹', 'Skate'],
+            ['🪀', 'Ioiô'], ['🧩', 'Quebra-cabeça'], ['🎲', 'Dado'], ['🪁', 'Pipa colorida'], ['🎯', 'Alvo'], ['🧸', 'Ursinho de pelúcia'],
+            ['🎨', 'Tintas'], ['🪆', 'Boneca russa'], ['🪂', 'Paraquedas'], ['🎡', 'Roda-gigante'], ['🎢', 'Montanha-russa'], ['🚴', 'Ciclista'],
+            ['🏊', 'Natação'], ['🤸', 'Cambalhota'], ['🧗', 'Escalada'], ['⛸️', 'Patinação'], ['🥇', 'Medalha'], ['🪅', 'Piñata'] ] }
+    ];
     var ALBUNS = [{ id: 1, nome: '🦁 Álbum 1' }, { id: 2, nome: '🚂 Trenzinhos' }, { id: 3, nome: '🐳 Álbum 3' }]
         .concat(TEMAS.map(function (t) { return { id: t.id, nome: t.nome }; }))
-        .concat([{ id: ALBUM_URSOS, nome: '🐻 Aventura do Urso' }]);
+        .concat([{ id: ALBUM_URSOS, nome: '🐻 Aventura do Urso' }, { id: ALBUM_TRENS2, nome: '🚂 Trenzinhos 2' }])
+        .concat(TEMAS_MAIS.map(function (t) { return { id: t.id, nome: t.nome }; }));
     // Ordem de liberação: álbum 1; depois o trenzinho arco-íris de presente; depois alternando figurinhas do álbum 3 e trenzinhos.
     var SEQ = (function () {
         var q = [], a = 0, t = 1;
@@ -88,6 +112,18 @@
             else { q.push({ album: ALBUM_URSOS, e: FIG_URSO[f][0], nome: FIG_URSO[f][1], kUrso: k }); f++; }
             k++;
         }
+        // Álbuns novos: contam a partir de quando chegaram (salvo.inicioNovos); o 1º trenzinho vem de presente
+        // e depois um trenzinho a cada 6 figurinhas, tema por tema.
+        var m = 0, kn = 0;
+        function novoTrem() { if (m < TRENS_MAIS.length) q.push({ album: ALBUM_TRENS2, trem: TRENS_MAIS[m++], kNovo: kn++ }); }
+        novoTrem();
+        TEMAS_MAIS.forEach(function (tm) {
+            tm.figs.forEach(function (f, j) {
+                q.push({ album: tm.id, e: f[0], nome: f[1], kNovo: kn++ });
+                if ((j + 1) % 6 === 0) novoTrem();
+            });
+        });
+        while (m < TRENS_MAIS.length) novoTrem();
         return q;
     })();
     var PASSAGEIROS = ['🧒', '👧', '👦', '🐶', '🐱', '🐰'];   // usados se a família estiver vazia
@@ -113,7 +149,7 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null,
+        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null,
         volSom: 5, volVoz: 10, volGravada: 10, velVoz: 0.85, silencio: false
     };
     try {
@@ -130,6 +166,7 @@
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
     if (salvo.inicioUrsos == null) { salvo.inicioUrsos = salvo.concluidos; salvar(); }   // os ursos começam agora; o 1º chega de presente
+    if (salvo.inicioNovos == null) { salvo.inicioNovos = salvo.concluidos; salvar(); }   // idem para os álbuns novos
 
     /* ---------- Gerador de labirinto (determinístico por número) ---------- */
     function gerar(n, seed) { return LabNucleo.gerar(n, seed, !!salvo.voltas); }
@@ -256,6 +293,7 @@
     }
     function hoje() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     function limite(i) {
+        if (SEQ[i].kNovo != null) return (salvo.inicioNovos || 0) + SEQ[i].kNovo;   // álbuns novos: idem
         if (SEQ[i].kUrso != null) return (salvo.inicioUrsos || 0) + SEQ[i].kUrso;   // ursos: contam a partir de quando chegaram
         return i < 30 ? i + 1 : i;
     }       // o 31º item (arco-íris) vem de presente junto com o último do álbum 1
@@ -273,7 +311,7 @@
     function miniItem(it, px) { return it.trem ? miniTrem(it.trem.est, px) : miniUrso(it.urso.est, px); }
     function tremDoAvatar(a) {
         if (a === 'trem-azul') return { id: 'azul', nome: 'Trenzinho azul', est: null };
-        if (a && a.indexOf('trem:') === 0) { var id = a.slice(5); return TRENS.filter(function (t) { return t.id === id; })[0] || null; }
+        if (a && a.indexOf('trem:') === 0) { var id = a.slice(5); return TRENS_TODOS.filter(function (t) { return t.id === id; })[0] || null; }
         return null;
     }
     function tremLiberado(id) { for (var i = 0; i < SEQ.length; i++) if (SEQ[i].trem && SEQ[i].trem.id === id) return liberado(i); return false; }
@@ -616,7 +654,7 @@
         $('btnAlbum').classList.toggle('tem-novidade', novas > 0);
     }
     function abrirAlbum() {
-        var ult = 1; SEQ.forEach(function (it, i) { if (liberado(i)) ult = it.album; });
+        var ult = 1, mx = -1; SEQ.forEach(function (it, i) { if (liberado(i) && limite(i) >= mx) { mx = limite(i); ult = it.album; } });   // abre no álbum do último item ganho
         albumAtual = ult; mostrarAlbum(); $('album').hidden = false; $('albumFechar').focus();
         salvo.vistos = quantosLiberados(); salvar(); marcarNovidade();
     }
@@ -658,7 +696,7 @@
         });
         var todos = SEQ.every(function (it, i) { return liberado(i); });
         $('albumConta').textContent = tem + ' de ' + total + (tem >= total ? ' — álbum completo! 🏆' : '') + (todos ? ' Todos os álbuns completos!' : '');
-        $('albumNome').textContent = tem ? (albumAtual === 2 ? 'Toque num trenzinho para brincar com ele.' : 'Toque numa figurinha.') : 'Continue fazendo labirintos para ganhar figurinhas aqui!';
+        $('albumNome').textContent = tem ? ((albumAtual === 2 || albumAtual === ALBUM_TRENS2) ? 'Toque num trenzinho para brincar com ele.' : 'Toque numa figurinha.') : 'Continue fazendo labirintos para ganhar figurinhas aqui!';
     }
     function usarTrem(a) {   // a = 'trem:id' ou 'urso:id'
         salvo.avatar = a; salvo.avatarEscolhido = true; salvar();
@@ -958,7 +996,7 @@
             chip($('grupoNivel'), 'nivel', nv.id, nv.nome, nv.id === salvo.nivel, function (v) { salvo.nivel = v; iniciar(novoSeed()); });
         });
         var lista = URSOS.filter(function (u) { return ursoLiberado(u.id); }).map(function (u) { return 'urso:' + u.id; })
-            .concat(['trem-azul'], TRENS.filter(function (t) { return tremLiberado(t.id); }).map(function (t) { return 'trem:' + t.id; })).concat(AVATARES.slice(1));
+            .concat(['trem-azul'], TRENS_TODOS.filter(function (t) { return tremLiberado(t.id); }).map(function (t) { return 'trem:' + t.id; })).concat(AVATARES.slice(1));
         var ursosTem = URSOS.filter(function (u) { return ursoLiberado(u.id); }).length, secao = '';
         lista.forEach(function (a) {
             var tr = tremDoAvatar(a), ur = ursoDoAvatar(a);
