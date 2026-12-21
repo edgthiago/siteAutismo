@@ -174,8 +174,8 @@ body[data-theme="noite"] .aba.ativa { color: #10192b; }
 .barra-jogos span { font-size: 1.55rem; line-height: 1.1; }
 .barra-jogos a { min-width: 0; }
 .barra-jogos small { font-size: .68rem; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.barra-jogos a[aria-current="page"] { background: var(--destaque); color: #fff; }
-body[data-theme="noite"] .barra-jogos a[aria-current="page"] { color: #10192b; }
+.barra-jogos a[aria-current="page"] { background: #1d6fa5; color: #fff; }   /* mais escuro que --destaque: letra pequena precisa de contraste 4,5:1 */
+body[data-theme="noite"] .barra-jogos a[aria-current="page"] { background: var(--destaque); color: #10192b; }
 .barra-jogos a:focus-visible { outline: 3px solid var(--destaque); outline-offset: -3px; }
 body.com-barra main { padding-bottom: 96px; }
 body.com-barra .topo a.btn[href="index.html"] { display: none; }
