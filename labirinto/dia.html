@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meu dia</title>
+    <meta name="description" content="Quadro de rotina visual do dia: manhã, tarde e noite com figuras para a criança marcar o que já fez. Dá para imprimir.">
+    <meta name="theme-color" content="#1d6fa5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extras.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>📅 Meu dia</h1>
+        <a class="btn pequeno nao-imprimir" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="mensagem" id="mensagem" aria-live="polite"></p>
+        <div id="quadro" class="x-largo"></div>
+        <div class="acoes nao-imprimir">
+            <button class="btn" id="btnImprimir" type="button">🖨️ Imprimir</button>
+            <button class="btn" id="btnLimpar" type="button">↩️ Desmarcar tudo</button>
+        </div>
+
+        <details class="painel nao-imprimir">
+            <summary>👨‍👩‍👦 Para os pais: montar o dia</summary>
+            <p class="dica">Saber o que vem depois deixa o dia mais previsível. Mostre o quadro de manhã, aponte o passo de agora (com a borda colorida) e deixe a criança tocar quando terminar. As marcas somem sozinhas no dia seguinte. Mudou o plano? Mostre a troca no quadro antes de acontecer. Tudo fica só neste aparelho.</p>
+            <form id="formPasso" class="x-form">
+                <label>Emoji <input type="text" id="pEmoji" class="campo curto" maxlength="4" placeholder="🚗"></label>
+                <label>O que fazer <input type="text" id="pTexto" class="campo" maxlength="24" placeholder="Ir à terapia" required></label>
+                <label>Quando <select id="pPeriodo" class="campo"></select></label>
+                <div class="acoes esquerda"><button type="submit" class="btn principal">➕ Adicionar passo</button></div>
+            </form>
+            <div id="listaPassos"></div>
+            <div class="acoes esquerda"><button class="btn" id="btnModelo" type="button">Voltar ao modelo inicial</button></div>
+        </details>
+
+        <p class="voltar nao-imprimir"><a href="falar.html">💬 Quero falar</a> · <a href="index.html">← Voltar ao jogo</a></p>
+    </main>
+
+    <script src="nucleo.js"></script>
+    <script src="dia.js"></script>
+    <script src="barra.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>

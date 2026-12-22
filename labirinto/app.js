@@ -5,7 +5,8 @@
     var NIVEIS = LabNucleo.NIVEIS;
     var AVATARES = ['trem-azul', '🚂', '🚃', '🚀', '🐢', '🐱', '🐶', '🦊', '🤖'];
     var METAS = ['🚉', '⭐', '🏠', '🍎', '🏁', '🌈'];
-    var TEMAS = [
+    // Cores da tela. (Não confundir com TEMAS, os álbuns temáticos mais abaixo: com o mesmo nome, um apagava o outro.)
+    var CORES = [
         { id: 'auto', nome: '🌙 Automático' }, { id: 'mar', nome: 'Mar' }, { id: 'floresta', nome: 'Floresta' },
         { id: 'por-do-sol', nome: 'Pôr do sol' }, { id: 'noite', nome: 'Noite' }
     ];
@@ -206,6 +207,7 @@
         if (salvo.avatar === '🚂' && !lido.avatarEscolhido) salvo.avatar = 'trem-azul';
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
+    if (!CORES.some(function (c) { return c.id === salvo.tema; })) { salvo.tema = 'auto'; salvar(); }   // conserta cor inválida gravada por um defeito antigo
     if (salvo.inicioUrsos == null) { salvo.inicioUrsos = salvo.concluidos; salvar(); }   // os ursos começam agora; o 1º chega de presente
     if (salvo.inicioTemas == null) { salvo.inicioTemas = salvo.concluidos; salvar(); }   // idem para os temas novos
     if (salvo.inicioTrens == null) { salvo.inicioTrens = salvo.concluidos; salvar(); }   // idem para os trenzinhos 3 e 4
@@ -1035,6 +1037,18 @@
         i.addEventListener('change', function () { aoMudar(valor); });
         l.appendChild(i); l.appendChild(s); grupo.appendChild(l); return s;
     }
+    // Ursos que ainda não chegaram: aparecem apagados, com quantas atividades faltam, para a criança ver o que vem.
+    function ursosBloqueados() {
+        SEQ.forEach(function (it, i) {
+            if (!it.urso || liberado(i)) return;
+            var falta = limite(i) - salvo.concluidos, txt = it.urso.nome + ': ' + (falta === 1 ? 'falta 1 atividade' : 'faltam ' + falta + ' atividades');
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'chip-falta'; b.setAttribute('aria-label', txt);
+            var cv = miniUrso(it.urso.est, 36), n = document.createElement('small');
+            n.textContent = '🔒 ' + falta; b.appendChild(cv); b.appendChild(n);
+            b.addEventListener('click', function () { msg('🔒 ' + txt + '.'); });
+            $('grupoAvatar').appendChild(b);
+        });
+    }
     function montarGrupos() {
         ['grupoNivel', 'grupoAvatar', 'grupoMeta', 'grupoTema', 'grupoTotal', 'grupoDepois'].forEach(function (id) { $(id).innerHTML = ''; });
         NIVEIS.forEach(function (nv) {
@@ -1047,8 +1061,9 @@
             var tr = tremDoAvatar(a), ur = ursoDoAvatar(a);
             var sc = ur ? 'ursos' : tr ? 'trens' : 'outros';
             if (sc !== secao) {   // títulos separam trenzinhos, ursos e outros
+                if (secao === 'ursos') ursosBloqueados();
                 secao = sc; var t = document.createElement('p'); t.className = 'grupo-titulo';
-                t.textContent = sc === 'trens' ? '🚂 Trenzinhos' : sc === 'ursos' ? '🐻 Ursos (' + ursosTem + ' de ' + URSOS.length + ' — ganhe mais no álbum)' : '🙂 Outros';
+                t.textContent = sc === 'trens' ? '🚂 Trenzinhos' : sc === 'ursos' ? '🐻 Ursos (' + ursosTem + ' de ' + URSOS.length + ')' : '🙂 Outros';
                 $('grupoAvatar').appendChild(t);
             }
             var sp = chip($('grupoAvatar'), 'avatar', a, tr || ur ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); tremBarra(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, tr ? tr.nome : ur ? ur.nome : null);
@@ -1064,7 +1079,7 @@
         DEPOIS.forEach(function (d) {
             chip($('grupoDepois'), 'depois', d.id, d.e, d.id === salvo.rotina.depois, function (v) { salvo.rotina.depois = v; salvar(); renderRotina(); }, d.id[0].toUpperCase() + d.id.slice(1));
         });
-        TEMAS.forEach(function (t) {
+        CORES.forEach(function (t) {
             chip($('grupoTema'), 'tema', t.id, t.nome, t.id === salvo.tema, function (v) { salvo.tema = v; aplicarTema(); salvar(); });
         });
     }

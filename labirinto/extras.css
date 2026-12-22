@@ -1,0 +1,63 @@
+/* Telas "Quero falar", "Meu dia" e "Resumo" */
+.x-largo { width: 100%; }
+.x-form { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.x-form label { font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+.campo.curto { max-width: 90px; text-align: center; font-size: 1.4rem; }
+.x-lista { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.x-lista li { display: flex; align-items: center; gap: 8px; background: var(--fundo); border-radius: 12px; padding: 4px 6px 4px 12px; }
+.x-lista li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.x-lista .btn.pequeno { min-width: 44px; min-height: 44px; margin-left: 0; padding: 4px 10px; }
+.x-lista h3 { margin: 12px 0 2px; }
+
+/* Quero falar */
+.x-frase { width: 100%; margin: 0; min-height: 76px; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; background: var(--cartao);
+           border-radius: var(--raio); padding: 10px 16px; font-size: clamp(1.3rem, 5.5vw, 1.9rem); font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+           position: sticky; top: 6px; z-index: 5; }
+.x-frase #fraseEmoji { font-size: 1.6em; line-height: 1; }
+.x-grupo-titulo { margin: 16px 0 8px; font-size: 1.1rem; }
+.x-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.x-fig { font: inherit; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; padding: 8px 4px;
+         border: 3px solid transparent; border-radius: 20px; background: var(--cartao); color: var(--texto); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; }
+.x-fig span { font-size: 2.6rem; line-height: 1; }
+.x-fig small { font-size: 1rem; max-width: 100%; overflow-wrap: anywhere; text-align: center; line-height: 1.2; }
+.x-fig:hover, .x-fig.ativo { border-color: var(--destaque); }
+.x-fig.ativo { background: var(--rastro); }
+.x-fig:focus-visible, .x-passo:focus-visible { outline: 4px solid var(--destaque); outline-offset: 3px; }
+
+/* Meu dia */
+.x-periodo { background: var(--cartao); border-radius: var(--raio); padding: 12px 14px 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.x-periodo h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.x-passos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.x-passo { font: inherit; font-weight: 800; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 112px; padding: 8px 4px;
+           border: 3px solid var(--rastro); border-radius: 20px; background: var(--fundo); color: var(--texto); cursor: pointer; }
+.x-passo span { font-size: 2.6rem; line-height: 1; }
+.x-passo small { font-size: .95rem; text-align: center; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; }
+.x-passo.agora { border-color: var(--caminho); border-width: 4px; background: var(--cartao); }
+.x-passo.feito { border-color: var(--destaque); }
+.x-passo.feito span, .x-passo.feito small { opacity: .45; }
+.x-passo.feito::after { content: "✅"; position: absolute; top: 4px; right: 6px; font-size: 1.4rem; }
+.x-passo .x-agora { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; background: var(--caminho); color: #2b1d00; border-radius: 999px; padding: 0 8px; }
+
+/* Resumo */
+.x-totais { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.x-totais li { background: var(--fundo); border-radius: 14px; padding: 8px 14px; font-weight: 700; }
+.x-totais strong { font-size: 1.3rem; margin-right: 4px; }
+.x-barras { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; align-items: end; height: 170px; }
+.x-barras li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: .68rem; font-weight: 700; min-width: 0; }
+.x-barras i { display: block; width: 100%; max-width: 30px; background: var(--destaque); border-radius: 6px 6px 0 0; min-height: 2px; }
+.x-barras i.zero { background: var(--rastro); }
+.x-barras b { font-size: .8rem; }
+.x-barras time { margin-top: 2px; white-space: nowrap; }
+.x-notas { max-width: none; width: 100%; resize: vertical; }
+
+@media print {
+    .nao-imprimir, details.painel { display: none !important; }
+    body, body[data-theme] { --fundo: #fff; --cartao: #fff; --chao: #fff; --texto: #000; --rastro: #ccc; --destaque: #333; background: #fff; color: #000; }
+    .mensagem { display: none; }
+    .x-passo.feito span, .x-passo.feito small { opacity: 1; } .x-passo.feito::after { content: none; }   /* a folha impressa sai sem marcas */
+    .x-frase { position: static; box-shadow: none; }
+    .x-periodo, .painel, .x-fig, .x-passo { box-shadow: none; border: 1px solid #999; break-inside: avoid; background: #fff; color: #000; }
+    .x-passo.agora { border-width: 1px; } .x-agora { display: none; }
+    .x-barras i { background: #555; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .x-notas { border: 1px solid #999; }
+}

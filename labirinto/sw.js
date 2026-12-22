@@ -1,12 +1,13 @@
 /* Modo offline: guarda os arquivos do jogo no aparelho.
    Troque o número da VERSAO (aqui e em atualizar.js) sempre que mudar algum arquivo. */
-var VERSAO = 'labirinto-v45';
+var VERSAO = 'labirinto-v46';
 var ARQUIVOS = [
     './', './index.html', './style.css', './app.js', './nucleo.js', './atualizar.js', './barra.js', './tempo.js', './copia.js',
     './imprimir.html', './imprimir.js', './imprimir.css',
     './historias.html', './historias.js', './historias.css',
     './aventura.html', './aventura.js', './aventura.css',
     './espera.html', './espera.js', './espera.css', './memoria.html', './memoria.js', './memoria.css', './trilhos.html', './trilhos.js', './trilhos.css', './manifest.webmanifest',
+    './falar.html', './falar.js', './dia.html', './dia.js', './resumo.html', './resumo.js', './extras.css',
     './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
@@ -20,7 +21,7 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
     e.waitUntil(caches.keys().then(function (ks) {
-        return Promise.all(ks.filter(function (k) { return k !== VERSAO; }).map(function (k) { return caches.delete(k); }));
+        return Promise.all(ks.filter(function (k) { return k.indexOf('labirinto-') === 0 && k !== VERSAO; })   /* só as do jogo: o portal tem as suas */.map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); }));
 });
 
