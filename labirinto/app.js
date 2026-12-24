@@ -191,7 +191,7 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null, inicioTemas: null,
+        novVisto: 0, estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null, inicioTemas: null,
         volSom: 5, volVoz: 10, volGravada: 10, velVoz: 0.85, silencio: false
     };
     try {
@@ -208,6 +208,10 @@
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
     if (!CORES.some(function (c) { return c.id === salvo.tema; })) { salvo.tema = 'auto'; salvar(); }   // conserta cor inválida gravada por um defeito antigo
+    // Novidades: aparecem embaixo (sem mexer no tabuleiro) até alguém tocar em "Entendi". Aumente NOVIDADES ao trocar a lista no index.html.
+    var NOVIDADES = 1;
+    if (salvo.novVisto !== NOVIDADES) $('novidades').hidden = false;
+    $('novOk').addEventListener('click', function () { salvo.novVisto = NOVIDADES; salvar(); $('novidades').hidden = true; });
     if (salvo.inicioUrsos == null) { salvo.inicioUrsos = salvo.concluidos; salvar(); }   // os ursos começam agora; o 1º chega de presente
     if (salvo.inicioTemas == null) { salvo.inicioTemas = salvo.concluidos; salvar(); }   // idem para os temas novos
     if (salvo.inicioTrens == null) { salvo.inicioTrens = salvo.concluidos; salvar(); }   // idem para os trenzinhos 3 e 4

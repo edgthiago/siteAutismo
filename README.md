@@ -22,4 +22,5 @@ Os números citados no portal vêm do IBGE (Censo 2022), da OMS (ficha de 2025) 
 
 Revise todo ano, de preferência em dezembro:
 - **Compra de carro:** a isenção de IPI da Lei 8.989/1995 vale para compras até 31/12/2026 e, em dezembro de 2026, não tinha sido prorrogada. Depois disso, valem a alíquota zero de IBS e CBS da reforma tributária (Lei Complementar 214/2025) e a decisão do STF de 2026. Atualize o cartão “Compra de carro” em `index.html` e o item “prioridade” em `js/primeiros-passos.js`.
+- **Novidades:** o aviso “🆕 Novidades” fica em `index.html` (seção Ferramentas) e em `labirinto/index.html`; ao trocar a lista do jogo, aumente `NOVIDADES` em `labirinto/app.js` para o aviso reaparecer.
 - **Links:** confira os endereços de `referencias.html` e a data “Links conferidos em …” no fim da página. Alguns sites do governo bloqueiam robôs, então teste no navegador.

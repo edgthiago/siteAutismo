@@ -69,6 +69,33 @@
             ['🙋', 'Posso pedir ajuda para um adulto.'],
             ['☁️', 'Aos poucos, o bravo vai embora, como a fumaça do trem.'],
             ['💬⭐', 'Depois, eu posso contar o que aconteceu.']
+        ] },
+        { id: 'mercado', capa: '🛒', titulo: 'Vou ao mercado', paginas: [
+            ['🛒', 'Hoje eu vou ao mercado com alguém da minha família.'],
+            ['📝', 'A gente leva uma lista. Só compramos o que está na lista.'],
+            ['💡🔊', 'No mercado tem muitas luzes, pessoas e barulhos. Posso usar meu abafador ou meus óculos.'],
+            ['🤝', 'Eu fico perto do carrinho. Posso ajudar a achar as coisas da lista.'],
+            ['🍬✋', 'Às vezes eu quero uma coisa que não está na lista. Se a resposta for “hoje não”, eu respiro devagar.'],
+            ['🧍🧍', 'Na fila do caixa é preciso esperar. Posso contar os produtos ou olhar a lista.'],
+            ['🛍️🏠⭐', 'Depois de pagar, levamos as sacolas para casa. Eu consegui!']
+        ] },
+        { id: 'vacina', capa: '💉', titulo: 'Vou tomar vacina', paginas: [
+            ['💉', 'Hoje eu vou tomar vacina. A vacina protege meu corpo de doenças.'],
+            ['🏥', 'Vamos juntos ao posto de saúde. Às vezes é preciso esperar a minha vez.'],
+            ['💪', 'A enfermeira limpa meu braço com um algodão. Fica geladinho.'],
+            ['🤗', 'Eu posso sentar no colo e ganhar um abraço bem apertado.'],
+            ['⏱️', 'A picada dói um pouquinho, mas é bem rápida. Dá para contar: um, dois, três… e acabou.'],
+            ['😢👍', 'Se eu chorar, tudo bem. A dor passa logo.'],
+            ['🩹⭐', 'Depois, posso ganhar um curativo. Eu fui corajoso. Eu consegui!']
+        ] },
+        { id: 'festa', capa: '🎂', titulo: 'Festa de aniversário', paginas: [
+            ['🎈', 'Hoje tem uma festa de aniversário.'],
+            ['👨‍👩‍👧‍👦🎶', 'Na festa tem muita gente, música e brincadeiras. Pode ficar barulhento.'],
+            ['🙋', 'Eu posso brincar, comer ou só olhar. Eu escolho.'],
+            ['🎂🕯️', 'Na hora do parabéns, todo mundo canta e bate palmas. Se for alto demais, posso tapar os ouvidos ou ficar mais longe.'],
+            ['🕯️😊', 'Quem sopra a vela é o aniversariante. Eu espero a minha fatia de bolo.'],
+            ['🌿', 'Se eu cansar, posso pedir para ir a um lugar calmo um pouquinho.'],
+            ['👋🏠⭐', 'Quando a festa acaba, eu dou tchau e volto para casa. Eu consegui!']
         ] }
     ];
 
