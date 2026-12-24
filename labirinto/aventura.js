@@ -10,7 +10,7 @@
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
     if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var hora = new Date().getHours(), tema = jogo.tema || 'auto';
-    if (tema === 'auto') tema = (hora >= 19 || hora < 6) ? 'noite' : 'mar';
+    if (['mar', 'floresta', 'por-do-sol', 'noite'].indexOf(tema) < 0) tema = (hora >= 19 || hora < 6) ? 'noite' : 'mar';
     document.body.setAttribute('data-theme', tema);
     var noite = tema === 'noite';
     var menosMov = !!jogo.menosMov; if (menosMov) document.body.classList.add('menos-mov');

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Resumo para pais e terapeutas</title>
+    <meta name="description" content="Resumo do que a criança fez nos jogos: labirintos por dia, níveis e como ela disse que estava. Para imprimir e levar à consulta.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#1d6fa5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extras.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>📊 Resumo</h1>
+        <a class="btn pequeno nao-imprimir" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="dica x-largo" id="intro"></p>
+        <section class="painel" aria-labelledby="tTotais">
+            <h2 id="tTotais">Até agora</h2>
+            <ul class="x-totais" id="totais"></ul>
+        </section>
+        <section class="painel" aria-labelledby="tDias">
+            <h2 id="tDias">Labirintos completados nos últimos 14 dias</h2>
+            <ol class="x-barras" id="barras"></ol>
+            <p class="dica" id="diasNota"></p>
+        </section>
+        <section class="painel" aria-labelledby="tNiveis">
+            <h2 id="tNiveis">Labirintos por tamanho</h2>
+            <ul class="dias" id="niveis"></ul>
+        </section>
+        <section class="painel" aria-labelledby="tEmo">
+            <h2 id="tEmo">Como ele disse que estava</h2>
+            <p class="dica">Vem do botão “Como você está?” do jogo. O jogo guarda os 30 registros mais recentes.</p>
+            <ul class="x-totais" id="emoConta"></ul>
+            <ul class="dias" id="emoLista"></ul>
+        </section>
+        <section class="painel" aria-labelledby="tNotas">
+            <h2 id="tNotas"><label for="notas">Observações para a consulta</label></h2>
+            <textarea id="notas" class="campo x-notas" rows="5" maxlength="2000" placeholder="O que mudou, o que funcionou, dúvidas para perguntar…"></textarea>
+        </section>
+        <div class="acoes nao-imprimir"><button class="btn principal" id="btnImprimir" type="button">🖨️ Imprimir o resumo</button></div>
+        <p class="dica x-largo">Este resumo mostra só o que ficou guardado neste aparelho e nada é enviado para a internet. Ele conta o uso dos jogos; não é uma avaliação da criança.</p>
+
+        <p class="voltar nao-imprimir"><a href="index.html">← Voltar ao jogo</a></p>
+    </main>
+
+    <script src="nucleo.js"></script>
+    <script src="resumo.js"></script>
+    <script src="barra.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>

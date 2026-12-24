@@ -184,6 +184,23 @@ html.escuro .parar-leitura { color: #10192b; }
 .parar-leitura:hover { background: var(--destaque-escuro); }
 .parar-leitura[hidden] { display: none; }
 
+.novidades { background: var(--aviso); border-left: 6px solid var(--aviso-borda); border-radius: 12px; padding: 12px 16px; }
+/* compartilhar a seção e busca no portal */
+.ouvir + .ouvir, .ouvir + .compartilhar { margin-left: 8px; }
+.busca { margin-top: 22px; max-width: 520px; }
+.busca[hidden] { display: none; }
+.busca label { display: block; font-weight: 800; margin-bottom: 6px; }
+.busca input { font: inherit; width: 100%; min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--borda); background: var(--cartao); color: var(--texto); }
+.busca input:focus-visible { border-color: var(--destaque); border-radius: 999px; }
+.busca-conta { margin: 8px 4px 0; font-size: .95rem; color: var(--suave); min-height: 1.2em; }
+.busca-lista { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.busca-lista button { font: inherit; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; min-height: 48px;
+                      border-radius: 14px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); cursor: pointer; }
+.busca-lista button:hover { border-color: var(--destaque); }
+.busca-lista strong { color: var(--destaque-escuro); font-size: .95rem; }
+.busca-lista span { font-size: .9rem; color: var(--suave); line-height: 1.4; }
+.achado { background: var(--realce); box-shadow: 0 0 0 6px var(--realce); border-radius: 6px; }
+
 /* computador: menu numa linha só */
 @media (min-width: 1081px) and (max-width: 1240px) {
     .marca small { display: none; }
@@ -195,7 +212,7 @@ html { scroll-padding-top: 90px; }
 
 /* Impressão: só o conteúdo, em preto no branco, com o endereço dos links */
 @media print {
-    .topo, .pular, .voltar, .heroi .botoes, .rodape nav, #voltarTopo, .ouvir, .parar-leitura, .sumario { display: none !important; }
+    .topo, .pular, .voltar, .heroi .botoes, .rodape nav, #voltarTopo, .ouvir, .parar-leitura, .sumario, .busca { display: none !important; }
     .lendo { background: none !important; }
     html, body, .secao, .secao.alt, .heroi, .rodape { background: #fff !important; color: #000 !important; }
     .secao, .heroi { padding: 10px 0 !important; }

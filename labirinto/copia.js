@@ -1,11 +1,11 @@
 /* Cópia de segurança: guarda tudo o que fica no aparelho (álbum, estrelas, família, fotos,
-   vozes gravadas, rotinas, histórias dos pais) num arquivo, para trocar de celular sem perder nada. */
+   vozes gravadas, rotinas, histórias dos pais, prancha e quadro do dia) num arquivo, para trocar de celular sem perder nada. */
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
     var FORMATO = 'meus-labirintos-copia', NAO_COPIAR = { 'tempo-jogo': 1 };
     // Só as chaves deste site: no mesmo endereço (github.io) podem existir dados de outros projetos.
-    var MINHAS = /^(labirinto-v1|aventura-v1|espera-v1|memoria-v1|trilhos-v1|historias-pais|portal-passos|portal-cartao|portal-tema|portal-fonte)$/;
+    var MINHAS = /^(labirinto-v1|aventura-v1|espera-v1|memoria-v1|trilhos-v1|historias-pais|falar-v1|dia-v1|resumo-v1|portal-passos|portal-cartao|portal-tema|portal-fonte)$/;
     function copiavel(k) { return MINHAS.test(k) && !NAO_COPIAR[k]; }
     function aviso(t) { var e = $('copiaMsg'); if (e) e.textContent = t; }
 

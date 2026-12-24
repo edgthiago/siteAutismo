@@ -5,7 +5,8 @@
     var NIVEIS = LabNucleo.NIVEIS;
     var AVATARES = ['trem-azul', '🚂', '🚃', '🚀', '🐢', '🐱', '🐶', '🦊', '🤖'];
     var METAS = ['🚉', '⭐', '🏠', '🍎', '🏁', '🌈'];
-    var TEMAS = [
+    // Cores da tela. (Não confundir com TEMAS, os álbuns temáticos mais abaixo: com o mesmo nome, um apagava o outro.)
+    var CORES = [
         { id: 'auto', nome: '🌙 Automático' }, { id: 'mar', nome: 'Mar' }, { id: 'floresta', nome: 'Floresta' },
         { id: 'por-do-sol', nome: 'Pôr do sol' }, { id: 'noite', nome: 'Noite' }
     ];
@@ -190,7 +191,7 @@
     var salvo = {
         nivel: 'mini', ajuda: true, voz: false, botoes: false, usarMinhaVoz: true, tempo: 0, voltas: false, rotina: { ativa: false, total: 2, depois: 'lanche' }, passageiros: true, familia: FAMILIA_PADRAO.slice(), foto: '', dias: {}, emocoes: [], nome: '', avatar: 'trem-azul', avatarEscolhido: false, meta: '🚉', tema: 'auto', hojeFeito: '',
         som: false, rastro: true, menosMov: false,
-        estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null, inicioTemas: null,
+        novVisto: 0, estrelas: 0, concluidos: 0, porNivel: {}, seed: 1, vistos: null, barra: true, inicioUrsos: null, inicioNovos: null, inicioTrens: null, inicioTemas: null,
         volSom: 5, volVoz: 10, volGravada: 10, velVoz: 0.85, silencio: false
     };
     try {
@@ -206,6 +207,11 @@
         if (salvo.avatar === '🚂' && !lido.avatarEscolhido) salvo.avatar = 'trem-azul';
     } catch (e) { /* sem armazenamento: segue sem salvar */ }
     function salvar() { try { localStorage.setItem(KEY, JSON.stringify(salvo)); } catch (e) {} }
+    if (!CORES.some(function (c) { return c.id === salvo.tema; })) { salvo.tema = 'auto'; salvar(); }   // conserta cor inválida gravada por um defeito antigo
+    // Novidades: aparecem embaixo (sem mexer no tabuleiro) até alguém tocar em "Entendi". Aumente NOVIDADES ao trocar a lista no index.html.
+    var NOVIDADES = 1;
+    if (salvo.novVisto !== NOVIDADES) $('novidades').hidden = false;
+    $('novOk').addEventListener('click', function () { salvo.novVisto = NOVIDADES; salvar(); $('novidades').hidden = true; });
     if (salvo.inicioUrsos == null) { salvo.inicioUrsos = salvo.concluidos; salvar(); }   // os ursos começam agora; o 1º chega de presente
     if (salvo.inicioTemas == null) { salvo.inicioTemas = salvo.concluidos; salvar(); }   // idem para os temas novos
     if (salvo.inicioTrens == null) { salvo.inicioTrens = salvo.concluidos; salvar(); }   // idem para os trenzinhos 3 e 4
@@ -339,6 +345,7 @@
         if (SEQ[i].kTema != null) return (salvo.inicioTemas || 0) + SEQ[i].kTema;   // temas novos: uma figurinha por atividade
         if (SEQ[i].kTrem != null) return (salvo.inicioTrens || 0) + SEQ[i].kTrem * 2;   // trenzinhos 3 e 4: um a cada 2 atividades
         if (SEQ[i].kNovo != null) return (salvo.inicioNovos || 0) + SEQ[i].kNovo;   // álbuns novos: idem
+        if (SEQ[i].urso && SEQ[i].urso.id === 'rei') return salvo.inicioUrsos || 0;   // o Urso Rei vem de presente, como o primeiro urso
         if (SEQ[i].kUrso != null) return (salvo.inicioUrsos || 0) + SEQ[i].kUrso;   // ursos: contam a partir de quando chegaram
         return i < 30 ? i + 1 : i;
     }       // o 31º item (arco-íris) vem de presente junto com o último do álbum 1
@@ -558,6 +565,8 @@
     }
 
     /* ---------- Entradas ---------- */
+    // Tecla ou botão apertado enquanto o personagem ainda anda: guarda para o passo seguinte (antes o toque se perdia).
+    function pedir(nm) { if (anim) fila = [nm]; else mover(nm); }
     var TECLAS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
     document.addEventListener('keydown', function (e) {
         if (!$('pausa').hidden) { if (e.key === 'Escape') fecharPausa(); return; }
@@ -565,10 +574,10 @@
         var t = e.target.tagName;
         if (t === 'INPUT' || t === 'SUMMARY' || t === 'BUTTON' && e.key === ' ') return;
         var nm = TECLAS[e.key];
-        if (nm) { e.preventDefault(); mover(nm); }
+        if (nm) { e.preventDefault(); pedir(nm); }
     });
     document.querySelectorAll('.dir').forEach(function (b) {
-        b.addEventListener('click', function () { mover(b.getAttribute('data-dir')); });
+        b.addEventListener('click', function () { pedir(b.getAttribute('data-dir')); });
     });
 
     // arrastar o dedo/mouse pelo labirinto
@@ -680,7 +689,7 @@
         var box = $('vitFig'); box.innerHTML = ''; box.hidden = !novos.length; if (!novos.length) return;
         box.appendChild(document.createTextNode(novos.length > 1 ? 'Figurinhas novas: ' : 'Figurinha nova: '));
         novos.forEach(function (it, k) {
-            if (k) box.appendChild(document.createTextNode(' e '));
+            if (k) box.appendChild(document.createTextNode(k === novos.length - 1 ? ' e ' : ', '));
             var ic = (it.trem || it.urso) ? miniItem(it, 34) : document.createElement('span');
             if (!it.trem && !it.urso) { ic.className = 'fig-nova'; ic.textContent = it.e; }
             ic.setAttribute('aria-hidden', 'true'); box.appendChild(ic);
@@ -1035,6 +1044,18 @@
         i.addEventListener('change', function () { aoMudar(valor); });
         l.appendChild(i); l.appendChild(s); grupo.appendChild(l); return s;
     }
+    // Ursos que ainda não chegaram: aparecem apagados, com quantas atividades faltam, para a criança ver o que vem.
+    function ursosBloqueados() {
+        SEQ.forEach(function (it, i) {
+            if (!it.urso || liberado(i)) return;
+            var falta = limite(i) - salvo.concluidos, txt = it.urso.nome + ': ' + (falta === 1 ? 'falta 1 atividade' : 'faltam ' + falta + ' atividades');
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'chip-falta'; b.setAttribute('aria-label', txt);
+            var cv = miniUrso(it.urso.est, 36), n = document.createElement('small');
+            n.textContent = '🔒 ' + falta; b.appendChild(cv); b.appendChild(n);
+            b.addEventListener('click', function () { msg('🔒 ' + txt + '.'); });
+            $('grupoAvatar').appendChild(b);
+        });
+    }
     function montarGrupos() {
         ['grupoNivel', 'grupoAvatar', 'grupoMeta', 'grupoTema', 'grupoTotal', 'grupoDepois'].forEach(function (id) { $(id).innerHTML = ''; });
         NIVEIS.forEach(function (nv) {
@@ -1047,8 +1068,9 @@
             var tr = tremDoAvatar(a), ur = ursoDoAvatar(a);
             var sc = ur ? 'ursos' : tr ? 'trens' : 'outros';
             if (sc !== secao) {   // títulos separam trenzinhos, ursos e outros
+                if (secao === 'ursos') ursosBloqueados();
                 secao = sc; var t = document.createElement('p'); t.className = 'grupo-titulo';
-                t.textContent = sc === 'trens' ? '🚂 Trenzinhos' : sc === 'ursos' ? '🐻 Ursos (' + ursosTem + ' de ' + URSOS.length + ' — ganhe mais no álbum)' : '🙂 Outros';
+                t.textContent = sc === 'trens' ? '🚂 Trenzinhos' : sc === 'ursos' ? '🐻 Ursos (' + ursosTem + ' de ' + URSOS.length + ')' : '🙂 Outros';
                 $('grupoAvatar').appendChild(t);
             }
             var sp = chip($('grupoAvatar'), 'avatar', a, tr || ur ? '' : a, a === salvo.avatar, function (v) { salvo.avatar = v; salvo.avatarEscolhido = true; salvar(); tremBarra(); msg('Leve ' + av(v) + ' até ' + salvo.meta + '.'); desenhar(); }, tr ? tr.nome : ur ? ur.nome : null);
@@ -1064,7 +1086,7 @@
         DEPOIS.forEach(function (d) {
             chip($('grupoDepois'), 'depois', d.id, d.e, d.id === salvo.rotina.depois, function (v) { salvo.rotina.depois = v; salvar(); renderRotina(); }, d.id[0].toUpperCase() + d.id.slice(1));
         });
-        TEMAS.forEach(function (t) {
+        CORES.forEach(function (t) {
             chip($('grupoTema'), 'tema', t.id, t.nome, t.id === salvo.tema, function (v) { salvo.tema = v; aplicarTema(); salvar(); });
         });
     }

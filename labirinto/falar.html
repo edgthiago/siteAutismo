@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Quero falar</title>
+    <meta name="description" content="Prancha de comunicação simples: figuras grandes que falam ao toque, como “quero água”, “está doendo” e “quero parar”.">
+    <meta name="theme-color" content="#1d6fa5">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extras.css">
+</head>
+<body data-theme="mar">
+    <header class="topo">
+        <h1>💬 Quero falar</h1>
+        <a class="btn pequeno nao-imprimir" href="index.html" style="white-space:nowrap">🚂 Labirintos</a>
+    </header>
+
+    <main>
+        <p class="x-frase" id="frase" aria-live="polite"><span id="fraseEmoji" aria-hidden="true">👆</span> <span id="fraseTexto">Toque numa figura.</span></p>
+        <div id="grupos" class="x-largo"></div>
+
+        <details class="painel nao-imprimir">
+            <summary>👨‍👩‍👦 Para os pais: figuras da família</summary>
+            <p class="dica">Cada figura fala uma frase curta quando a criança toca. Acrescente as que fazem sentido na sua casa (um brinquedo, uma comida, uma pessoa). Mostre você primeiro: toque na figura enquanto fala a frase. Esta prancha é um apoio simples e não substitui um sistema de comunicação alternativa indicado pela fonoaudióloga. Tudo fica só neste aparelho.</p>
+            <form id="formFig" class="x-form">
+                <label>Emoji <input type="text" id="figEmoji" class="campo curto" maxlength="4" placeholder="🧃"></label>
+                <label>Palavra <input type="text" id="figNome" class="campo" maxlength="14" placeholder="Suco" required></label>
+                <label>Frase que a figura fala <input type="text" id="figFrase" class="campo" maxlength="60" placeholder="Eu quero suco"></label>
+                <div class="acoes esquerda"><button type="submit" class="btn principal">➕ Adicionar figura</button></div>
+            </form>
+            <ul class="x-lista" id="listaMinhas"></ul>
+            <p class="dica" id="semVoz" hidden>Este aparelho não tem voz para ler em voz alta: a frase aparece escrita no alto da tela.</p>
+        </details>
+
+        <p class="voltar nao-imprimir"><a href="dia.html">📅 Meu dia</a> · <a href="index.html">← Voltar ao jogo</a></p>
+    </main>
+
+    <script src="nucleo.js"></script>
+    <script src="falar.js"></script>
+    <script src="barra.js"></script>
+    <script src="atualizar.js"></script>
+</body>
+</html>

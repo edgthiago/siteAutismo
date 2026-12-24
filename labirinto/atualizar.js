@@ -1,7 +1,7 @@
 /* Registra o modo offline e mantém o aplicativo atualizado. */
 (function () {
     'use strict';
-    var VERSAO_APP = 43;   // mesmo número de sw.js
+    var VERSAO_APP = 48;   // mesmo número de sw.js
     var abriu = Date.now();
     function el(id) { return document.getElementById(id); }
 
@@ -11,8 +11,8 @@
         if (b) b.addEventListener('click', function () {
             b.disabled = true; b.textContent = 'Atualizando…';
             var tarefas = [];
-            if (window.caches) tarefas.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
-            if (navigator.serviceWorker) tarefas.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            if (window.caches) tarefas.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('labirinto-') === 0; }).map(function (k) { return caches.delete(k); })); }));
+            if (navigator.serviceWorker) tarefas.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.filter(function (r) { return r.scope.indexOf('/labirinto/') >= 0; }).map(function (r) { return r.unregister(); })); }));
             Promise.all(tarefas).catch(function () {}).then(function () { location.replace(location.pathname + '?v=' + Date.now()); });
         });
     });
