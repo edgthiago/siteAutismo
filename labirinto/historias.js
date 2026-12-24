@@ -9,7 +9,7 @@
     if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     (function tema() {
         var t = jogo.tema || 'auto';
-        if (t === 'auto') { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'noite' : 'mar'; }
+        if (['mar', 'floresta', 'por-do-sol', 'noite'].indexOf(t) < 0) { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'noite' : 'mar'; }
         document.body.setAttribute('data-theme', t);
     })();
     var nome = String(jogo.nome || '').trim().split(' ')[0];

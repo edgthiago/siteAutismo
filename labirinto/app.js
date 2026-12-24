@@ -345,10 +345,11 @@
         if (SEQ[i].kTema != null) return (salvo.inicioTemas || 0) + SEQ[i].kTema;   // temas novos: uma figurinha por atividade
         if (SEQ[i].kTrem != null) return (salvo.inicioTrens || 0) + SEQ[i].kTrem * 2;   // trenzinhos 3 e 4: um a cada 2 atividades
         if (SEQ[i].kNovo != null) return (salvo.inicioNovos || 0) + SEQ[i].kNovo;   // álbuns novos: idem
+        if (SEQ[i].urso && SEQ[i].urso.id === 'rei') return salvo.inicioUrsos || 0;   // o Urso Rei vem de presente, como o primeiro urso
         if (SEQ[i].kUrso != null) return (salvo.inicioUrsos || 0) + SEQ[i].kUrso;   // ursos: contam a partir de quando chegaram
         return i < 30 ? i + 1 : i;
     }       // o 31º item (arco-íris) vem de presente junto com o último do álbum 1
-    function liberado(i) { return (SEQ[i].urso && SEQ[i].urso.id === 'rei') || salvo.concluidos >= limite(i); }   // o Urso Rei já vem liberado para jogar
+    function liberado(i) { return salvo.concluidos >= limite(i); }
     function nomeItem(it) { return it.trem ? it.trem.nome : it.urso ? it.urso.nome : it.nome; }
     function ursoDoAvatar(a) {
         if (!a || a.indexOf('urso:') !== 0) return null;
@@ -564,6 +565,8 @@
     }
 
     /* ---------- Entradas ---------- */
+    // Tecla ou botão apertado enquanto o personagem ainda anda: guarda para o passo seguinte (antes o toque se perdia).
+    function pedir(nm) { if (anim) fila = [nm]; else mover(nm); }
     var TECLAS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right' };
     document.addEventListener('keydown', function (e) {
         if (!$('pausa').hidden) { if (e.key === 'Escape') fecharPausa(); return; }
@@ -571,10 +574,10 @@
         var t = e.target.tagName;
         if (t === 'INPUT' || t === 'SUMMARY' || t === 'BUTTON' && e.key === ' ') return;
         var nm = TECLAS[e.key];
-        if (nm) { e.preventDefault(); mover(nm); }
+        if (nm) { e.preventDefault(); pedir(nm); }
     });
     document.querySelectorAll('.dir').forEach(function (b) {
-        b.addEventListener('click', function () { mover(b.getAttribute('data-dir')); });
+        b.addEventListener('click', function () { pedir(b.getAttribute('data-dir')); });
     });
 
     // arrastar o dedo/mouse pelo labirinto
@@ -686,7 +689,7 @@
         var box = $('vitFig'); box.innerHTML = ''; box.hidden = !novos.length; if (!novos.length) return;
         box.appendChild(document.createTextNode(novos.length > 1 ? 'Figurinhas novas: ' : 'Figurinha nova: '));
         novos.forEach(function (it, k) {
-            if (k) box.appendChild(document.createTextNode(' e '));
+            if (k) box.appendChild(document.createTextNode(k === novos.length - 1 ? ' e ' : ', '));
             var ic = (it.trem || it.urso) ? miniItem(it, 34) : document.createElement('span');
             if (!it.trem && !it.urso) { ic.className = 'fig-nova'; ic.textContent = it.e; }
             ic.setAttribute('aria-hidden', 'true'); box.appendChild(ic);

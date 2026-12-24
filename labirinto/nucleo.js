@@ -375,6 +375,18 @@
         try { speechSynthesis.addEventListener('voiceschanged', escolherVoz); } catch (e) {}
         window.addEventListener('pagehide', function () { try { speechSynthesis.cancel(); } catch (e) {} });   // trocou de tela: para de falar
     }
+    /* Janelas abertas (parabéns, álbum, pausa…): o Tab fica dentro da janela, sem escapar para o jogo que está atrás. */
+    if (typeof document !== 'undefined') document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var abertas = document.querySelectorAll('.sobreposicao:not([hidden])'), d = abertas[abertas.length - 1];
+        if (!d) return;
+        var focaveis = Array.prototype.filter.call(d.querySelectorAll('button, a[href], input, select, textarea, summary'), function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!focaveis.length) return;
+        var primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1], atual = document.activeElement;
+        if (!d.contains(atual)) { e.preventDefault(); primeiro.focus(); }
+        else if (e.shiftKey && atual === primeiro) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && atual === ultimo) { e.preventDefault(); primeiro.focus(); }
+    });
     function dizer(txt) {
         if (typeof window === 'undefined' || !window.speechSynthesis) return;
         try {

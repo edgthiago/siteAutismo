@@ -7,7 +7,7 @@
     try { jogo = JSON.parse(localStorage.getItem('labirinto-v1') || '{}'); } catch (e) {}
     if (!jogo || typeof jogo !== 'object' || Array.isArray(jogo)) jogo = {};
     var h = new Date().getHours(), t = jogo.tema || 'auto';
-    if (t === 'auto') t = (h >= 19 || h < 6) ? 'noite' : 'mar';
+    if (['mar', 'floresta', 'por-do-sol', 'noite'].indexOf(t) < 0) t = (h >= 19 || h < 6) ? 'noite' : 'mar';
     document.body.setAttribute('data-theme', t);
     if (jogo.menosMov) document.body.classList.add('menos-mov');
     var nome = String(jogo.nome || '').trim().split(' ')[0];

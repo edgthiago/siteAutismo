@@ -228,7 +228,7 @@
             destacar(null);
             mostrarBarra(false);
         };
-        var ler = function (botao) {
+        var lerSecao = function (botao) {
             var eraEste = atual === botao, minhaVez, lista;
             parar();
             if (eraEste) return;
@@ -263,7 +263,7 @@
                 b.setAttribute('data-rotulo', 'Ouvir a seção: ' + limpar(h2.textContent));
                 b.setAttribute('aria-label', b.getAttribute('data-rotulo'));
                 b.secao = secao;
-                b.addEventListener('click', function () { ler(b); });
+                b.addEventListener('click', function () { lerSecao(b); });
                 h2.parentNode.insertBefore(b, h2.nextSibling);
                 botoes.push(b);
             });
